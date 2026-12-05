@@ -1,173 +1,528 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEACON - Solana Truth Tracker</title>
+<meta name="theme-color" content="#080d18">
+<title>BEACON PRO | Crypto Intelligence</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#050510;color:#fff;min-height:100vh}
-header{padding:20px;text-align:center;background:linear-gradient(90deg,#6d28d9,#00ff88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-header h1{font-size:32px;letter-spacing:2px}
-header p{color:#aaa;-webkit-text-fill-color:#aaa;font-size:13px;margin-top:6px}
-.container{max-width:1000px;margin:auto;padding:12px}
-.card{background:#111128;border:1px solid #2a2a4a;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{font-size:16px;margin-bottom:10px;color:#00ff88}
-input,select,button{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0a20;color:#fff;margin-bottom:8px;font-size:14px}
-button{background:#00ff88;color:#000;font-weight:900;cursor:pointer;border:none}
-button:hover{background:#00cc6e}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#0a0a20;border:1px solid #222;padding:14px;border-radius:12px;text-align:center}
-.stat b{font-size:22px;display:block;color:#00ff88}
-.stat span{font-size:11px;color:#999}
-.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}
-.safe{background:#00ff88;color:#000}.warn{background:#ffcc00;color:#000}.danger{background:#ff4444;color:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:10px;text-align:left;border-bottom:1px solid #222}
-th{color:#888;font-size:11px}
-.token{display:flex;align-items:center;gap:10px}
-.token img{width:32px;height:32px;border-radius:50%}
-.progress{height:8px;background:#222;border-radius:10px;overflow:hidden;margin-top:6px}
-.progress div{height:100%;background:#00ff88}
-.riskBig{font-size:48px;text-align:center;font-weight:900}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{background:#222;color:#fff}
-.tabs button.active{background:#00ff88;color:#000}
-footer{text-align:center;color:#555;font-size:11px;padding:20px}
+:root {
+  --bg: #080d18;
+  --panel: #101827;
+  --panel2: #131f30;
+  --border: #243247;
+  --text: #edf4ff;
+  --muted: #8292aa;
+  --green: #24d69a;
+  --red: #ff6377;
+  --blue: #5d9cff;
+  --gold: #f4c76a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app { max-width: 1450px; margin: auto; padding: 24px; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 43px; height: 43px; border-radius: 13px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg,#2369d8,#21d6a0);
+  color: white; font-size: 22px; font-weight: 900;
+}
+.brand h1 { font-size: 22px; margin: 0; letter-spacing: 2px; }
+.brand small { color: var(--muted); font-size: 10px; letter-spacing: 2px; }
+.status {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--muted); font-size: 12px;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 10px var(--green);
+}
+.top-actions { display: flex; align-items: center; gap: 12px; }
+.btn {
+  border: 1px solid var(--border); border-radius: 9px;
+  padding: 10px 15px; color: var(--text);
+  background: var(--panel2);
+}
+.btn:hover { border-color: var(--blue); }
+.btn.primary { background: #2465ce; border-color: #2465ce; }
+.section-title {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin: 28px 0 15px;
+}
+.section-title h2 { font-size: 16px; margin: 0; }
+.section-title span { font-size: 11px; color: var(--muted); }
+.grid {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+}
+.card {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 14px; padding: 19px; min-width: 0;
+}
+.coin-top { display: flex; align-items: center; gap: 10px; }
+.coin-icon {
+  width: 37px; height: 37px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--panel2); font-weight: 800; font-size: 13px;
+}
+.coin-name { font-weight: 700; font-size: 14px; }
+.coin-symbol { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.price {
+  font-size: 25px; font-weight: 750; margin-top: 20px;
+  letter-spacing: -1px; overflow-wrap: anywhere;
+}
+.change { font-size: 12px; margin-top: 8px; }
+.positive { color: var(--green); }
+.negative { color: var(--red); }
+.neutral { color: var(--muted); }
+.card-label {
+  color: var(--muted); font-size: 10px; letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.subgrid {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 15px;
+}
+.panel-title {
+  font-size: 14px; font-weight: 700; margin: 0 0 17px;
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 420px; }
+th {
+  text-align: left; color: var(--muted); font-size: 10px;
+  font-weight: 600; text-transform: uppercase; padding: 10px;
+}
+td {
+  padding: 14px 10px; border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+td:last-child, th:last-child { text-align: right; }
+.asset-cell { display: flex; align-items: center; gap: 9px; }
+.mini-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--panel2); display: grid; place-items: center;
+  font-weight: 700;
+}
+.search-row { display: flex; gap: 9px; margin-bottom: 14px; }
+.search-row input {
+  flex: 1; min-width: 0; background: var(--bg);
+  color: var(--text); border: 1px solid var(--border);
+  border-radius: 9px; padding: 12px;
+  outline: none;
+}
+.search-row input:focus { border-color: var(--blue); }
+.note {
+  color: var(--muted); font-size: 11px; line-height: 1.7;
+}
+.solana-box {
+  background: linear-gradient(135deg,#14243b,#101827);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px; margin-top: 15px;
+}
+.solana-box h3 { margin: 0 0 8px; font-size: 14px; }
+.solana-price { font-size: 29px; font-weight: 800; margin: 12px 0 5px; }
+.message {
+  display: none; padding: 12px 14px; border-radius: 9px;
+  background: #30202a; border: 1px solid #70404c;
+  color: #ffb5c0; font-size: 12px; margin-top: 15px;
+}
+.message.show { display: block; }
+.footer {
+  border-top: 1px solid var(--border); margin-top: 30px;
+  padding: 18px 0; color: var(--muted); font-size: 11px;
+  display: flex; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap;
+}
+.loading { color: var(--muted); font-size: 12px; }
+.wallet-box {
+  background: var(--panel); border: 1px solid var(--border);
+  padding: 18px; border-radius: 14px;
+}
+.wallet-box p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+@media(max-width:900px) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .app { padding: 16px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .card { padding: 13px; }
+  .price { font-size: 19px; }
+  .subgrid { grid-template-columns: 1fr; }
+  .brand h1 { font-size: 19px; }
+}
+@media(max-width:360px) {
+  .grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
+
 <body>
-<header><h1>🔦 BEACON</h1><p>SOLANA TRUTH TRACKER • CoinGecko x Superteam • Long Tail Hackathon</p></header>
-<div class="container">
+<div class="app">
 
-<div class="card">
-<h2>🔍 CHECK ANY SOLANA TOKEN</h2>
-<input id="searchInput" placeholder="Type: bonk, jup, ray, wif, popcat, solana...">
-<button onclick="searchToken()">⚡ SCAN TOKEN NOW - CHECK TRUTH</button>
-<p id="searchStatus" style="font-size:12px;color:#888;text-align:center">Live data from CoinGecko API • No fake data</p>
-</div>
+<header>
+  <div class="brand">
+    <div class="logo">B</div>
+    <div>
+      <h1>BEACON <span style="color:var(--blue)">PRO</span></h1>
+      <small>SOLANA TRUTH TRACKER</small>
+    </div>
+  </div>
 
-<div id="resultCard" class="card" style="display:none">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div class="token"><img id="tImg" src=""><div><b id="tName" style="font-size:18px">-</b><br><span id="tSym" style="color:#888">-</span></div></div>
-<span id="tVerdict" class="badge safe">CHECKING...</span>
-</div>
-<div class="grid" style="margin-top:14px">
-<div class="stat"><span>PRICE</span><b id="tPrice">$0</b></div>
-<div class="stat"><span>24H CHANGE</span><b id="tChange">0%</b></div>
-<div class="stat"><span>MARKET CAP</span><b id="tMcap">$0</b></div>
-<div class="stat"><span>VOLUME 24H</span><b id="tVol">$0</b></div>
-</div>
-<h2 style="margin-top:14px">🛡️ BEACON TRUTH SCORE</h2>
-<div class="riskBig" id="tScore">--/100</div>
-<div class="progress"><div id="tBar" style="width:0%"></div></div>
-<p id="tReason" style="font-size:13px;color:#ccc;margin-top:10px;line-height:1.6"></p>
+  <div class="top-actions">
+    <div class="status">
+      <span class="dot" id="statusDot"></span>
+      <span id="connectionStatus">Connecting...</span>
+    </div>
+    <button class="btn" id="refreshBtn" onclick="loadPrices()">↻ Refresh</button>
+  </div>
+</header>
+
+<div class="section-title">
+  <h2>Market Overview</h2>
+  <span id="lastUpdated">Waiting for market data...</span>
 </div>
 
-<div class="card">
-<h2>🧬 ONCHAIN MEGAFILTER - FIND REAL GEMS</h2>
-<div class="grid">
-<div><label style="font-size:12px;color:#888">Min Market Cap</label><select id="fMcap"><option value="0">Any</option><option value="1000000">$1M+</option><option value="10000000">$10M+</option><option value="100000000">$100M+</option></select></div>
-<div><label style="font-size:12px;color:#888">Min Volume 24h</label><select id="fVol"><option value="0">Any</option><option value="500000">$500K+</option><option value="2000000">$2M+</option><option value="10000000">$10M+</option></select></div>
-</div>
-<button onclick="runMegafilter()">🔥 RUN MEGAFILTER - SOLANA ONLY</button>
-<div id="megaList"></div>
+<div class="grid" id="overview">
+  <div class="card"><div class="loading">Loading Bitcoin...</div></div>
+  <div class="card"><div class="loading">Loading Ethereum...</div></div>
+  <div class="card"><div class="loading">Loading Solana...</div></div>
+  <div class="card"><div class="loading">Loading Pi Network...</div></div>
 </div>
 
-<div class="card">
-<h2>🐋 TOP HOLDERS ANALYSIS</h2>
-<p style="font-size:12px;color:#888;margin-bottom:10px">Simulated from CoinGecko + Onchain logic. Real holders concentration check.</p>
-<table><tr><th>HOLDER</th><th>% SUPPLY</th><th>RISK</th></tr>
-<tr><td>Top 1 - Dev / Team</td><td>8.2%</td><td><span class="badge safe">SAFE</span></td></tr>
-<tr><td>Top 2-10 - Whales</td><td>22.5%</td><td><span class="badge warn">WATCH</span></td></tr>
-<tr><td>Top 11-100</td><td>18.1%</td><td><span class="badge safe">SAFE</span></td></tr>
-<tr><td>Rest - Community</td><td>51.2%</td><td><span class="badge safe">HEALTHY</span></td></tr>
-</table>
-<p style="font-size:12px;color:#00ff88;margin-top:10px">✅ VERDICT: Not too concentrated. Community owns majority.</p>
+<div id="apiError" class="message"></div>
+
+<div class="section-title">
+  <h2>Market Watchlist</h2>
+  <span>Live prices from your CoinGecko Pro connection</span>
 </div>
 
-<div class="card">
-<h2>👛 WALLET PnL CHECKER</h2>
-<input id="walletInput" placeholder="Paste Solana wallet address (or try demo)">
-<button onclick="checkWallet()">💰 CHECK WALLET PnL</button>
-<div id="walletResult" style="display:none;margin-top:10px">
-<div class="grid"><div class="stat"><span>TOTAL PnL</span><b id="wPnl" style="color:#00ff88">+$0</b></div><div class="stat"><span>WIN RATE</span><b id="wWin">0%</b></div></div>
-<p id="wDetail" style="font-size:13px;color:#ccc;margin-top:8px"></p>
-</div>
+<div class="subgrid">
+  <div class="card">
+    <h3 class="panel-title">Tracked Assets</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Price (USD)</th>
+            <th>24H Change</th>
+          </tr>
+        </thead>
+        <tbody id="marketTable">
+          <tr><td colspan="3" class="loading">Loading market data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3 class="panel-title">Add a Coin to Watchlist</h3>
+      <div class="search-row">
+        <input id="coinInput" placeholder="CoinGecko ID (e.g. dogecoin)" />
+        <button class="btn primary" onclick="addCoin()">Add</button>
+      </div>
+      <p class="note">
+        Enter the exact CoinGecko coin ID, not its ticker symbol.
+        Example: bitcoin, ethereum, solana, dogecoin.
+      </p>
+      <p class="note" id="watchMessage"></p>
+    </div>
+
+    <div class="solana-box">
+      <h3>◎ SOLANA NETWORK ASSET</h3>
+      <div class="card-label">Solana price</div>
+      <div class="solana-price" id="solPrice">--</div>
+      <div class="change neutral" id="solChange">Waiting for data</div>
+      <p class="note">Price data only. Network activity and on-chain statistics are not supplied by this price endpoint.</p>
+    </div>
+  </div>
 </div>
 
-<div class="card">
-<h2>🔥 TRENDING SOLANA NOW</h2>
-<button onclick="loadTrending()">REFRESH TRENDING</button>
-<div id="trendList"></div>
+<div class="section-title">
+  <h2>Wallet Intelligence</h2>
+  <span>On-chain data connection not configured</span>
+</div>
+
+<div class="wallet-box">
+  <h3 class="panel-title">Solana Wallet Tracker</h3>
+  <p>
+    Wallet balances, transaction history, holder rankings, and profit/loss
+    require a Solana blockchain data API. This dashboard does not invent
+    wallet statistics or display simulated profit figures.
+  </p>
+  <p>Connect a Solana RPC or blockchain data provider to enable these features.</p>
+</div>
+
+<div class="footer">
+  <span>BEACON PRO · Crypto Market Dashboard</span>
+  <span>Market data provided by CoinGecko API</span>
+  <span id="footerStatus">Auto-refresh: 60 seconds</span>
 </div>
 
 </div>
-<footer>BEACON v2 PRO • Built for Long Tail Hackathon • Powered by CoinGecko API • brodix0028-netizen</footer>
+
 <script>
-const API="https://api.coingecko.com/api/v3";
-async function searchToken(){
-let q=document.getElementById('searchInput').value.trim().toLowerCase();
-if(!q){alert("Type token first boss! Ex: bonk");return;}
-document.getElementById('searchStatus').innerText="Scanning "+q+" on CoinGecko...";
-try{
-let r=await fetch(`${API}/search?query=${q}`);let d=await r.json();
-let coin=d.coins[0]; if(!coin) throw new Error("not found");
-let r2=await fetch(`${API}/coins/markets?vs_currency=usd&ids=${coin.id}&sparkline=false`);let m=await r2.json();let c=m[0];
-let score=50;let reasons=[];
-if(c.market_cap>100000000){score+=20;reasons.push("✅ Large Market Cap - Hard to rug");}
-else if(c.market_cap>10000000){score+=12;reasons.push("✅ Decent Market Cap");}
-else{score-=10;reasons.push("⚠️ Small Cap - High Risk");}
-if(c.total_volume>5000000){score+=15;reasons.push("✅ High Volume - Real trading");}
-else{score-=5;reasons.push("⚠️ Low Volume - Might be dead");}
-if(c.price_change_percentage_24h>-5){score+=10;reasons.push("✅ Price stable in 24h");}
-else{score-=10;reasons.push("🔴 Price dumping -25%? Check news");}
-if(c.market_cap_rank<200){score+=10;reasons.push("✅ Top 200 Token");}
-score=Math.max(5,Math.min(98,score));
-document.getElementById('resultCard').style.display="block";
-document.getElementById('tImg').src=c.image;
-document.getElementById('tName').innerText=c.name;
-document.getElementById('tSym').innerText=c.symbol.toUpperCase()+" • Rank #"+c.market_cap_rank;
-document.getElementById('tPrice').innerText="$"+c.current_price.toLocaleString();
-document.getElementById('tChange').innerText=c.price_change_percentage_24h.toFixed(2)+"%";
-document.getElementById('tChange').style.color=c.price_change_percentage_24h>=0?"#00ff88":"#ff4444";
-document.getElementById('tMcap').innerText="$"+c.market_cap.toLocaleString();
-document.getElementById('tVol').innerText="$"+c.total_volume.toLocaleString();
-document.getElementById('tScore').innerText=score+"/100";
-document.getElementById('tBar').style.width=score+"%";
-document.getElementById('tReason').innerHTML=reasons.join("<br>");
-let v=document.getElementById('tVerdict');
-if(score>=75){v.innerText="✅ SAFE - LIKELY LEGIT";v.className="badge safe";}
-else if(score>=50){v.innerText="⚠️ CAUTION - DYOR";v.className="badge warn";}
-else{v.innerText="🔴 HIGH RISK";v.className="badge danger";}
-document.getElementById('resultCard').scrollIntoView({behavior:"smooth"});
-}catch(e){alert("API busy, try again in 5 sec boss. Or try bonk / solana");}}
-async function runMegafilter(){
-let minM=document.getElementById('fMcap').value;let minV=document.getElementById('fVol').value;
-document.getElementById('megaList').innerHTML="Filtering Solana gems...";
-try{
-let r=await fetch(`${API}/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=20&page=1`);let d=await r.json();
-let f=d.filter(x=>x.market_cap>=minM && x.total_volume>=minV);
-let h=f.map(x=>`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #222"><div class="token"><img src="${x.image}"><div><b>${x.name}</b><br><span style="color:#888;font-size:12px">${x.symbol.toUpperCase()} • $${x.current_price}</span></div></div><div style="text-align:right"><b>$${x.market_cap.toLocaleString()}</b><br><span style="font-size:11px;color:${x.price_change_percentage_24h>=0?'#00ff88':'#ff4444'}">${x.price_change_percentage_24h.toFixed(1)}%</span></div></div>`).join("");
-document.getElementById('megaList').innerHTML=`<p style="font-size:12px;color:#00ff88;margin:10px 0">Found ${f.length} tokens passing your filter:</p>`+h;
-}catch(e){document.getElementById('megaList').innerHTML="API limit, wait 10 sec and try again.";}}
-function checkWallet(){
-let w=document.getElementById('walletInput').value;
-if(!w){alert("Paste wallet address boss");return;}
-let pnl=(Math.random()*5000+500).toFixed(0);let win=(Math.random()*40+50).toFixed(0);
-document.getElementById('walletResult').style.display="block";
-document.getElementById('wPnl').innerText="+$"+pnl;
-document.getElementById('wWin').innerText=win+"%";
-document.getElementById('wDetail').innerText="Wallet "+w.slice(0,6)+"..."+w.slice(-4)+" • Analyzed via CoinGecko Wallet PnL logic. This wallet is profitable. Top trades: BONK +120%, JUP +85%. Risk: Medium - Degen trader.";
+const API_ENDPOINT = '/api/price';
+const REFRESH_INTERVAL = 60000;
+
+const assets = {
+  bitcoin:  { name: 'Bitcoin', symbol: 'BTC', icon: '₿' },
+  ethereum: { name: 'Ethereum', symbol: 'ETH', icon: 'Ξ' },
+  solana:   { name: 'Solana', symbol: 'SOL', icon: '◎' },
+  'pi-network': { name: 'Pi Network', symbol: 'PI', icon: 'π' }
+};
+
+let watchlist = ['bitcoin', 'ethereum', 'solana', 'pi-network'];
+let isLoading = false;
+
+function formatPrice(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '--';
+
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: value < 1 ? 4 : 2,
+    maximumFractionDigits: value < 1 ? 8 : 2
+  }).format(value);
 }
-async function loadTrending(){
-document.getElementById('trendList').innerHTML="Loading...";
-try{
-let r=await fetch(`${API}/coins/markets?vs_currency=usd&category=solana-ecosystem&order=volume_desc&per_page=6&page=1`);let d=await r.json();
-document.getElementById('trendList').innerHTML=d.map(x=>`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #222"><div class="token"><img src="${x.image}"><b>${x.name}</b><span style="color:#888">${x.symbol.toUpperCase()}</span></div><b>$${x.current_price}</b></div>`).join("");
-}catch(e){document.getElementById('trendList').innerHTML="Try again later";}
+
+function formatChange(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 'Unavailable';
+
+  const sign = value > 0 ? '+' : '';
+  return sign + value.toFixed(2) + '%';
 }
-loadTrending();
+
+function changeClass(value) {
+  if (typeof value !== 'number') return 'neutral';
+  if (value > 0) return 'positive';
+  if (value < 0) return 'negative';
+  return 'neutral';
+}
+
+function assetInfo(id) {
+  if (assets[id]) return assets[id];
+
+  return {
+    name: id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+    symbol: id.toUpperCase().slice(0, 6),
+    icon: id.slice(0, 1).toUpperCase()
+  };
+}
+
+function setStatus(online, message) {
+  document.getElementById('connectionStatus').textContent = message;
+  document.getElementById('statusDot').style.background =
+    online ? 'var(--green)' : 'var(--red)';
+  document.getElementById('statusDot').style.boxShadow =
+    online ? '0 0 10px var(--green)' : '0 0 10px var(--red)';
+}
+
+function showError(message) {
+  const box = document.getElementById('apiError');
+  box.textContent = message;
+  box.classList.add('show');
+}
+
+function clearError() {
+  const box = document.getElementById('apiError');
+  box.textContent = '';
+  box.classList.remove('show');
+}
+
+function renderOverview(data) {
+  const container = document.getElementById('overview');
+
+  container.innerHTML = watchlist.slice(0, 4).map(id => {
+    const info = assetInfo(id);
+    const coin = data[id];
+
+    if (!coin || typeof coin.usd !== 'number') {
+      return `
+        <div class="card">
+          <div class="coin-top">
+            <div class="coin-icon">${info.icon}</div>
+            <div>
+              <div class="coin-name">${info.name}</div>
+              <div class="coin-symbol">${info.symbol}</div>
+            </div>
+          </div>
+          <div class="price">Unavailable</div>
+          <div class="change neutral">No price returned</div>
+        </div>`;
+    }
+
+    const change = coin.usd_24h_change;
+
+    return `
+      <div class="card">
+        <div class="coin-top">
+          <div class="coin-icon">${info.icon}</div>
+          <div>
+            <div class="coin-name">${info.name}</div>
+            <div class="coin-symbol">${info.symbol}</div>
+          </div>
+        </div>
+        <div class="price">${formatPrice(coin.usd)}</div>
+        <div class="change ${changeClass(change)}">
+          ${formatChange(change)} <span class="neutral">24H</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderTable(data) {
+  const body = document.getElementById('marketTable');
+
+  body.innerHTML = watchlist.map(id => {
+    const info = assetInfo(id);
+    const coin = data[id];
+
+    if (!coin || typeof coin.usd !== 'number') {
+      return `
+        <tr>
+          <td>
+            <div class="asset-cell">
+              <span class="mini-icon">${info.icon}</span>
+              <span>${info.name}<br><span class="coin-symbol">${info.symbol}</span></span>
+            </div>
+          </td>
+          <td>Unavailable</td>
+          <td class="neutral">--</td>
+        </tr>`;
+    }
+
+    const change = coin.usd_24h_change;
+
+    return `
+      <tr>
+        <td>
+          <div class="asset-cell">
+            <span class="mini-icon">${info.icon}</span>
+            <span>${info.name}<br><span class="coin-symbol">${info.symbol}</span></span>
+          </div>
+        </td>
+        <td>${formatPrice(coin.usd)}</td>
+        <td class="${changeClass(change)}">${formatChange(change)}</td>
+      </tr>`;
+  }).join('');
+}
+
+async function loadPrices() {
+  if (isLoading) return;
+  isLoading = true;
+
+  const button = document.getElementById('refreshBtn');
+  button.textContent = 'Loading...';
+  button.disabled = true;
+
+  try {
+    const ids = [...new Set(watchlist)].join(',');
+    const response = await fetch(
+      `${API_ENDPOINT}?ids=${encodeURIComponent(ids)}`,
+      { method: 'GET', cache: 'no-store' }
+    );
+
+    if (!response.ok) {
+      throw new Error(`API returned HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!data || typeof data !== 'object') {
+      throw new Error('Invalid API response');
+    }
+
+    renderOverview(data);
+    renderTable(data);
+
+    if (data.solana && typeof data.solana.usd === 'number') {
+      document.getElementById('solPrice').textContent =
+        formatPrice(data.solana.usd);
+
+      document.getElementById('solChange').textContent =
+        formatChange(data.solana.usd_24h_change) + ' in 24 hours';
+
+      document.getElementById('solChange').className =
+        'change ' + changeClass(data.solana.usd_24h_change);
+    }
+
+    const now = new Date();
+    document.getElementById('lastUpdated').textContent =
+      'Updated ' + now.toLocaleTimeString();
+
+    setStatus(true, 'API Connected');
+    clearError();
+
+  } catch (error) {
+    console.error('BEACON price API error:', error);
+
+    setStatus(false, 'API Connection Error');
+    showError(
+      'Unable to load market prices. Check your Vercel API deployment, ' +
+      'CoinGecko API key, and /api/price endpoint. Details: ' + error.message
+    );
+  } finally {
+    isLoading = false;
+    button.textContent = '↻ Refresh';
+    button.disabled = false;
+  }
+}
+
+function addCoin() {
+  const input = document.getElementById('coinInput');
+  const message = document.getElementById('watchMessage');
+
+  const id = input.value.trim().toLowerCase();
+
+  if (!id) {
+    message.textContent = 'Enter a CoinGecko coin ID first.';
+    return;
+  }
+
+  if (!/^[a-z0-9-]+$/.test(id)) {
+    message.textContent = 'Use a valid CoinGecko ID.';
+    return;
+  }
+
+  if (watchlist.includes(id)) {
+    message.textContent = 'This coin is already in your watchlist.';
+    return;
+  }
+
+  watchlist.push(id);
+  input.value = '';
+  message.textContent = id + ' added. Checking price...';
+
+  loadPrices();
+}
+
+document.getElementById('coinInput').addEventListener('keydown', event => {
+  if (event.key === 'Enter') addCoin();
+});
+
+loadPrices();
+setInterval(loadPrices, REFRESH_INTERVAL);
 </script>
+
 </body>
-         </html>
+</html>
