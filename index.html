@@ -11,7 +11,7 @@
 .nav{display:flex;gap:8px;padding:12px} .tab{flex:1;background:#1e2a44;border:0;color:#fff;border-radius:12px;padding:12px;font-weight:bold;cursor:pointer;font-size:12px}
 .tab.active{background:linear-gradient(90deg,#a855f7,#06b6d4)}
 .card{background:#162033;margin:12px;border-radius:16px;padding:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px} .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .box{background:#0b1220;border-radius:14px;padding:14px} .box b{font-size:20px}
 .small{font-size:12px;opacity:.65;line-height:1.5} .up{color:#22c55e} .down{color:#f87171}
 .btn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:bold;color:#fff;cursor:pointer}
@@ -26,6 +26,7 @@ input,select{width:100%;background:#0b1220;border:1px solid #334155;color:#fff;b
 .price{color:#c084fc;font-weight:bold;font-size:17px}
 .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px} .home-card{background:#1e293b;border-radius:16px;padding:16px;cursor:pointer}
 .hash{word-break:break-all;font-family:monospace;font-size:11px;background:#0b1220;padding:8px;border-radius:8px}
+.wallet-box{background:#0b1220;border-radius:12px;padding:12px;margin-top:12px;border:1px solid #334155}
 </style>
 </head>
 <body>
@@ -36,7 +37,6 @@ input,select{width:100%;background:#0b1220;border:1px solid #334155;color:#fff;b
 <span class="pill">📍 United States 🇺🇸 • Global Mode • Prices in USD</span>
 </div>
 
-<!-- HOME DASHBOARD - JUDGE'S NEW LAYOUT -->
 <div id="home">
 <div style="padding:14px 12px 4px"><b style="font-size:20px">Choose a Tool</b></div>
 <div class="home-grid">
@@ -61,7 +61,7 @@ input,select{width:100%;background:#0b1220;border:1px solid #334155;color:#fff;b
 <button class="tab" id="tab4" onclick="showPage(4)">🏠 Property</button>
 </div>
 
-<!-- ===== 1. CRYPTO INTELLIGENCE ===== -->
+<!-- PAGE 1 - SAME -->
 <div id="page1">
 <div class="card">
 <h2 style="margin:0">📊 Crypto Intelligence - Live</h2>
@@ -73,7 +73,7 @@ input,select{width:100%;background:#0b1220;border:1px solid #334155;color:#fff;b
 <div class="card"><b>🤖 BEACON AI Verdict:</b><br><span id="aiVerdict">Loading live analysis...</span></div>
 </div>
 
-<!-- ===== 2. TOKEN SECURITY - FLAGSHIP ===== -->
+<!-- PAGE 2 - SAME -->
 <div id="page2" style="display:none">
 <div class="card" style="border:2px solid #a855f7">
 <h2 style="margin:0">🛡️ SOLANA DEEP RISK SCANNER</h2>
@@ -83,13 +83,10 @@ input,select{width:100%;background:#0b1220;border:1px solid #334155;color:#fff;b
 <div id="tokenResult"></div>
 <p class="small" id="scanSource"></p>
 </div>
-<div class="card">
-<b>How Risk Score Works (0-100)</b><br>
-<span class="small">0-30 = SAFE • 31-60 = WARNING • 61-100 = HIGH RISK<br>Score is calculated from: Mint Authority (25 pts) + Freeze Authority (20 pts) + Top Holder Concentration (25 pts) + Liquidity / Risks (30 pts). Every point is explained below in WHY THIS SCORE.</span>
-</div>
+<div class="card"><b>How Risk Score Works (0-100)</b><br><span class="small">0-30 = SAFE • 31-60 = WARNING • 61-100 = HIGH RISK<br>Score is calculated from: Mint Authority (25 pts) + Freeze Authority (20 pts) + Top Holder Concentration (25 pts) + Liquidity / Risks (30 pts). Every point is explained below in WHY THIS SCORE.</span></div>
 </div>
 
-<!-- ===== 3. WALLET INTELLIGENCE ===== -->
+<!-- PAGE 3 - TWO WALLETS HERE - OLD DELETED -->
 <div id="page3" style="display:none">
 <div class="card">
 <h2 style="margin:0">👛 Wallet Intelligence</h2>
@@ -97,14 +94,29 @@ input,select{width:100%;background:#0b1220;border:1px solid #334155;color:#fff;b
 <button class="btn btn-purple" onclick="connectPhantom()">👻 Connect Phantom Wallet</button>
 <div id="phantomResult" class="small" style="margin-top:10px"></div>
 <hr style="border-color:#334155">
-<input id="walletInput" placeholder="Paste any Solana wallet address to analyze" value="4T41nWWr291M4snGonaFVr4w9ZVbinqyYDf9fv1VeRrt">
-<button class="btn btn-grad" style="margin-top:10px" onclick="analyzeWallet()">🔍 ANALYZE PUBLIC WALLET</button>
-<div id="walletResult"></div>
-</div>
-<div class="card"><h3 style="margin:0">📜 Recent Transactions</h3><div id="txList"><p class="small">Analyze a wallet to load transaction history from Solana RPC.</p></div></div>
+
+<!-- WALLET 1 -->
+<div class="wallet-box">
+<b>Wallet 1 - Main Wallet</b>
+<input id="walletInput1" value="7X7wChe5g8qA8WPfss1U8JNoSLbH2bQsEFhXiTGatEfY">
+<button class="btn btn-grad" style="margin-top:10px" onclick="analyzeWallet('walletInput1','walletResult1','txList1')">🔍 ANALYZE WALLET 1</button>
+<div id="walletResult1"></div>
 </div>
 
-<!-- ===== 4. PROPERTY VERIFICATION ===== -->
+<!-- WALLET 2 -->
+<div class="wallet-box">
+<b>Wallet 2 - Second Wallet</b>
+<input id="walletInput2" value="CtxvMsPDuWmCG9pee5dxkoxQo8rQYNRmtosAdprC5wxa">
+<button class="btn btn-grad" style="margin-top:10px" onclick="analyzeWallet('walletInput2','walletResult2','txList2')">🔍 ANALYZE WALLET 2</button>
+<div id="walletResult2"></div>
+</div>
+
+</div>
+<div class="card"><h3 style="margin:0">📜 Recent Transactions - Wallet 1</h3><div id="txList1"><p class="small">Analyze Wallet 1 to load transaction history.</p></div></div>
+<div class="card"><h3 style="margin:0">📜 Recent Transactions - Wallet 2</h3><div id="txList2"><p class="small">Analyze Wallet 2 to load transaction history.</p></div></div>
+</div>
+
+<!-- PAGE 4 - SAME -->
 <div id="page4" style="display:none">
 <div class="card">
 <h2 style="margin:0">🏠 Property Verification</h2>
@@ -150,7 +162,6 @@ function filterHouses(){
   const q=document.getElementById('houseSearch').value.toLowerCase();
   document.querySelectorAll('#houseList .list').forEach(el=> el.style.display = el.dataset.name.toLowerCase().includes(q) ? 'flex' : 'none');
 }
-// ===== LIVE CRYPTO - PRICE + 24H + VOLUME + MCAP + TRENDING =====
 async function loadCrypto(){
   try{
     const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,pi-network&order=market_cap_desc&sparkline=false');
@@ -164,7 +175,6 @@ async function loadCrypto(){
   }catch(e){ document.getElementById('cgSource').innerText='Source: CoinGecko API • Failed to load'; }
 }
 loadCrypto();
-// ===== FLAGSHIP TOKEN SCANNER - 0-100 EVIDENCE BASED =====
 async function scanToken(){
   const mint=document.getElementById('tokenInput').value.trim();
   const box=document.getElementById('tokenResult');
@@ -172,10 +182,9 @@ async function scanToken(){
   box.innerHTML=`<div class="result">🔍 Scanning on-chain... RugCheck + Solana RPC...</div>`;
   try{
     const rc=await fetch(`https://api.rugcheck.xyz/v1/tokens/${mint}/report`).then(r=>r.json()).catch(()=>null);
-    const rpc=await fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getTokenSupply',params:[mint]})}).then(r=>r.json()).catch(()=>null);
+    const rpc=await fetch('https://solana.publicnode.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getTokenSupply',params:[mint]})}).then(r=>r.json()).catch(()=>null);
     const supply=rpc?.result?.value?.uiAmountString||'N/A';
     let score=0, reasons=[], mintAuth='Unknown', freezeAuth='Unknown', topPct='N/A', liq='Checking...';
-    // Scoring logic - transparent
     if(rc && !rc.error){
       const mintDisabled = rc.tokenMeta?.mintAuthority===null;
       const freezeDisabled = rc.tokenMeta?.freezeAuthority===null;
@@ -192,34 +201,55 @@ async function scanToken(){
     const color = score<=30 ? '#22c55e' : score<=60 ? '#eab308' : '#ef4444';
     const now=new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
     box.innerHTML=`<div class="result"><div style="text-align:center"><div class="ring" style="border:5px solid ${color};color:${color}">${score}</div><b style="font-size:18px">${verdict}</b><br><span class="small">${mint.slice(0,8)}...${mint.slice(-4)}</span></div><br><b>Mint Authority:</b> ${mintAuth}<br><b>Freeze Authority:</b> ${freezeAuth}<br><b>Top Holder:</b> ${topPct}<br><b>Total Supply:</b> ${supply}<br><b>Liquidity:</b> ${liq}<br><br><b>WHY THIS SCORE:</b><br>${reasons.map(r=>`• ${r}`).join('<br>')}<br><br><span class="badge ${score<=30?'green':score<=60?'yellow':'red'}">${verdict} - ${score}/100</span></div>`;
-    document.getElementById('scanSource').innerText=`Source: RugCheck API + Solana Mainnet RPC • Scanned: ${now} • Mint: ${mint}`;
+    document.getElementById('scanSource').innerText=`Source: RugCheck API + Solana PublicNode RPC • Scanned: ${now} • Mint: ${mint}`;
   }catch(e){ box.innerHTML=`<div class="result">❌ Scan failed. Token may not exist on mainnet.</div>`; }
 }
-// ===== WALLET =====
+// ===== WALLET - TWO WALLETS - WORKS FOR BOTH =====
+async function analyzeWallet(inputId, resultId, txId){
+  const addr=document.getElementById(inputId).value.trim();
+  const box=document.getElementById(resultId);
+  const txBox=document.getElementById(txId);
+  if(addr.length<32 || addr.length>44){ box.innerHTML=`<div class="result">❌ Invalid wallet. Must be 32-44 characters.</div>`; return; }
+  box.innerHTML=`<div class="result">🔍 Analyzing ${addr.slice(0,8)}... via Solscan Public API...</div>`;
+  try{
+    const data = await fetch(`https://public-api.solscan.io/account/${addr}`).then(r=>r.json());
+    if(data && data.lamports !== undefined){
+      const sol = (data.lamports / 1e9).toFixed(4);
+      const txCount = data.txCount || 0;
+      box.innerHTML=`<div class="result"><b>Wallet:</b> ${addr.slice(0,8)}...${addr.slice(-4)}<br><b>SOL Balance:</b> ${sol} SOL<br><b>Total Transactions:</b> ${txCount}<br><b>Status:</b> ✅ Real wallet found on Solana Mainnet<br><span class="small">Source: Solscan Public API • ${new Date().toLocaleString('en-US')}</span></div>`;
+      const txs = await fetch(`https://public-api.solscan.io/account/transactions?account=${addr}&limit=5`).then(r=>r.json()).catch(()=>[]);
+      if(txs && txs.length){
+        txBox.innerHTML = txs.map(t=>`<div style="padding:8px 0;border-bottom:1px solid #334155"><span class="small">${t.txHash ? t.txHash.slice(0,20)+'...' : 'Tx'}</span><br>Slot: ${t.slot} • ${t.blockTime ? new Date(t.blockTime*1000).toLocaleString('en-US') : ''} • ${t.status=='Success'?'✅ Success':'❌ Failed'}</div>`).join('');
+      } else {
+        txBox.innerHTML=`<p class="small">No recent transactions found. Wallet may be new / empty.</p>`;
+      }
+      return;
+    }
+    throw new Error('Not found');
+  }catch(e){
+    try{
+      const r = await fetch('https://solana.publicnode.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[addr]})}).then(r=>r.json());
+      if(r.result){
+        const sol=(r.result.value/1e9).toFixed(4);
+        box.innerHTML=`<div class="result"><b>Wallet:</b> ${addr.slice(0,8)}...${addr.slice(-4)}<br><b>SOL Balance:</b> ${sol} SOL<br><span class="small">Source: PublicNode RPC • ${new Date().toLocaleString('en-US')}</span></div>`;
+        return;
+      }
+    }catch(e2){}
+    box.innerHTML=`<div class="result">❌ Wallet not found on Mainnet. <br><br>This address may be a NEW / EMPTY wallet. Check it here: <a href="https://solscan.io/account/${addr}" target="_blank" style="color:#a855f7">View on Solscan →</a></div>`;
+  }
+}
 async function connectPhantom(){
   const el=document.getElementById('phantomResult');
-  if(!window.solana?.isPhantom){ el.innerHTML='⚠️ Phantom not found. Install Phantom app, then try again.'; window.open('https://phantom.app/','_blank'); return; }
+  if(!window.solana?.isPhantom){
+    el.innerHTML=`⚠️ Phantom not detected in Chrome.<br><br><b>FIX:</b> You are in Chrome now. Phantom only works INSIDE Phantom App.<br>1. Open <b>Phantom App</b><br>2. Tap <b>Browser / Globe icon</b> at bottom<br>3. Paste: <b>beacon-solana-truth.vercel.app</b><br>4. Click Connect again.`;
+    return;
+  }
   try{
     const resp=await window.solana.connect(); const pk=resp.publicKey.toString();
-    const b=await fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[pk]})}).then(r=>r.json());
-    el.innerHTML=`✅ Connected: ${pk.slice(0,6)}...${pk.slice(-4)}<br>💰 Real SOL Balance: <b>${(b.result.value/1e9).toFixed(4)} SOL</b> (Mainnet)<br><span class="small">Source: Solana RPC • ${new Date().toLocaleString('en-US')}</span>`;
+    const d=await fetch(`https://public-api.solscan.io/account/${pk}`).then(r=>r.json());
+    el.innerHTML=`✅ Connected: ${pk.slice(0,6)}...${pk.slice(-4)}<br>💰 Real SOL Balance: <b>${(d.lamports/1e9).toFixed(4)} SOL</b>`;
   }catch(e){ el.innerHTML='❌ Connection cancelled.'; }
 }
-async function analyzeWallet(){
-  const addr=document.getElementById('walletInput').value.trim();
-  const box=document.getElementById('walletResult');
-  if(addr.length<32){ box.innerHTML=`<div class="result">❌ Invalid wallet address.</div>`; return; }
-  box.innerHTML=`<div class="result">🔍 Analyzing wallet on Solana RPC...</div>`;
-  try{
-    const bal=await fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[addr]})}).then(r=>r.json());
-    const sigs=await fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getSignaturesForAddress',params:[addr,{limit:5}]})}).then(r=>r.json());
-    const sol=(bal.result.value/1e9).toFixed(4);
-    const txs=sigs.result||[];
-    box.innerHTML=`<div class="result"><b>Wallet:</b> ${addr.slice(0,8)}...${addr.slice(-4)}<br><b>SOL Balance:</b> ${sol} SOL<br><b>Transactions Found:</b> ${txs.length}<br><b>Token Holdings:</b> Use Phantom Connect to see full token list<br><b>Suspicious Indicators:</b> ${txs.length==0?'No transactions found':'No obvious suspicious pattern in last 5 txs'}<br><span class="small">Source: Solana Mainnet RPC • ${new Date().toLocaleString('en-US')}</span></div>`;
-    document.getElementById('txList').innerHTML=txs.length?txs.map(t=>`<div style="padding:8px 0;border-bottom:1px solid #334155"><span class="small">${t.signature.slice(0,20)}...</span><br>Slot: ${t.slot} • ${new Date(t.blockTime*1000).toLocaleString('en-US')} • ${t.err?'❌ Failed':'✅ Success'}</div>`).join(''):`<p class="small">No transactions found for this wallet.</p>`;
-  }catch(e){ box.innerHTML=`<div class="result">❌ Analysis failed. Check address and try again.</div>`; }
-}
-// ===== PROPERTY - SHA-256 =====
 let currentHash='';
 async function calcHash(){
   const f=document.getElementById('docFile').files[0];
@@ -240,4 +270,4 @@ function verifyProperty(){
 }
 </script>
 </body>
-</html>
+  </html>
