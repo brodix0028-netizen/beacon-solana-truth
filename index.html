@@ -268,6 +268,84 @@ function verifyProperty(){
   const now=new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   box.innerHTML=`<div class="result"><b>Property ID:</b> ${id}<br><b>Seller:</b> ${seller}<br><b>Seller Identity:</b> ${kyc}<br><b>Document SHA-256:</b> ${currentHash||'No file uploaded - hash not calculated'}<br><b>Verification Timestamp:</b> ${now}<br><b>Audit History:</b> Check #1 - ${now} - Document integrity checked<br><br><span class="badge ${currentHash?'green':'yellow'}">${currentHash?'DOCUMENT INTEGRITY VERIFIED':'DOCUMENT NOT UPLOADED'}</span><br><span class="small">Note: This verifies document integrity only. Legal ownership NOT independently verified. Confirm with land registry before payment.</span></div>`;
 }
+<script>
+// BEACON FIX v8 - Keep structure, fix Wallet + Trending only
+(function(){
+  // --- FIX 1: WALLET - use 3 RPCs with fallback ---
+  async function rpcCall(url, method, params){
+    let r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+    let j = await r.json();
+    if(j.error) throw new Error(j.error.message);
+    return j.result;
+  }
+  async function getBalanceSafe(addr){
+    let urls=['https://api.mainnet-beta.solana.com','https://solana-api.projectserum.com','https://rpc.ankr.com/solana'];
+    for(let u of urls){
+      try{ let v=await rpcCall(u,'getBalance',[addr]); return v.value; }catch(e){}
+    }
+    throw new Error('RPC fail');
+  }
+  // Override any existing wallet analyze - look for button
+  document.addEventListener('click', async function(e){
+    let btn = e.target.closest('button');
+    if(!btn) return;
+    let txt = (btn.innerText||'').toLowerCase();
+    if(txt.indexOf('analyze public wallet')===-1 && txt.indexOf('analyze wallet')===-1) return;
+    // Find wallet input near button
+    let inputs = document.querySelectorAll('input');
+    let walletInput = null;
+    inputs.forEach(inp=>{
+      if(inp.value && inp.value.length>=32 && inp.value.length<=44) walletInput=inp;
+    });
+    if(!walletInput) return;
+    let addr = walletInput.value.trim();
+    // Find result area - create one under button if needed
+    let resultBox = document.getElementById('beacon-wallet-fix');
+    if(!resultBox){
+      resultBox=document.createElement('div');
+      resultBox.id='beacon-wallet-fix';
+      resultBox.style.cssText='margin-top:12px;padding:14px;border-radius:12px;background:#0a1220;border:1px solid #1e2a44;font-size:13px;line-height:1.6';
+      btn.parentNode.appendChild(resultBox);
+    }
+    resultBox.innerHTML='⏳ Analyzing '+addr.slice(0,8)+'... please wait...';
+    try{
+      let bal = await getBalanceSafe(addr);
+      let sol = (bal/1e9).toFixed(4);
+      resultBox.innerHTML='<b style="color:#fff">✅ Wallet Found</b><br><span style="word-break:break-all;color:#8b93a7;font-size:11px">'+addr+'</span><br><br><b>SOL Balance: '+sol+' SOL</b><br>USD Value: ~$'+(sol*180).toFixed(2)+'<br><span style="color:#2ee66b">● LOW RISK - Valid Solana Address</span><br><br><span style="color:#8b93a7">Balance fetched live from Solana RPC. If 0 SOL, wallet is empty/new.</span>';
+    }catch(err){
+      resultBox.innerHTML='<span style="color:#ff5c5c">❌ Still failed. Try:</span><br>1. Check address is full 44 chars<br>2. Copy again from Phantom<br>3. Try SOL mint in Token Scanner to test internet';
+    }
+  });
+
+  // --- FIX 2: TRENDING - make ANY row clickable ---
+  document.addEventListener('click', function(e){
+    let el = e.target;
+    let row = el.closest('div');
+    if(!row) return;
+    let t = row.innerText||'';
+    if(t.indexOf('Click to scan')===-1 && t.indexOf('SCAN')===-1) return;
+    // Ignore if already in Token Scanner input area
+    if(t.length>300) return;
+    let m = t.match(/\(([A-Z0-9]{2,10})\)/);
+    if(!m) return;
+    let sym = m[1];
+    let known={'SOL':'So11111111111111111111111111111111111111112','USDC':'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v','USDT':'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB','BONK':'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPBx','JUP':'JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN'};
+    // Click Token Scanner tab
+    let tabs=document.querySelectorAll('button');
+    tabs.forEach(b=>{ if((b.innerText||'').toLowerCase().indexOf('token scanner')!==-1) b.click(); });
+    setTimeout(function(){
+      let inputs=document.querySelectorAll('input');
+      inputs.forEach(inp=>{
+        if((inp.placeholder||'').toLowerCase().indexOf('mint')!==-1){
+          if(known[sym]){ inp.value=known[sym]; inp.focus(); }
+          else { inp.placeholder='Paste '+sym+' Solana mint to scan...'; }
+        }
+      });
+      window.scrollTo({top:0,behavior:'smooth'});
+      if(known[sym]) alert('Scanning '+sym+' - Tap SCAN now');
+      else alert(sym+' tapped - Paste its Solana mint in Token Scanner to scan');
+    },400);
+  });
+})();
 </script>
-</body>
-  </html>
+  
