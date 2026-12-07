@@ -3,180 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEACON PRO - Global Token Intelligence & Document Integrity</title>
-<meta name="description" content="BEACON PRO - Real-time token risk signals and tamper-proof document integrity. Built in PHL, For The World.">
+<title>BEACON - Check If This Token Can Rug You</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Inter,system-ui,-apple-system,sans-serif;background:#050816;color:#fff;line-height:1.6}
-  .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #1e293b;position:sticky;top:0;background:#050816;z-index:10}
-  .logo{font-weight:800;font-size:22px;letter-spacing:-0.5px}.logo span{color:#38bdf8}
-  .badge{background:#0ea5e9;color:#fff;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700}
-  .hero{text-align:center;padding:50px 20px 20px;max-width:900px;margin:0 auto}
-  .hero h1{font-size:46px;line-height:1.1;letter-spacing:-1.2px}
-  .hero h1 span{color:#38bdf8}
-  .hero p{color:#94a3b8;margin:18px auto;max-width:640px;font-size:17px}
-  .grid{max-width:1100px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .card{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:24px}
-  .card h2{font-size:20px;margin-bottom:6px}
-  .card p{color:#94a3b8;font-size:14px}
-  .card input{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;margin:12px 0}
-  .btn{width:100%;padding:13px;border:none;border-radius:10px;background:#0ea5e9;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
-  .btn:hover{background:#0284c7}
-  .btn-green{background:#059669}.btn-green:hover{background:#047857}
-  .result{margin-top:14px;background:#020617;border:1px solid #1e293b;border-radius:10px;padding:14px;font-size:13px;white-space:pre-wrap;min-height:70px;color:#e2e8f0;word-break:break-all}
-  .score-wrap{display:flex;align-items:center;gap:20px;margin:16px 0}
-  .score-circle{width:110px;height:110px;border-radius:50%;border:8px solid #22c55e;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;background:#020617}
-  .score-circle b{font-size:32px;line-height:1}.score-circle span{font-size:11px;color:#94a3b8}
-  .pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;margin:2px}
-  .pill-green{background:#14532d;color:#bbf7d0}.pill-red{background:#7f1d1d;color:#fecaca}.pill-yellow{background:#713f12;color:#fef08a}.pill-blue{background:#1e3a8a;color:#bfdbfe}
-  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-  .stat{background:#020617;border:1px solid #1e293b;border-radius:10px;padding:12px}
-  .stat small{color:#94a3b8;font-size:11px}.stat b{font-size:16px;display:block}
-  .wallet-map{margin-top:14px;background:#020617;border:1px solid #1e293b;border-radius:10px;padding:12px;font-size:12px;color:#94a3b8}
-  .wallet-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#38bdf8;margin:2px}
-  .pricing{max-width:1100px;margin:50px auto;padding:0 20px;text-align:center}
-  .price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:24px;text-align:left}
-  .price-card{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:22px}
-  .price-card.featured{border-color:#0ea5e9;background:#0c1a2e}
-  .price{font-size:30px;font-weight:800;margin:8px 0}.price span{font-size:13px;color:#94a3b8;font-weight:400}
-  .disclaimer{max-width:800px;margin:30px auto;text-align:center;color:#64748b;font-size:12px;padding:0 20px}
-  .footer{text-align:center;padding:28px;color:#475569;font-size:13px;border-top:1px solid #1e293b}
-  .section-title{font-size:14px;color:#38bdf8;font-weight:700;letter-spacing:1px;margin:18px 0 6px}
-  @media(max-width:800px){.grid,.price-grid{grid-template-columns:1fr}.hero h1{font-size:33px}.score-wrap{flex-direction:column;align-items:flex-start}}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system, Arial, sans-serif}
+  body{background:#04060f;color:#fff;padding:16px;max-width:480px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .logo{font-size:22px;font-weight:900}
+  .logo span{color:#3aa0ff}
+  .cta{background:linear-gradient(90deg,#2f7bff,#00c6ff);border:none;color:#fff;padding:12px 16px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
+  h1{font-size:32px;line-height:1.15;margin:10px 0}
+  h1 span{color:#3aa0ff}
+  .sub{color:#a8b3c7;font-size:15px;line-height:1.6;margin-bottom:18px}
+  .scan-box{background:#0b1226;border:1px solid #1e2e4a;border-radius:16px;padding:16px;margin-bottom:20px}
+  .scan-box input{width:100%;padding:14px;border-radius:10px;border:1px solid #2a3a5a;background:#04060f;color:#fff;font-size:14px;margin-bottom:10px}
+  .scan-box button{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(90deg,#2f7bff,#00c6ff);color:#fff;font-weight:900;font-size:15px;cursor:pointer}
+  .hint{font-size:12px;color:#8a97ad;margin-top:8px;text-align:center}
+  .section-title{font-size:21px;margin:28px 0 14px}
+  .section-desc{color:#a8b3c7;font-size:14px;line-height:1.6;margin-bottom:16px}
+  .card{background:#0b1226;border:1px solid #1e2e4a;border-radius:16px;padding:16px;margin-bottom:12px}
+  .card h3{font-size:16px;margin-bottom:6px}
+  .card p{color:#a8b3c7;font-size:14px;line-height:1.6}
+  .card b{color:#fff}
+  .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;margin:8px 0}
+  .safe{background:#0f2e1f;color:#2ee57a}
+  .warn{background:#2e240f;color:#ffb02e}
+  .danger{background:#2e0f0f;color:#ff4d4d}
+  .guide{background:#0e1a2e;border-left:3px solid #3aa0ff;padding:10px 12px;margin-top:10px;border-radius:0 8px 8px 0;font-size:13px;line-height:1.6;color:#cbd5e1}
+  .faq{background:#0b1226;border:1px solid #1e3a4a;border-radius:16px;margin-bottom:12px;overflow:hidden}
+  .faq-head{padding:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+  .faq-head h3{font-size:16px}
+  .faq-head span{color:#00c6ff;font-size:20px}
+  .faq-body{display:none;padding:0 16px 16px 16px;color:#a8b3c7;font-size:14px;line-height:1.65}
+  .faq.open .faq-body{display:block}
+  .verdict{border-radius:16px;padding:18px;margin:16px 0;text-align:center}
+  .verdict h3{font-size:20px;margin-bottom:6px}
+  .verdict p{font-size:14px;line-height:1.6}
+  .bottom-cta{margin:28px 0;text-align:center}
+  .bottom-cta button{padding:16px 28px;border:none;border-radius:12px;background:linear-gradient(90deg,#2f7bff,#00c6ff);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+  .footer{font-size:12px;color:#6b7a90;text-align:center;margin-bottom:20px;line-height:1.6}
+  #result{margin-top:14px;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="logo">BEACON <span>PRO</span></div>
-  <div><span class="badge">LIVE • VERIFIED BY WORKER</span></div>
-</nav>
+<div class="top">
+  <div class="logo">BEACON<span>.</span></div>
+  <button class="cta" onclick="document.getElementById('scanInput').focus()">SCAN A TOKEN</button>
+</div>
 
-<header class="hero">
-  <p style="color:#38bdf8;font-weight:700;letter-spacing:1px;font-size:12px">BUILT IN PHL • FOR THE WORLD</p>
-  <h1>Trust, Verified.<br><span>Tokens & Documents.</span></h1>
-  <p>Real-time token risk signals and tamper-proof document integrity. All verification is performed by BEACON Worker + D1 Database. Not by browser. Not by screenshot.</p>
-  <small style="color:#64748b">Global Infrastructure • Server-Side Verification • Publicly Auditable</small>
-</header>
+<h1>Check if this token can <span>rug you</span> in 30 seconds.</h1>
+<p class="sub">Paste the token address. We check 7 properties that actually matter. For each one, we tell you what it means, why it matters, and what to do.</p>
 
-<main class="grid">
+<div class="scan-box">
+  <input id="scanInput" placeholder="Paste Solana token address...">
+  <button onclick="scanToken()">SCAN TOKEN</button>
+  <div class="hint">Try SOL: So11111111111111111111111111111111111111112</div>
+  <div id="result"></div>
+</div>
 
-  <!-- TOKEN SCANNER -->
-  <section class="card">
-    <h2>Token Risk Scanner</h2>
-    <p>Enter a Solana token address. Worker will check Mint Authority, Freeze Authority, Liquidity, and Volume from on-chain and market sources.</p>
-    <input id="tokenInput" type="text" placeholder="Enter Solana token address">
-    <button class="btn" id="scanBtn">Scan Token via Worker</button>
+<!-- HOW TO USE -->
+<h2 class="section-title">How to use BEACON</h2>
+<p class="section-desc">3 steps. No coding. No guessing.</p>
+<div class="card"><h3>1. Paste the address</h3><p>Copy the token address from DexScreener, Jupiter, or the project page. Paste it above. <b>Why:</b> The address is the ID of the token. Without it, we cannot check anything.</p></div>
+<div class="card"><h3>2. Press Scan</h3><p>We check mint, freeze, liquidity, holders, volume, and price. <b>Why:</b> These 7 checks show if the creator still has power to hurt holders.</p></div>
+<div class="card"><h3>3. Read the Verdict</h3><p>Do not just look at the score. Read each card. <b>Why:</b> A token can score 70 but still have 1 fatal problem. One red flag can be enough to avoid it.</p></div>
 
-    <div class="score-wrap">
-      <div class="score-circle" id="scoreCircle"><b id="scoreNum">--</b><span>RISK SCORE</span></div>
-      <div>
-        <div id="tokenPills"><span class="pill pill-blue">Awaiting Scan</span></div>
-        <p id="tokenSummary" style="margin-top:8px">Enter a token address to begin server-side analysis.</p>
-      </div>
-    </div>
+<!-- FULL PROPERTY GUIDE -->
+<h2 class="section-title">Full Property Guide - Every Check Explained</h2>
+<p class="section-desc">This is what we check for every token. Learn it once, use it forever.</p>
 
-    <div class="stat-grid">
-      <div class="stat"><small>Mint Authority</small><b id="statMint">--</b></div>
-      <div class="stat"><small>Freeze Authority</small><b id="statFreeze">--</b></div>
-      <div class="stat"><small>Liquidity</small><b id="statLiq">--</b></div>
-      <div class="stat"><small>Volume 24h</small><b id="statVol">--</b></div>
-      <div class="stat"><small>Holders</small><b id="statHolders">--</b></div>
-      <div class="stat"><small>Top Holder</small><b id="statTop">--</b></div>
-    </div>
+<!-- 1 MINT -->
+<div class="card">
+  <h3>1. Mint Authority</h3>
+  <p><b>What it is:</b> Can the creator create new tokens after launch?</p>
+  <p><b>Why it matters:</b> If mint is ON, they can print unlimited new tokens and sell them. Your tokens lose value because supply keeps growing.</p>
+  <span class="badge safe">SAFE: Mint Revoked</span>
+  <p>Creator cannot print more. Supply is fixed. This is what you want.</p>
+  <span class="badge danger">DANGER: Mint Enabled</span>
+  <p>Creator can print more anytime. High rug risk.</p>
+  <div class="guide"><b>Guidance:</b> If Mint is Enabled, do not buy a large amount. Ask the team: When will you revoke mint? If they cannot answer, avoid.</div>
+</div>
 
-    <div class="wallet-map">
-      <b style="color:#fff">Wallet Distribution Map</b><br>
-      <span id="walletDots">No data yet. Scan a token to load wallet distribution.</span><br>
-      <small id="walletNote"></small>
-    </div>
+<!-- 2 FREEZE -->
+<div class="card">
+  <h3>2. Freeze Authority</h3>
+  <p><b>What it is:</b> Can the creator freeze your wallet so you cannot sell or transfer?</p>
+  <p><b>Why it matters:</b> If freeze is ON, they can lock your tokens. You own them on paper, but you cannot move them.</p>
+  <span class="badge safe">SAFE: Freeze Revoked</span><p> No one can freeze your wallet.</p>
+  <span class="badge danger">DANGER: Freeze Enabled</span><p> They can freeze any holder.</p>
+  <div class="guide"><b>Guidance:</b> If Freeze is Enabled, treat it as a red flag. Only buy if you fully trust the team and they have a clear reason.</div>
+</div>
 
-    <div class="result" id="tokenResult">Worker Status: Ready. Last verification will appear here with timestamp and source.</div>
-  </section>
+<!-- 3 LIQUIDITY -->
+<div class="card">
+  <h3>3. Liquidity</h3>
+  <p><b>What it is:</b> How much money is locked in the pool so you can buy and sell?</p>
+  <p><b>Why it matters:</b> No liquidity = no exit. Price can look high, but you cannot sell.</p>
+  <span class="badge safe">SAFE: $50,000+ Locked</span><p> Healthy. You can sell a normal amount.</p>
+  <span class="badge warn">WARNING: $5,000 - $50,000</span><p> Low. You can sell small amounts, but a big sell will crash price.</p>
+  <span class="badge danger">DANGER: $0 or Unlocked</span><p> Creator can pull liquidity anytime. This is the classic rug pull.</p>
+  <div class="guide"><b>Guidance:</b> Check if liquidity is BURNED or LOCKED. If it says Unlocked, do not buy. They can remove it in one click.</div>
+</div>
 
-  <!-- DOCUMENT INTEGRITY -->
-  <section class="card">
-    <h2>Document Integrity - Land Title / Certificate</h2>
-    <p>Upload a document. Worker will generate SHA-256, register it in D1, and return a Verification ID that anyone can check.</p>
+<!-- 4 HOLDERS -->
+<div class="card">
+  <h3>4. Top Holders</h3>
+  <p><b>What it is:</b> Who owns most of the supply?</p>
+  <p><b>Why it matters:</b> If 1 wallet owns 80%, one sell can drop price by 50% or more.</p>
+  <span class="badge safe">SAFE: Top 10 hold less than 30%</span>
+  <span class="badge warn">WARNING: Top holder owns 30% - 50%</span>
+  <span class="badge danger">DANGER: One wallet owns 50%+</span>
+  <div class="guide"><b>Guidance:</b> Look for distribution. Many small holders = safer. One big holder = they control the price.</div>
+</div>
 
-    <div class="section-title">STEP 1 - REGISTER DOCUMENT</div>
-    <input id="fileInput" type="file">
-    <input id="ownerInput" type="text" placeholder="Owner Name / Land Title No. / Certificate No.">
-    <button class="btn" id="verifyBtn">Register & Verify via Worker</button>
-    <div class="result" id="docResult">Select a file to start Worker verification.</div>
+<!-- 5 VOLUME -->
+<div class="card">
+  <h3>5. Volume 24h</h3>
+  <p><b>What it is:</b> How much trading happened in the last 24 hours?</p>
+  <p><b>Why it matters:</b> High volume = real interest. Zero volume = dead token or fake price.</p>
+  <span class="badge safe">SAFE: $100,000+ in 24h</span>
+  <span class="badge warn">WARNING: $1,000 - $100,000</span>
+  <span class="badge danger">DANGER: Less than $1,000</span>
+  <div class="guide"><b>Guidance:</b> If volume is $0 but price is pumping, it is likely fake. Real tokens have real trading.</div>
+</div>
 
-    <div class="section-title">STEP 2 - COMPARE FILE (TAMPER CHECK)</div>
-    <input id="file2Input" type="file">
-    <button class="btn" id="compareBtn" style="background:#7c3aed">Compare File 2 vs Registered File</button>
-    <div class="result" id="compareResult">Select a second file to check if it is identical or tampered.</div>
+<!-- 6 PRICE -->
+<div class="card">
+  <h3>6. Price + Market Cap</h3>
+  <p><b>What it is:</b> Current price from CoinGecko and total value of all tokens.</p>
+  <p><b>Why it matters:</b> Low market cap = high volatility. A $10,000 buy can move price 50%.</p>
+  <span class="badge safe">SAFE: Market cap over $1M + stable price</span>
+  <span class="badge warn">WARNING: Market cap under $100k</span>
+  <div class="guide"><b>Guidance:</b> Do not judge by price alone. $0.0001 can still be expensive if supply is 1 trillion. Always check market cap.</div>
+</div>
 
-    <div class="section-title">STEP 3 - PUBLIC VERIFY (FOR CLIENT / BUYER)</div>
-    <input id="verifyIdInput" type="text" placeholder="Enter Verification ID: BEACON-PHL-XXXXXX">
-    <button class="btn btn-green" id="publicVerifyBtn">Check Public Verification</button>
-    <div class="result" id="publicResult">Enter a Verification ID to check authenticity. Worker will answer from D1 database.</div>
+<!-- 7 CONTRACT -->
+<div class="card">
+  <h3>7. Contract / Token Age</h3>
+  <p><b>What it is:</b> When was the token created? Is the contract verified?</p>
+  <p><b>Why it matters:</b> A token created 10 minutes ago with no website and no locked liquidity is far riskier than a 1-year-old token.</p>
+  <span class="badge safe">SAFE: Older than 90 days + website + socials</span>
+  <span class="badge warn">WARNING: Less than 7 days old</span>
+  <div class="guide"><b>Guidance:</b> New tokens are not automatically scams, but you must be extra careful. Smaller amount, tighter plan.</div>
+</div>
 
-    <div class="section-title">SAVED VERIFICATIONS (THIS SESSION)</div>
-    <div class="result" id="savedList">No verifications yet in this session.</div>
-  </section>
+<!-- VERDICT GUIDE -->
+<h2 class="section-title">How to read the Verdict</h2>
 
-</main>
+<div class="verdict" style="background:#0f2e1f">
+  <h3>SAFE - Score 75 to 100</h3>
+  <p>No major red flags. Mint revoked, freeze revoked, liquidity locked. You can consider buying with your normal plan. Still do your own research.</p>
+</div>
+<div class="verdict" style="background:#2e240f">
+  <h3>WARNING - Score 40 to 74</h3>
+  <p>1 or 2 problems found. Example: Liquidity is low, or top holder owns 40%. You can buy only a small amount, and set a clear exit plan.</p>
+</div>
+<div class="verdict" style="background:#2e0f0f">
+  <h3>AVOID - Score 0 to 39</h3>
+  <p>Multiple red flags. Example: Mint ON + Liquidity $0 + 1 wallet owns 70%. Do not buy. Even if friends are buying, the on-chain data says danger.</p>
+</div>
 
-<!-- PRICING -->
-<section class="pricing">
-  <h2>Simple Pricing, Global Access</h2>
-  <p style="color:#94a3b8">Start free. Upgrade when you need more.</p>
-  <div class="price-grid">
-    <div class="price-card"><strong>FREE</strong><div class="price">$0 <span>/ forever</span></div><p style="color:#94a3b8;font-size:14px">5 Token Scans / Day<br>3 Document Verifications / Day<br>Public Verify Link<br>Community Support</p></div>
-    <div class="price-card featured"><strong>PRO ★ MOST POPULAR</strong><div class="price">$9 <span>/ month</span></div><p style="color:#94a3b8;font-size:14px">Unlimited Token Scans<br>Unlimited Document Verifications<br>PDF Integrity Certificate<br>Priority Support</p></div>
-    <div class="price-card"><strong>BUSINESS / API</strong><div class="price">$49 <span>/ month</span></div><p style="color:#94a3b8;font-size:14px">API Access<br>Bulk Verification<br>Team Accounts<br>Dedicated Support</p></div>
-  </div>
-</section>
+<!-- FAQ -->
+<h2 class="section-title">Questions everyone asks before they scan</h2>
 
-<p class="disclaimer">DISCLAIMER: BEACON PRO provides risk signals based on on-chain and market data verified by Worker. A risk score is not a safety guarantee and is not financial advice. Document verification confirms that a file hash matches a registered record in BEACON D1 database. It does not replace legal verification by government registry. Always do your own research.</p>
+<div class="faq"><div class="faq-head" onclick="this.parentElement.classList.toggle('open')"><h3>Will you actually detect a rug?</h3><span>-</span></div><div class="faq-body">Yes, if the danger is on-chain. If mint is on, freeze is on, liquidity is $0, or one wallet holds everything, we flag it. What we cannot detect is the team just disappearing. That is why we show you the WHY, not just a score.</div></div>
+<div class="faq"><div class="faq-head" onclick="this.parentElement.classList.toggle('open')"><h3>Do I need to know coding?</h3><span>-</span></div><div class="faq-body">No. You just paste the address. We handle the checking. You just read the plain explanation: safe, risky, or avoid.</div></div>
+<div class="faq"><div class="faq-head" onclick="this.parentElement.classList.toggle('open')"><h3>What if the score is low, like 20?</h3><span>-</span></div><div class="faq-body">Do not buy a large amount. A score of 20 means one or more red flags. Check which one. If it is liquidity at $0, skip it. If it is just a new token with no holders yet, only use a small amount if you understand the risk.</div></div>
+<div class="faq"><div class="faq-head" onclick="this.parentElement.classList.toggle('open')"><h3>What if the token is new?</h3><span>+</span></div><div class="faq-body">New does not mean scam. But new plus mint ON plus no liquidity equals very risky. We tell you exactly which part is risky so you can decide, not just guess.</div></div>
+<div class="faq"><div class="faq-head" onclick="this.parentElement.classList.toggle('open')"><h3>Can I trust the score 100%?</h3><span>-</span></div><div class="faq-body">No tool can promise 100%. BEACON shows you on-chain facts, not promises from the team. Use it as your first filter before you put money in.</div></div>
 
-<footer class="footer">© 2026 BEACON PRO • Built in PHL, For The World • Powered by Cloudflare Workers, D1, R2, Solana & CoinGecko</footer>
+<div class="bottom-cta"><button onclick="document.getElementById('scanInput').focus()">SCAN A TOKEN NOW</button></div>
+<p class="footer">BEACON - On-chain facts, not hype<br>Not financial advice. Always check before you buy.</p>
 
 <script>
-  // ===== CONFIG - REPLACE WITH YOUR REAL WORKER URL =====
-  const WORKER_URL = "https://beacon-pro-worker.YOUR-SUBDOMAIN.workers.dev";
-  // Example: https://beacon-pro-worker.ra-ul.workers.dev
-
-  const $ = (id) => document.getElementById(id);
-  let saved = [];
-  let lastHash = "";
-
-  function renderSaved() {
-    if (saved.length === 0) { $("savedList").textContent = "No verifications yet in this session."; return; }
-    $("savedList").textContent = saved.map((s, i) => `${i+1}. ${s.file} | ID: ${s.id} | ${s.time} | ${s.status}`).join("\n");
-  }
-
-  async function sha256(file) {
-    const buf = await file.arrayBuffer();
-    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
-    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
-  }
-
-  // ===== TOKEN SCAN - VIA WORKER =====
-  $("scanBtn").addEventListener('click', async () => {
-    const addr = $("tokenInput").value.trim();
-    if (!addr) { $("tokenResult").textContent = "Please enter a valid Solana token address."; return; }
-    $("tokenResult").textContent = "Asking BEACON Worker... Checking Mint / Freeze / Liquidity / Volume...";
-    $("tokenSummary").textContent = "Verifying via Worker...";
-
-    try {
-      const res = await fetch(`${WORKER_URL}/api/scan?mint=${encodeURIComponent(addr)}`).then(r => r.json());
-
-      // If Worker is not yet deployed, show fallback with clear message
-      if (!res || res.error) throw new Error("Worker not responding");
-
-      $("scoreNum").textContent = res.score ?? "--";
-      $("statMint").textContent = res.mint_authority || "Disabled";
-      $("statFreeze").textContent = res.freeze_authority || "Disabled";
-      $("statLiq").textContent = res.liquidity || "--";
-      $("statVol").textContent = res.volume_24h || "--";
-      $("statHolders").textContent = res.holders || "--";
-      $("statTop").textContent = res.top_holder || "--";
-      $("tokenPills").innerHTML = "";
-      // Use textContent for safety in pills - build via DOM
-      (res.flags || ["Verified by Worker"]).forEach(f => {
-        const s
+async function scanToken(){
+  const addr = document.getElementById('scanInput').value.trim();
+  const res = document.getElementById('result');
+  if(!addr){ res.innerHTML = 'Please paste a token address first.'; return; }
+  res.innerHTML = 'Scanning... checking mint, freeze, liquidity, holders, volume...';
+  try{
+    const r = await fetch('/api/solscan?token=' + encodeURIComponent(addr));
+    const d = await r.json();
+    res.innerHTML = '<b>Raw Result:</b><br>' + JSON.stringify(d).slice(0,800);
+  }catch(e){ res.innerHTML = 'Could not scan right now. Please try again.'; }
+}
+</script>
+</body>
+</html>
