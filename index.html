@@ -82,27 +82,23 @@ input:focus{border-color:#00E5FF}
 <button class="tab" onclick="showTab('property',this)">🏠 Property + Hash</button>
 </div>
 
-<!-- MARKET -->
 <div id="market" class="panel active"><div class="card"><h3>Market Intelligence</h3><p>Live prices. CoinGecko + DexScreener fallback.</p><div id="marketList" class="result">Loading market...</div><button class="btn btn-cyan" style="margin-top:10px" onclick="loadMarket()">↻ Refresh Market</button></div></div>
 
-<!-- SCAN -->
 <div id="scan" class="panel"><div class="card"><h3>Deep Risk Scanner</h3><p>Paste Solana CA. Rejects Ethereum 0x. Real DexScreener data.</p><input id="scanInput" placeholder="Paste Solana CA"><button class="btn btn-cyan" onclick="scanToken()">SCAN NOW →</button><div id="scanResult" class="result">Ready. Try Demo WIF below.</div><button class="btn btn-ghost" style="margin-top:10px" onclick="document.getElementById('scanInput').value='EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm';scanToken()">Try Demo Token (WIF)</button></div></div>
 
-<!-- WALLET -->
 <div id="wallet" class="panel"><div class="card"><h3>Wallet Intelligence</h3><p>No private key. Ever. Tries 3 RPCs.</p><input id="walletInput" placeholder="Paste Solana Wallet Address"><button class="btn btn-cyan" onclick="checkWallet()">Check Wallet →</button><div id="walletResult" class="result">Enter a wallet address.</div></div></div>
 
-<!-- PROPERTY -->
 <div id="property" class="panel">
 <div class="card">
 <h3>🔐 SHA-256 Document Integrity</h3>
-<p>1. Upload File 1 → Get Hash 1<br>2. Upload File 2 → Auto-check<br>3. If Match → ✅ AUTO-SAVED<br>4. If Not Match → ❌ FAILED - Not Saved</p>
+<p>1. Upload File 1 → Get Hash 1<br>2. Upload File 2 → Auto-check<br>3. If Match → ✅ AUTO-SAVED<br>4. If Not Match → ❌ Files do NOT match, please try again</p>
 
 <div class="label">FILE 1 - ORIGINAL</div>
 <div class="filebox"><input type="file" id="file1" onchange="hashFile1(event)"><span id="file1Name" style="font-size:12px;color:#94A3B8">No file</span></div>
 <div id="hash1Result" class="result">No file yet. Choose File 1 above.</div>
 
 <div class="label">FILE 2 - VERIFY</div>
-<div style="text-align:center;font-size:12px;color:#94A3B8;margin:6px 0">⬇️ If Match = Auto-Saved, If Not Match = Failed ⬇️</div>
+<div style="text-align:center;font-size:12px;color:#94A3B8;margin:6px 0">⬇️ If Match = Auto-Saved, If Not Match = Files do NOT match, please try again ⬇️</div>
 <div class="filebox"><input type="file" id="file2" onchange="verifyFile(event)"><span id="file2Name" style="font-size:12px;color:#94A3B8">No file</span></div>
 <div id="verifyResult" class="result">Upload File 2 here to verify.</div>
 
@@ -118,7 +114,6 @@ input:focus{border-color:#00E5FF}
 <script>
 function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active')}
 
-// MARKET
 async function loadMarket(){
   const el=document.getElementById('marketList'); el.textContent='Loading market...';
   try{
@@ -136,7 +131,6 @@ async function loadMarket(){
 }
 loadMarket();
 
-// SCAN
 async function scanToken(){
   const ca=document.getElementById('scanInput').value.trim(); const out=document.getElementById('scanResult');
   if(!ca){out.textContent='Paste a Solana CA first.';return}
@@ -154,7 +148,6 @@ async function scanToken(){
   }catch(e){out.textContent='DexScreener busy. Tap SCAN again in 10 sec.'}
 }
 
-// WALLET
 async function checkWallet(){
   const w=document.getElementById('walletInput').value.trim(); const out=document.getElementById('walletResult');
   if(!w||w.length<32){out.textContent='Invalid wallet.';return}
@@ -170,7 +163,6 @@ async function checkWallet(){
   out.textContent='All RPCs busy. Try again in 30 sec or try on WiFi.';
 }
 
-// PROPERTY - MATCH = AUTO SAVE, NOT MATCH = FAILED
 let firstHash=''; let firstFileName='';
 async function sha256(file){
   const buf=await file.arrayBuffer();
@@ -193,7 +185,7 @@ async function verifyFile(e){
   const out=document.getElementById('verifyResult');
   if(!firstHash){
     out.className='result tampered';
-    out.textContent='❌ FAILED - No File 1 yet.\nUpload File 1 first, then File 2.';
+    out.textContent='❌ Files do NOT match, please try again.\n\nUpload File 1 first, then File 2.';
     return;
   }
   const hex2=await sha256(f);
@@ -202,18 +194,22 @@ async function verifyFile(e){
     localStorage.setItem('beacon_saved_file',f.name);
     localStorage.setItem('beacon_saved_date',new Date().toLocaleString());
     out.className='result match';
-    out.textContent=`✅ MATCH - AUTO-SAVED\nFile 1: ${firstFileName}\nFile 2: ${f.name}\nHash:\n${hex2}\n\nBoth files are identical. Document is authentic. Saved automatically.`;
+    out.textContent=`✅ MATCH - AUTO-SAVED\nFile 1: ${firstFileName}\nFile 2: ${f.name}\n\nBoth files are identical. Document is authentic. Saved automatically.`;
     renderSaved();
   }else{
     out.className='result tampered';
-    out.textContent=`❌ FAILED - Files Do NOT Match\nFile 1 Hash:\n${firstHash}\nFile 2 Hash:\n${hex2}\n\nHashes are different. File was changed / different file. NOT SAVED.`;
+    out.textContent=`❌ Files do NOT match, please try again.\n\nFile 1: ${firstFileName}\nFile 2: ${f.name}\n\nThe two files are different. Upload the same file again.`;
   }
 }
 function renderSaved(){
   const el=document.getElementById('savedList');
   const h=localStorage.getItem('beacon_saved_hash');
   const fn=localStorage.getItem('beacon_saved_file');
-  const dt=localStorage.getItem('beacon_saved_date');
+  let dt=localStorage.getItem('beacon_saved_date');
+  if(h && (!dt || dt==='null' || dt==='undefined')){
+    dt=new Date().toLocaleString();
+    localStorage.setItem('beacon_saved_date',dt);
+  }
   if(h) el.textContent=`✅ SAVED:\nFile: ${fn}\nDate: ${dt}\nHash:\n${h}`;
   else el.textContent='No saved hashes yet. Upload 2 matching files to auto-save.';
 }
@@ -224,10 +220,13 @@ function clearSaved(){
   firstHash=''; firstFileName='';
   document.getElementById('file1').value=''; document.getElementById('file2').value='';
   document.getElementById('file1Name').textContent='No file'; document.getElementById('file2Name').textContent='No file';
+  document.getElementById('hash1Result').textContent='No file yet. Choose File 1 above.';
+  document.getElementById('hash1Result').className='result';
   renderSaved();
   document.getElementById('verifyResult').textContent='Cleared. Upload File 1 + File 2 again.';
+  document.getElementById('verifyResult').className='result';
 }
 renderSaved();
 </script>
 </body>
-</html>
+  </html>
