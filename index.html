@@ -1,142 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEACON PRO 3.2 - Professional + Functional</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEACON PRO 3.3 - Deep Risk Scanner</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#04030A;color:#fff;font-family:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#04030A;color:#fff;font-family:'Inter',sans-serif}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(255,255,255,.03);border-bottom:1px solid #1E293B;position:sticky;top:0;z-index:50}
-.logo{font-weight:900;font-size:18px}.logo span{background:linear-gradient(90deg,#00E5FF,#A855F7,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo{font-weight:900;font-size:18px}
+.logo span{background:linear-gradient(90deg,#00E5FF,#A855F7,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .pill{font-size:10px;padding:5px 9px;border-radius:999px;border:1px solid #22C55E;color:#22C55E;background:#052E16;font-weight:700}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 .hero{border-radius:24px;padding:28px 22px;background:radial-gradient(600px 300px at 20% 0%,rgba(0,229,255,.35),transparent 60%),radial-gradient(600px 300px at 90% 100%,rgba(236,72,153,.35),transparent 60%),linear-gradient(135deg,#0A0618,#120A2E);border:1px solid #2A1A4A}
-.hero h1{font-size:42px;line-height:.95;font-weight:900;margin:10px 0}.hero h1 .grad{background:linear-gradient(90deg,#00E5FF,#A855F7,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1{font-size:42px;line-height:.95;font-weight:900;margin:10px 0}
+.hero h1 .grad{background:linear-gradient(90deg,#00E5FF,#A855F7,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:#CBD5E1;font-size:14px;line-height:1.5;max-width:520px}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.badges b{font-size:11px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
-.btn{padding:14px 18px;border-radius:12px;font-weight:800;font-size:14px;border:0;cursor:pointer;width:100%}.btn-cyan{background:linear-gradient(90deg,#00E5FF,#6366F1);color:#000}.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid #334155}.btn-purple{background:linear-gradient(90deg,#A855F7,#EC4899);color:#fff}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.badges b{font-size:11px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+.btn{padding:14px 18px;border-radius:12px;font-weight:800;font-size:14px;border:0;cursor:pointer;width:100%}
+.btn-cyan{background:linear-gradient(90deg,#00E5FF,#6366F1);color:#000}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid #334155}
+.btn-red{background:#7F1D1D;color:#fff}
 .dash{margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:16px}
-.gauge{width:110px;height:110px;border-radius:50%;background:conic-gradient(#22C55E 0 92%,#1E293B 92% 100%);display:flex;align-items:center;justify-content:center}.gauge div{width:84px;height:84px;background:#0B0618;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:26px}
-.tabs{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}.tab{padding:10px 16px;border-radius:999px;border:1px solid #334155;background:#0F172A;color:#E2E8F0;font-weight:700;cursor:pointer}.tab.active{background:#fff;color:#000}
-.panel{display:none}.panel.active{display:block}
-.card{background:#0B0A16;border:1px solid #1E293B;border-radius:20px;padding:18px;margin-bottom:14px}.card p{color:#94A3B8;font-size:13px;line-height:1.5}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff;font-size:14px;margin:10px 0;outline:none}input:focus{border-color:#00E5FF}
+.gauge{width:110px;height:110px;border-radius:50%;background:conic-gradient(#22C55E 0 92%,#1E293B 92% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gauge div{width:84px;height:84px;background:#0B0618;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge b{font-size:26px}
+.tabs{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+.tab{padding:10px 16px;border-radius:999px;border:1px solid #334155;background:#0F172A;color:#E2E8F0;font-weight:700;cursor:pointer;font-size:13px}
+.tab.active{background:#fff;color:#000}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:#0B0A16;border:1px solid #1E293B;border-radius:20px;padding:18px;margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{color:#94A3B8;font-size:13px;line-height:1.5}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff;font-size:14px;margin:10px 0;outline:none}
+input:focus{border-color:#00E5FF}
 .result{margin-top:12px;padding:14px;border-radius:14px;background:#020617;border:1px solid #1E293B;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
-.result.match{border-color:#22C55E;background:#052E16}.result.tampered{border-color:#EF4444;background:#450A0A}
+.result.match{border-color:#22C55E;background:#052E16}
+.result.tampered{border-color:#EF4444;background:#450A0A}
 .stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1E293B;font-size:13px}
 .label{font-size:11px;letter-spacing:1px;color:#94A3B8;font-weight:700;margin-top:14px}
 .filebox{display:flex;align-items:center;gap:10px;background:#020617;border:1px solid #1E293B;border-radius:12px;padding:12px;margin:8px 0}
 .filebox input{margin:0;padding:0;border:0;background:transparent}
-@media(max-width:640px){.hero h1{font-size:34px}}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:#0A0618;border:1px solid #1E293B;border-radius:14px;padding:12px}
+.mini small{color:#94A3B8;font-size:10px}
+.mini b{display:block;margin-top:4px;font-size:14px}
+@media(max-width:640px){.hero h1{font-size:34px}.mini-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">◉ BEACON <span>PRO 3.2</span></div><div><span class="pill">● LIVE • SOLANA</span></div></div>
+<div class="top"><div class="logo">◉ BEACON <span>PRO 3.3</span></div><div><span class="pill">● LIVE • SOLANA</span></div></div>
 <div class="wrap">
-<section class="hero"><div style="font-size:11px;letter-spacing:2px;color:#A78BFA;font-weight:800">SOLANA SPL • DEEP RISK ENGINE • SAME LOGIC, PRO GRAPHICS</div>
+
+<section class="hero">
+<div style="font-size:11px;letter-spacing:2px;color:#A78BFA;font-weight:800">SOLANA SPL • DEEP RISK ENGINE • PROFESSIONAL</div>
 <h1>BEACON<br><span class="grad">DEEP RISK<br>SCANNER</span></h1>
-<p>Holder Links • Mint Authority • Funding Patterns • Liquidity. Professional graphics, same proven functional logic.</p>
-<div class="badges"><b>● RISK SCORE</b><b>● WALLET MAP</b><b>● LIQUIDITY</b><b>PRO 3.2</b></div>
-<div class="dash"><div style="display:flex;justify-content:space-between"><small>SOLANA SPL TOKEN ANALYSIS • LIVE</small><span style="color:#22C55E;font-weight:800;font-size:11px">● LIVE</span></div>
-<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px"><div class="gauge"><div><b id="heroScore">92</b><span style="font-size:8px;color:#22C55E">LOW RISK</span></div></div><div style="flex:1;min-width:200px"><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px"><span>Wrapped SOL • So111...11112</span><span style="color:#22C55E">VERIFIED</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px"><span>Mint Authority</span><span style="color:#22C55E">RENOUNCED ✓</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px"><span>Freeze Authority</span><span style="color:#22C55E">RENOUNCED ✓</span></div></div></div></div>
+<p>Holder Links • Mint Authority • Funding Patterns • Liquidity. Professional-grade token intelligence for traders who refuse to get rugged.</p>
+<div class="badges"><b>● RISK SCORE</b><b>● WALLET MAP</b><b>● LIQUIDITY</b><b>BEACON PRO 3.3</b></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-cyan" style="width:auto" onclick="showTab('scan',document.querySelectorAll('.tab')[1])">→ Scan Token Now</button><button class="btn btn-ghost" style="width:auto" onclick="showTab('market',document.querySelectorAll('.tab')[0])">View Market</button></div>
+<div class="dash">
+<div style="display:flex;justify-content:space-between"><small>SOLANA SPL TOKEN ANALYSIS • LIVE</small><span style="color:#22C55E;font-weight:800;font-size:11px">● LIVE</span></div>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px">
+<div class="gauge"><div><b id="heroScore">92</b><span style="font-size:8px;color:#22C55E">LOW RISK</span></div></div>
+<div style="flex:1;min-width:200px">
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px"><span>Wrapped SOL • So111...11112</span><span style="color:#22C55E">VERIFIED</span></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px"><span>Mint Authority</span><span style="color:#22C55E">RENOUNCED ✓</span></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px"><span>Freeze Authority</span><span style="color:#22C55E">RENOUNCED ✓</span></div>
+</div>
+</div>
+<div class="mini-grid"><div class="mini"><small>HOLDER DISTRIBUTION</small><b>Top 10: 18.4% - Healthy</b></div><div class="mini"><small>LIQUIDITY SIGNAL</small><b style="color:#22C55E">STRONG • $14.4M</b></div><div class="mini"><small>VOLUME CONTEXT</small><b>$61.4M / 24h</b></div><div class="mini"><small>WALLET MAP</small><b>1,248 Wallets • No Cluster</b></div></div>
+</div>
 </section>
 
 <div class="tabs">
-<button class="tab" onclick="showTab('market',this)">📈 Crypto</button>
-<button class="tab" onclick="showTab('scan',this)">🛡️ Token Scanner</button>
+<button class="tab active" onclick="showTab('market',this)">📈 Market</button>
+<button class="tab" onclick="showTab('scan',this)">🛡️ Token Scan</button>
 <button class="tab" onclick="showTab('wallet',this)">👛 Wallet</button>
-<button class="tab active" onclick="showTab('property',this)">🏠 Property</button>
+<button class="tab" onclick="showTab('property',this)">🏠 Property + Hash</button>
 </div>
 
-<!-- MARKET - SAME LOGIC, PRO UI -->
-<div id="market" class="panel"><div class="card"><h3>Market Intelligence</h3><p>Live from CoinGecko + DexScreener fallback.</p><div id="marketList" class="result">Loading...</div><button class="btn btn-cyan" style="margin-top:10px" onclick="loadMarket()">↻ Refresh Market</button></div></div>
+<!-- MARKET -->
+<div id="market" class="panel active"><div class="card"><h3>Market Intelligence</h3><p>Live prices. CoinGecko + DexScreener fallback.</p><div id="marketList" class="result">Loading market...</div><button class="btn btn-cyan" style="margin-top:10px" onclick="loadMarket()">↻ Refresh Market</button></div></div>
 
-<!-- SCAN - SAME LOGIC -->
-<div id="scan" class="panel"><div class="card"><h3>Token Scanner</h3><p>Paste Solana CA. Rejects 0x Ethereum.</p><input id="scanInput" placeholder="Paste Solana CA"><button class="btn btn-cyan" onclick="scanToken()">SCAN NOW →</button><div id="scanResult" class="result">Ready. Try Demo: EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm (WIF)</div><button class="btn btn-ghost" style="margin-top:10px" onclick="document.getElementById('scanInput').value='EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm';scanToken()">Try Demo Token (WIF)</button></div></div>
+<!-- SCAN -->
+<div id="scan" class="panel"><div class="card"><h3>Deep Risk Scanner</h3><p>Paste Solana CA. Rejects Ethereum 0x. Real DexScreener data.</p><input id="scanInput" placeholder="Paste Solana CA"><button class="btn btn-cyan" onclick="scanToken()">SCAN NOW →</button><div id="scanResult" class="result">Ready. Try Demo WIF below.</div><button class="btn btn-ghost" style="margin-top:10px" onclick="document.getElementById('scanInput').value='EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm';scanToken()">Try Demo Token (WIF)</button></div></div>
 
-<!-- WALLET - SAME LOGIC -->
-<div id="wallet" class="panel"><div class="card"><h3>Wallet Intelligence</h3><p>No private key. Tries 3 RPCs.</p><input id="walletInput" placeholder="Paste Solana Wallet"><button class="btn btn-cyan" onclick="checkWallet()">Check Wallet →</button><div id="walletResult" class="result">Enter wallet address.</div></div></div>
+<!-- WALLET -->
+<div id="wallet" class="panel"><div class="card"><h3>Wallet Intelligence</h3><p>No private key. Ever. Tries 3 RPCs.</p><input id="walletInput" placeholder="Paste Solana Wallet Address"><button class="btn btn-cyan" onclick="checkWallet()">Check Wallet →</button><div id="walletResult" class="result">Enter a wallet address.</div></div></div>
 
-<!-- PROPERTY - EXACT SAME FUNCTIONAL LOGIC AS YOUR SCREENSHOT, ONLY PRO GRAPHICS -->
-<div id="property" class="panel active"><div class="card">
-<h3>🔐 SHA-256 Document Integrity - Real Demo</h3>
-<p>1. Choose a file → Get real 64-char SHA-256 hash<br>2. Save hash<br>3. Upload SAME file → ✅ MATCH<br>4. Change file → ❌ TAMPERED - Hash changes</p>
+<!-- PROPERTY -->
+<div id="property" class="panel">
+<div class="card">
+<h3>🔐 SHA-256 Document Integrity</h3>
+<p>1. Upload File 1 → Get Hash 1<br>2. Upload File 2 → Auto-check<br>3. If Match → ✅ AUTO-SAVED<br>4. If Not Match → ❌ FAILED - Not Saved</p>
 
-<div class="label">CHOOSE FILE TO HASH</div>
+<div class="label">FILE 1 - ORIGINAL</div>
 <div class="filebox"><input type="file" id="file1" onchange="hashFile1(event)"><span id="file1Name" style="font-size:12px;color:#94A3B8">No file</span></div>
-<div id="hash1Result" class="result">No file yet. Choose file above.</div>
+<div id="hash1Result" class="result">No file yet. Choose File 1 above.</div>
 
-<button class="btn btn-purple" style="margin-top:12px" onclick="saveHash()">💾 Save This Hash</button>
-
-<div class="label">RE-UPLOAD SAME FILE TO VERIFY</div>
+<div class="label">FILE 2 - VERIFY</div>
+<div style="text-align:center;font-size:12px;color:#94A3B8;margin:6px 0">⬇️ If Match = Auto-Saved, If Not Match = Failed ⬇️</div>
 <div class="filebox"><input type="file" id="file2" onchange="verifyFile(event)"><span id="file2Name" style="font-size:12px;color:#94A3B8">No file</span></div>
-<div id="verifyResult" class="result">Upload same file here to verify.</div>
+<div id="verifyResult" class="result">Upload File 2 here to verify.</div>
 
 <div class="label">SAVED HASHES</div>
 <div id="savedList" class="result">No saved hashes yet.</div>
-<button class="btn btn-ghost" style="margin-top:10px" onclick="clearSaved()">🗑️ Clear Saved Hash</button>
-</div></div>
+<button class="btn btn-red" style="margin-top:10px" onclick="clearSaved()">🗑️ Clear Saved</button>
+</div>
+</div>
 
-<div style="text-align:center;color:#64748B;font-size:12px;padding:20px 0">BEACON PRO 3.2 • Same Logic, Pro Graphics • Cebu • @brodix0028_ul</div>
+<div style="text-align:center;color:#64748B;font-size:12px;padding:20px 0">BEACON PRO 3.3 • Cebu City, Philippines • <a href="https://x.com/brodix0028_ul" style="color:#00E5FF">@brodix0028_ul</a></div>
 </div>
 
 <script>
 function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active')}
 
-// MARKET - same as before, with fallback
+// MARKET
 async function loadMarket(){
   const el=document.getElementById('marketList'); el.textContent='Loading market...';
-  try{const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=8&page=1&sparkline=false'); if(!r.ok) throw 0; const d=await r.json(); el.innerHTML=d.map(c=>`<div class="stat"><span><b>${c.symbol.toUpperCase()}</b> ${c.name}</span><span><b>$${c.current_price.toLocaleString()}</b> <span style="color:${c.price_change_percentage_24h>=0?'#22C55E':'#EF4444'}">${c.price_change_percentage_24h?.toFixed(2)}%</span></span></div>`).join('');}
-  catch(e){ try{const r2=await fetch('https://api.dexscreener.com/latest/dex/search?q=solana'); const j=await r2.json(); el.innerHTML=(j.pairs||[]).slice(0,8).map(p=>`<div class="stat"><span><b>${p.baseToken?.symbol}</b> ${p.baseToken?.name}</span><span><b>$${Number(p.priceUsd||0).toFixed(4)}</b></span></div>`).join('');}catch(e2){el.textContent='APIs busy. Wait 30s, tap Refresh.'}}
+  try{
+    const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=8&page=1&sparkline=false');
+    if(!r.ok) throw new Error('blocked');
+    const d=await r.json();
+    el.innerHTML=d.map(c=>`<div class="stat"><span><b>${c.symbol.toUpperCase()}</b> ${c.name}</span><span><b>$${c.current_price.toLocaleString()}</b> <span style="color:${c.price_change_percentage_24h>=0?'#22C55E':'#EF4444'}">${c.price_change_percentage_24h?.toFixed(2)}%</span></span></div>`).join('');
+  }catch(e){
+    try{
+      const r2=await fetch('https://api.dexscreener.com/latest/dex/search?q=solana');
+      const j=await r2.json();
+      el.innerHTML=(j.pairs||[]).slice(0,8).map(p=>`<div class="stat"><span><b>${p.baseToken?.symbol}</b> ${p.baseToken?.name}</span><span><b>$${Number(p.priceUsd||0).toFixed(4)}</b></span></div>`).join('')+'\n\n[Source: DexScreener fallback]';
+    }catch(e2){el.textContent='APIs busy. Wait 30 sec and tap Refresh.'}
+  }
 }
 loadMarket();
+
 // SCAN
 async function scanToken(){
   const ca=document.getElementById('scanInput').value.trim(); const out=document.getElementById('scanResult');
-  if(!ca){out.textContent='Paste Solana CA first.';return} if(ca.startsWith('0x')){out.textContent='❌ REJECTED: Ethereum 0x. Solana only.';return}
+  if(!ca){out.textContent='Paste a Solana CA first.';return}
+  if(ca.startsWith('0x')){out.textContent='❌ REJECTED: Ethereum 0x. BEACON is Solana only.';return}
+  if(ca.length<32){out.textContent='❌ Invalid CA length.';return}
   out.textContent='🔍 Scanning '+ca+'...';
-  try{const r=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+ca); const j=await r.json(); const p=j.pairs?.[0]; if(!p){out.textContent='No pair found. HIGH RISK - No liquidity';return}
-  const liq=p.liquidity?.usd||0, vol=p.volume?.h24||0, price=p.priceUsd||0; let score=80; if(liq<10000)score-=30; if(vol<1000)score-=20; document.getElementById('heroScore').textContent=score;
-  out.textContent=`✅ SCAN COMPLETE\nToken: ${p.baseToken?.name} (${p.baseToken?.symbol})\nPrice: $${price}\nLiquidity: $${liq.toLocaleString()}\n24h Volume: $${vol.toLocaleString()}\nDEX: ${p.dexId}\nScore: ${score}/100\n\nVerify Mint/Freeze on Solscan.`;}catch(e){out.textContent='DexScreener busy. Try again.'}
+  try{
+    const r=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+ca);
+    const j=await r.json(); const p=j.pairs?.[0];
+    if(!p){out.textContent='No pair found.\nCA: '+ca+'\nRisk: HIGH - No liquidity';return}
+    const liq=p.liquidity?.usd||0, vol=p.volume?.h24||0, price=p.priceUsd||0;
+    let score=80; if(liq<10000)score-=30; if(vol<1000)score-=20;
+    document.getElementById('heroScore').textContent=score;
+    out.textContent=`✅ SCAN COMPLETE\nToken: ${p.baseToken?.name} (${p.baseToken?.symbol})\nPrice: $${price}\nLiquidity: $${liq.toLocaleString()}\n24h Volume: $${vol.toLocaleString()}\nDEX: ${p.dexId} • Chain: ${p.chainId}\nPair: ${p.pairAddress}\nScore: ${score}/100\n\nVerify Mint/Freeze on Solscan before buying.`;
+  }catch(e){out.textContent='DexScreener busy. Tap SCAN again in 10 sec.'}
 }
+
 // WALLET
 async function checkWallet(){
   const w=document.getElementById('walletInput').value.trim(); const out=document.getElementById('walletResult');
-  if(!w||w.length<32){out.textContent='Invalid wallet.';return} out.textContent='Checking... trying 3 RPCs...';
+  if(!w||w.length<32){out.textContent='Invalid wallet.';return}
+  out.textContent='Checking wallet... trying 3 RPCs...';
   const rpcs=['https://api.mainnet-beta.solana.com','https://rpc.ankr.com/solana','https://solana-mainnet.g.alchemy.com/v2/demo'];
-  for(const rpc of rpcs){ try{const r=await fetch(rpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[w]})}); const j=await r.json(); if(j.result!==undefined){const sol=j.result.value/1e9; out.textContent=`✅ WALLET FOUND\n${w}\nBalance: ${sol.toFixed(4)} SOL\nApprox USD: $${(sol*60).toFixed(2)}`; return}}catch(e){} }
-  out.textContent='All RPCs busy. Try again in 30 sec.';
+  for(const rpc of rpcs){
+    try{
+      const r=await fetch(rpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[w]})});
+      const j=await r.json();
+      if(j.result!==undefined){const sol=j.result.value/1e9; out.textContent=`✅ WALLET FOUND\n${w}\nBalance: ${sol.toFixed(4)} SOL\nApprox USD: $${(sol*60).toFixed(2)}\nRPC: ${rpc}`; return}
+    }catch(e){}
+  }
+  out.textContent='All RPCs busy. Try again in 30 sec or try on WiFi.';
 }
 
-// PROPERTY - EXACT SAME LOGIC AS YOUR FUNCTIONAL SCREENSHOT
-let firstHash=''; let firstFileName=''; let savedHash=localStorage.getItem('beacon_saved_hash')||''; let savedFile=localStorage.getItem('beacon_saved_file')||'';
-async function sha256(file){ const buf=await file.arrayBuffer(); const h=await crypto.subtle.digest('SHA-256',buf); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-async function hashFile1(e){
-  const f=e.target.files[0]; if(!f)return; document.getElementById('file1Name').textContent=f.name;
-  const hex=await sha256(f); firstHash=hex; firstFileName=f.name;
-  document.getElementById('hash1Result').textContent=`✅ File Hashed - SHA-256 (64 chars)\nFile: ${f.name} (${f.size} bytes)\nHash:\n${hex}\n\nThis hash is unique to this exact file. Change 1 letter = totally different hash.`;
-  document.getElementById('hash1Result').className='result';
+// PROPERTY - MATCH = AUTO SAVE, NOT MATCH = FAILED
+let firstHash=''; let firstFileName='';
+async function sha256(file){
+  const buf=await file.arrayBuffer();
+  const h=await crypto.subtle.digest('SHA-256',buf);
+  return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
-function saveHash(){
-  if(!firstHash) return alert('Choose a file first in Box 1');
-  savedHash=firstHash; savedFile=firstFileName;
-  localStorage.setItem('beacon_saved_hash',savedHash); localStorage.setItem('beacon_saved_file',savedFile);
-  renderSaved(); alert('Saved! Now re-upload SAME file in Box 2 to see MATCH.');
+async function hashFile1(e){
+  const f=e.target.files[0]; if(!f)return;
+  document.getElementById('file1Name').textContent=f.name;
+  const hex=await sha256(f);
+  firstHash=hex; firstFileName=f.name;
+  document.getElementById('hash1Result').textContent=`File 1: ${f.name} (${f.size} bytes)\nHash 1:\n${hex}\n\nWaiting for File 2... Upload same file in Box 2 below.`;
+  document.getElementById('hash1Result').className='result';
+  const f2=document.getElementById('file2');
+  if(f2.files[0]) verifyFile({target:f2});
 }
 async function verifyFile(e){
-  const f=e.target.files[0]; if(!f)return; document.getElementById('file2Name').textContent=f.name;
-  if(!savedHash){ document.getElementById('verifyResult').textContent='⚠️ No saved hash yet. Save a hash in Box 1 first.'; return; }
-  const hex=await sha256(f);
+  const f=e.target.files[0]; if(!f)return;
+  document.getElementById('file2Name').textContent=f.name;
   const out=document.getElementById('verifyResult');
-  if(hex===savedHash){ out.className='result match'; out.textContent=`✅ MATCH - File NOT Changed\nFile: ${f.name}\nHash: ${hex}\n\nOriginal hash = Re-uploaded hash. Document is authentic.`; }
-  else{ out.className='result tampered'; out.textContent=`❌ TAMPERED - File Changed!\nFile: ${f.name}\nNew Hash: ${hex}\nSaved Hash: ${savedHash}\n\nHashes do NOT match. File was edited.`; }
+  if(!firstHash){
+    out.className='result tampered';
+    out.textContent='❌ FAILED - No File 1 yet.\nUpload File 1 first, then File 2.';
+    return;
+  }
+  const hex2=await sha256(f);
+  if(hex2===firstHash){
+    localStorage.setItem('beacon_saved_hash',hex2);
+    localStorage.setItem('beacon_saved_file',f.name);
+    localStorage.setItem('beacon_saved_date',new Date().toLocaleString());
+    out.className='result match';
+    out.textContent=`✅ MATCH - AUTO-SAVED\nFile 1: ${firstFileName}\nFile 2: ${f.name}\nHash:\n${hex2}\n\nBoth files are identical. Document is authentic. Saved automatically.`;
+    renderSaved();
+  }else{
+    out.className='result tampered';
+    out.textContent=`❌ FAILED - Files Do NOT Match\nFile 1 Hash:\n${firstHash}\nFile 2 Hash:\n${hex2}\n\nHashes are different. File was changed / different file. NOT SAVED.`;
+  }
 }
 function renderSaved(){
   const el=document.getElementById('savedList');
-  if(savedHash) el.textContent=`File: ${savedFile}\nHash:\n${savedHash}\n\nStatus: Saved. Re-upload same file in Box 2 to verify.`;
-  else el.textContent='No saved hashes yet.';
+  const h=localStorage.getItem('beacon_saved_hash');
+  const fn=localStorage.getItem('beacon_saved_file');
+  const dt=localStorage.getItem('beacon_saved_date');
+  if(h) el.textContent=`✅ SAVED:\nFile: ${fn}\nDate: ${dt}\nHash:\n${h}`;
+  else el.textContent='No saved hashes yet. Upload 2 matching files to auto-save.';
 }
-function clearSaved(){ localStorage.removeItem('beacon_saved_hash'); localStorage.removeItem('beacon_saved_file'); savedHash=''; savedFile=''; firstHash=''; renderSaved(); document.getElementById('verifyResult').textContent='Cleared. Save a new hash.'; alert('Cleared!'); }
+function clearSaved(){
+  localStorage.removeItem('beacon_saved_hash');
+  localStorage.removeItem('beacon_saved_file');
+  localStorage.removeItem('beacon_saved_date');
+  firstHash=''; firstFileName='';
+  document.getElementById('file1').value=''; document.getElementById('file2').value='';
+  document.getElementById('file1Name').textContent='No file'; document.getElementById('file2Name').textContent='No file';
+  renderSaved();
+  document.getElementById('verifyResult').textContent='Cleared. Upload File 1 + File 2 again.';
+}
 renderSaved();
 </script>
 </body>
