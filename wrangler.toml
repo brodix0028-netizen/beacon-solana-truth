@@ -1,3 +1,8 @@
 name = "beacon-pro-4-integrity"
 main = "worker.js"
 compatibility_date = "2024-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "beacon_integrity_db"
+database_id = "57105007-a390-417f-81da-727975c6dce8"
