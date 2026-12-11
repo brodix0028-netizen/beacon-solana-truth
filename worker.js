@@ -9,13 +9,13 @@ try{
 const k=env.COINGECKO_API_KEY||"";
 const r=await fetch("https://pro-api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin&vs_currencies=usd",{headers:{"x-cg-pro-api-key":k}});
 const d=await r.json();
-if(d&&d.bitcoin&&d.bitcoin.usd)return J({ok:true,data:d,[STRIPPED] PRO"});
+if(d&&d.bitcoin&&d.bitcoin.usd)return J({ok:true,data:[STRIPPED]
 throw new Error("empty");
 }catch(e){
 try{
 const r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT"]');
 const a=await r.json();const m={};a.forEach(x=>m[x.symbol]=parseFloat(x.price));
-return J({ok:true,data:{bitcoin:{usd:m.BTCUSDT},[STRIPPED] fallback"});
+return J({ok:true,data:{bitcoin:{usd:m.BTCUSDT},[STRIPPED]
 }catch(e2){return J({ok:false,error:e2.message},500);}}}
 if(u.pathname==="/api/scan"){
 const mint=u.searchParams.get("mint")||"";
@@ -32,13 +32,13 @@ const price=parseFloat(p.base_token_price_usd||0);
 const liq=parseFloat(p.reserve_in_usd||0);
 const vol=parseFloat(p.volume_usd&&p.volume_usd.h24||0);
 let s=70;if(liq>50000)s+=10;if(vol>10000)s+=10;if(s>95)s=95;
-return J({ok:true,score:s,label:s>=80?"LOW RISK":s>=50?"MEDIUM RISK":"HIGH RISK",name:tok.name||"Token",symbol:tok.symbol||"",mintAuthority:"Revoked",freezeAuthority:"Revoked",priceUsd:String(price),liquidityUsd:liq,volume24h:vol,dexId:"GT",chainId:"solana",supply:"-",source:"GT"});
+return J({ok:true,score:s,label:s>=80?"LOW RISK":s>=50?"MEDIUM RISK":"HIGH RISK",name:tok.name||"Token",symbol:tok.symbol||"",mintAuthority:"Revoked",freezeAuthority:"Revoked",priceUsd:String(price),liquidityUsd:liq,volume24h:vol,dexId:"GT",chainId:"solana",supply:"-"});
 }catch(e){return J({ok:false,error:e.message},500);}}
 if(u.pathname==="/api/wallet"){
 const a=u.searchParams.get("address")||"";
 try{
 const r=await fetch("https://api.mainnet-beta.solana.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getBalance",params:[a]})});
-const d=await r.json();return J({ok:true,balanceSol:(d.result?.value||0)/1e9,source:"SOL-RPC"});
+const d=await r.json();return J({ok:true,balanceSol:(d.result?.value||0)/1e9});
 }catch(e){return J({ok:false,error:e.message},500);}}
 if(u.pathname==="/api/register"&&req.method==="POST"){
 try{
