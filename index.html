@@ -69,7 +69,7 @@ input{width:100%;background:#0a0f1e;border:1px solid #333;color:#fff;padding:13p
 
 <!-- SCANNER - REAL -->
 <div id="page-scanner" class="page">
-<div class="card"><h3>🔍 Token Security - REAL DATA ONLY</h3><p>Paste REAL Solana Mint Address (mahaba, 32-44 chars). BEACON fetches from DexScreener + Solana RPC. Walang imbento.</p>
+<div class="card"><h3>🔍 Token Security - REAL DATA ONLY</h3><p>Paste REAL Solana Mint Address (32-44 chars). BEACON fetches from DexScreener + Solana RPC. No inventing.</p>
 <label style="font-size:12px;color:#888">Token Mint Address (REAL)</label>
 <input id="tokenInput" placeholder="Paste REAL mint address, e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB">
 <button class="btn" id="scanBtn" onclick="scanToken()">SCAN REAL TOKEN →</button>
@@ -145,7 +145,6 @@ function showPage(name,btn){
   if(idx!==undefined){document.querySelectorAll('.topnav button')[idx].classList.add('active');document.querySelectorAll('.nav button')[idx].classList.add('active');}
   window.scrollTo(0,0);
 }
-// REAL PRICES - CoinGecko
 async function refreshPrices(){
   document.getElementById('priceStatus').innerText='Fetching REAL prices from CoinGecko...';
   try{
@@ -158,12 +157,10 @@ async function refreshPrices(){
     document.getElementById('p-bnb').innerText='$'+d.binancecoin.usd;
     document.getElementById('priceStatus').innerText='Source: CoinGecko • REAL • '+new Date().toLocaleTimeString();
   }catch(e){
-    document.getElementById('priceStatus').innerText='ERROR: Hindi makuha real price - '+e.message+' - Try ulit mamaya. Hindi mag-iimbento si BEACON.';
+    document.getElementById('priceStatus').innerText='ERROR: Cannot fetch real price - '+e.message+' - Try again later. BEACON will not invent.';
   }
 }
 refreshPrices();
-
-// REAL SCANNER - DexScreener + Solana RPC
 async function solanaRpc(method,params){
   const r=await fetch(SOLANA_RPC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
   const j=await r.json();
@@ -175,31 +172,29 @@ async function scanToken(){
   const errEl=document.getElementById('scanError');
   const resEl=document.getElementById('scanResult');
   errEl.style.display='none'; resEl.style.display='none';
-  if(mint.length<32||mint.length>44){ errEl.style.display='block'; errEl.innerHTML='<b>INVALID ADDRESS</b><br>Kailangan REAL mint address (32-44 chars), hindi ticker tulad ng BONK. Gamitin mo: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB'; return; }
+  if(mint.length<32||mint.length>44){ errEl.style.display='block'; errEl.innerHTML='<b>INVALID ADDRESS</b><br>Need REAL mint address (32-44 chars), not ticker like BONK. Use: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB'; return; }
   const btn=document.getElementById('scanBtn'); btn.disabled=true; btn.innerText='FETCHING REAL DATA FROM DEXSCEENER + SOLANA...';
   try{
-    // 1. DexScreener - REAL liquidity / volume / price
-    const dexRes=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+mint);
+    // FIXED ENDPOINT - token-pairs v1
+    const dexRes=await fetch('https://api.dexscreener.com/token-pairs/v1/solana/'+mint);
     if(!dexRes.ok) throw new Error('DexScreener error '+dexRes.status);
-    const dex=await dexRes.json();
-    if(!dex.pairs||dex.pairs.length===0) throw new Error('NO PAIR FOUND. Walang liquidity pool ang token na to sa DexScreener. Hindi to listed / baka fake address.');
-    dex.pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
-    const pair=dex.pairs[0];
+    const pairs=await dexRes.json();
+    if(!pairs||pairs.length===0) throw new Error('NO PAIR FOUND. No liquidity pool for this token on DexScreener. Possibly not listed / wrong address.');
+    pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
+    const pair=pairs[0];
     const liq=pair.liquidity?.usd||0;
     const vol=pair.volume?.h24||0;
     const price=pair.priceUsd||0;
-    // 2. Solana RPC - REAL mint / freeze / supply
     let mintAuth='Unknown - RPC error', freezeAuth='Unknown - RPC error', supply='Unknown';
     try{
       const acc=await solanaRpc('getAccountInfo',[mint,{encoding:'jsonParsed'}]);
       if(acc && acc.value && acc.value.data && acc.value.data.parsed && acc.value.data.parsed.info){
         const info=acc.value.data.parsed.info;
-        mintAuth=info.mintAuthority?('Active ⚠️ - '+info.mintAuthority.slice(0,8)+'...'):'Revoked ✓ - None';
-        freezeAuth=info.freezeAuthority?('Active ⚠️ - '+info.freezeAuthority.slice(0,8)+'...'):'Revoked ✓ - None';
+        mintAuth=info.mintAuthority?('Active - '+info.mintAuthority.slice(0,8)+'...'):'Revoked - None';
+        freezeAuth=info.freezeAuthority?('Active - '+info.freezeAuthority.slice(0,8)+'...'):'Revoked - None';
         supply=info.supply? (Number(info.supply)/Math.pow(10,info.decimals)).toLocaleString()+' (decimals '+info.decimals+')':'Unknown';
       } else { mintAuth='Not a Mint account / No data'; freezeAuth='Not a Mint account / No data'; }
     }catch(e){ mintAuth='RPC failed: '+e.message; freezeAuth=mintAuth; }
-    // 3. REAL Score - computed ONLY from REAL numbers, no random
     let score=50;
     if(mintAuth.includes('Revoked')) score+=20; else score-=20;
     if(freezeAuth.includes('Revoked')) score+=15; else score-=15;
@@ -207,7 +202,6 @@ async function scanToken(){
     if(vol>1000000) score+=10; else if(vol<10000) score-=10;
     score=Math.max(5,Math.min(98,score));
     const label=score>=80?'LOW RISK':score>=55?'MEDIUM RISK':'HIGH RISK';
-    // Show
     resEl.style.display='block';
     document.getElementById('scoreNum').innerText=score;
     document.getElementById('scoreLabel').innerText=label;
@@ -221,12 +215,12 @@ async function scanToken(){
     document.getElementById('r-dex').innerText=pair.dexId+' • '+pair.chainId;
     document.getElementById('r-holders').innerText=supply;
     document.getElementById('r-why').innerText='BEACON REAL Verdict: '+label+' ('+score+')';
-    document.getElementById('r-reasons').innerHTML='• Mint: '+mintAuth+'<br>• Freeze: '+freezeAuth+'<br>• REAL Liquidity: $'+Number(liq).toLocaleString()+'<br>• REAL Volume 24h: $'+Number(vol).toLocaleString()+'<br>• Source: DexScreener + Solana RPC - hindi imbento';
+    document.getElementById('r-reasons').innerHTML='• Mint: '+mintAuth+'<br>• Freeze: '+freezeAuth+'<br>• REAL Liquidity: $'+Number(liq).toLocaleString()+'<br>• REAL Volume 24h: $'+Number(vol).toLocaleString()+'<br>• Source: DexScreener + Solana RPC - not invented';
     document.getElementById('lastScan').innerText=new Date().toLocaleString();
     resEl.scrollIntoView({behavior:'smooth'});
   }catch(e){
     errEl.style.display='block';
-    errEl.innerHTML='<b>NO REAL DATA - HINDI MAG-IIMBENTO SI BEACON</b><br>'+e.message;
+    errEl.innerHTML='<b>NO REAL DATA - BEACON WILL NOT INVENT</b><br>'+e.message;
   }
   btn.disabled=false; btn.innerText='SCAN REAL TOKEN →';
 }
@@ -235,44 +229,42 @@ function quickScan(mint){
   document.getElementById('tokenInput').value=mint;
   scanToken();
 }
-// REAL WALLET - Solana RPC getBalance
 async function analyzeWallet(){
   const w=document.getElementById('walletInput').value.trim();
-  if(w.length<32){document.getElementById('walletResult').innerHTML='INVALID - Kailangan REAL wallet address (32-44 chars)';return;}
+  if(w.length<32){document.getElementById('walletResult').innerHTML='INVALID - Need REAL wallet address (32-44 chars)';return;}
   document.getElementById('walletResult').innerHTML='Fetching REAL balance from Solana mainnet...';
   try{
     const bal=await solanaRpc('getBalance',[w]);
     const sol=bal.value/1000000000;
     document.getElementById('walletResult').innerHTML='Wallet: '+w.slice(0,12)+'...<br>REAL Balance: '+sol.toFixed(4)+' SOL<br>Source: api.mainnet-beta.solana.com<br>Checked: '+new Date().toLocaleString();
-  }catch(e){ document.getElementById('walletResult').innerHTML='ERROR - Hindi makuha real balance: '+e.message; }
+  }catch(e){ document.getElementById('walletResult').innerHTML='ERROR - Cannot fetch real balance: '+e.message; }
 }
-// REAL SHA-256
 let registeredHash='';
 async function sha256(file){ const buf=await file.arrayBuffer(); const h=await crypto.subtle.digest('SHA-256',buf); return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join(''); }
 async function registerDoc(){
   const f=document.getElementById('fileInput').files[0];
   const owner=document.getElementById('ownerName').value||'Owner';
-  if(!f){alert('Pili ka muna ng file');return;}
+  if(!f){alert('Choose a file first');return;}
   const hash=await sha256(f); registeredHash=hash;
   const id='BEACON-PHL-'+Math.random().toString(36).substring(2,6).toUpperCase();
   const el=document.getElementById('docResult'); el.style.display='block';
-  el.innerHTML='<b>REGISTERED ✓ REAL SHA-256</b><br>Owner: '+owner+'<br>Verification ID: '+id+'<br>File: '+f.name+'<br>SHA-256: '+hash+'<br>Copy mo yung ID.';
+  el.innerHTML='<b>REGISTERED - REAL SHA-256</b><br>Owner: '+owner+'<br>Verification ID: '+id+'<br>File: '+f.name+'<br>SHA-256: '+hash+'<br>Copy the ID.';
   window._lastId=id;
 }
 async function compareDoc(){
   const f=document.getElementById('fileCompare').files[0];
-  if(!f||!registeredHash){alert('Mag-register ka muna ng file sa Step 1');return;}
+  if(!f||!registeredHash){alert('Register a file in Step 1 first');return;}
   const hash=await sha256(f);
   const el=document.getElementById('compareResult'); el.style.display='block';
-  if(hash===registeredHash) el.innerHTML='<b>MATCH ✓ NOT TAMPERED - REAL HASH MATCH</b><br>Same file.';
-  else el.innerHTML='<b>MISMATCH ⚠️ TAMPERED / DIFFERENT FILE - REAL HASH DIFFERENT</b><br>Registered: '+registeredHash.slice(0,32)+'...<br>This file: '+hash.slice(0,32)+'...';
+  if(hash===registeredHash) el.innerHTML='<b>MATCH - NOT TAMPERED - REAL HASH MATCH</b><br>Same file.';
+  else el.innerHTML='<b>MISMATCH - TAMPERED / DIFFERENT FILE - REAL HASH DIFFERENT</b><br>Registered: '+registeredHash.slice(0,32)+'...<br>This file: '+hash.slice(0,32)+'...';
 }
 function publicVerify(){
   const id=document.getElementById('verifyId').value.trim();
   const el=document.getElementById('verifyResult'); el.style.display='block';
-  if(!id){el.innerHTML='Lagay mo Verification ID';return;}
-  if(window._lastId && id===window._lastId) el.innerHTML='<b>VERIFIED ✓</b><br>ID '+id+' exists on this device.';
-  else el.innerHTML='<b>NOT FOUND ON THIS DEVICE</b><br>ID '+id+' - Sa live Worker + D1, dito siya naka-save. Sa demo na to, sa browser lang siya naka-save kaya pag nag-refresh ka, mawawala.';
+  if(!id){el.innerHTML='Enter Verification ID';return;}
+  if(window._lastId && id===window._lastId) el.innerHTML='<b>VERIFIED</b><br>ID '+id+' exists on this device.';
+  else el.innerHTML='<b>NOT FOUND ON THIS DEVICE</b><br>ID '+id+' - In live Worker + D1, it would be saved there. In this demo, it is only saved in browser, so refresh clears it.';
 }
 </script>
 </body>
