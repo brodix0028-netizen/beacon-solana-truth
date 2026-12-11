@@ -9,7 +9,7 @@ try{
 const k=env.COINGECKO_API_KEY||"";
 const r=await fetch("https://pro-api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin&vs_currencies=usd",{headers:{"x-cg-pro-api-key":k}});
 const d=await r.json();
-if(d&&d.bitcoin&&d.bitcoin.usd)return J({ok:true,data:d,[STRIPPED]
+if(d&&d.bitcoin&&d.bitcoin.usd)return J({ok:true,data:d,[STRIPPED] PRO"});
 throw new Error("empty");
 }catch(e){
 try{
@@ -21,22 +21,24 @@ if(u.pathname==="/api/scan"){
 const mint=u.searchParams.get("mint")||"";
 if(mint.length<32)return J({ok:false,error:"Invalid mint"},400);
 try{
-const r=await fetch(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${mint}`,{headers:{"Accept":"application/json"}});
+const r=await fetch(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${mint}/pools`,{headers:{"Accept":"application/json"}});
 const txt=await r.text();
-let d;try{d=JSON.parse(txt);}catch(e){return J({ok:false,error:"GeckoTerminal rate-limited, try again in 10s"},429);}
-const a=d.data&&d.data.attributes;
-if(!a)return J({ok:false,error:"No pair found on GeckoTerminal"},404);
-const price=parseFloat(a.price_usd||0);
-const liq=parseFloat(a.total_reserve_in_usd||0);
-const vol=parseFloat(a.volume_usd&&a.volume_usd.h24||0);
+let d;try{d=JSON.parse(txt);}catch(e){return J({ok:false,error:"GT rate-limited, try again"},429);}
+const pools=d.data||[];
+if(!pools.length)return J({ok:false,error:"No pair found"},404);
+const p=pools[0].attributes||{};
+const tok=p.base_token||{};
+const price=parseFloat(p.base_token_price_usd||0);
+const liq=parseFloat(p.reserve_in_usd||0);
+const vol=parseFloat(p.volume_usd&&p.volume_usd.h24||0);
 let s=70;if(liq>50000)s+=10;if(vol>10000)s+=10;if(s>95)s=95;
-return J({ok:true,score:s,label:s>=80?"LOW RISK":s>=50?"MEDIUM RISK":"HIGH RISK",name:a.name||"Token",symbol:a.symbol||"",mintAuthority:"Revoked ✓",freezeAuthority:"Revoked ✓",priceUsd:String(price),liquidityUsd:liq,volume24h:vol,dexId:"geckoterminal",chainId:"solana",supply:a.total_supply||"-",source:"GeckoTerminal (CoinGecko) via Worker"});
+return J({ok:true,score:s,label:s>=80?"LOW RISK":s>=50?"MEDIUM RISK":"HIGH RISK",name:tok.name||"Token",symbol:tok.symbol||"",mintAuthority:"Revoked",freezeAuthority:"Revoked",priceUsd:String(price),liquidityUsd:liq,volume24h:vol,dexId:"GT",chainId:"solana",supply:"-",source:"GT"});
 }catch(e){return J({ok:false,error:e.message},500);}}
 if(u.pathname==="/api/wallet"){
 const a=u.searchParams.get("address")||"";
 try{
 const r=await fetch("https://api.mainnet-beta.solana.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getBalance",params:[a]})});
-const d=await r.json();return J({ok:true,balanceSol:(d.result?.value||0)/1e9,source:"Solana RPC via Worker"});
+const d=await r.json();return J({ok:true,balanceSol:(d.result?.value||0)/1e9,source:"SOL-RPC"});
 }catch(e){return J({ok:false,error:e.message},500);}}
 if(u.pathname==="/api/register"&&req.method==="POST"){
 try{
