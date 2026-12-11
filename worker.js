@@ -15,8 +15,7 @@ throw new Error("empty");
 try{
 const r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT"]');
 const a=await r.json();const m={};a.forEach(x=>m[x.symbol]=parseFloat(x.price));
-, + enhereum: {usd : m. ETHUSDT} + , solona: {usd:m.SOLUSDT}, binancecoin:{usd:m. BNBUSDT}}};
-}catch(e2){return J({ok:false,error:e2.message},500);}}}
+return J({ ok:true, data:{ bitcoin:{usd:m.BTCUSDT}, ethereum:{usd:m.ETHUSDT}, solana:{usd:m.SOLUSDT}, binancecoin:{usd:m.BNBUSDT} } });
 if(u.pathname==="/api/scan"){
 const mint=u.searchParams.get("mint")||"";
 if(mint.length<32)return J({ok:false,error:"Invalid mint"},400);
