@@ -48,7 +48,7 @@ input{width:100%;background:#0a0f1e;border:1px solid #333;color:#fff;padding:13p
 <button onclick="showPage('property',this)">🏠 Property</button>
 </div>
 <h1>Trust, Verified.<br><span>Tokens & Documents.</span></h1>
-<p class="sub">REAL DATA via Cloudflare Worker. Frontend talks ONLY to Worker. Worker talks to DexScreener / Solana / CoinGecko / D1.</p>
+<p class="sub">REAL DATA via Cloudflare Worker. Frontend talks ONLY to Worker.</p>
 <p class="sub" id="workerStatus">Worker: checking...</p>
 
 <div id="page-price" class="page active">
@@ -96,7 +96,7 @@ input{width:100%;background:#0a0f1e;border:1px solid #333;color:#fff;padding:13p
 </div>
 
 <div id="page-property" class="page">
-<div class="card"><h3>🏠 Property Verification</h3><p>Real SHA-256 + saved in Cloudflare D1 via Worker. Not browser-only anymore.</p>
+<div class="card"><h3>🏠 Property Verification</h3><p>Real SHA-256 + saved in Cloudflare D1 via Worker.</p>
 <div style="background:#0a0f1e;padding:16px;border-radius:12px;margin-top:12px"><b>🏡 Luxury Villa - Palm Jumeirah, Dubai</b>
 <div class="prop-grid"><div><small>Property ID</small><br><b>DUBAI-9912</b></div><div><small>Price</small><br><b>$1.2M</b></div><div><small>Seller</small><br><b>Ahmed Al Farsi</b></div><div><small>Seller KYC</small><br><b style="color:#00ff88">Verified ✓</b></div></div></div>
 </div>
@@ -125,7 +125,7 @@ input{width:100%;background:#0a0f1e;border:1px solid #333;color:#fff;padding:13p
 </div>
 
 <script>
-const WORKER = 'https://beacon-pro-integrity.brodix0028.workers.dev';
+const WORKER = 'https://beacon-pro-4-integrity.brodix0028.workers.dev';
 function showPage(name,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
