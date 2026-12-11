@@ -3,293 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEACON PRO - 4-Pager</title>
+<title>BEACON PRO - Trust, Verified.</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,-apple-system,Arial,sans-serif}
-:root{--bg:#05070f;--card:#0b1120;--card2:#0e1628;--border:#1e2a44;--blue:#2f7bff;--cyan:#00c6ff;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--text:#f1f5f9;--muted:#94a3b8}
-body{background:var(--bg);color:var(--text);padding-bottom:80px}
-.topbar{background:#071022;border-bottom:1px solid var(--border);padding:10px 16px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);position:sticky;top:0;z-index:10}
-.topbar b{color:#fff;font-size:12px}
-.topbar .live{color:var(--green)}
-.wrap{max-width:800px;margin:0 auto;padding:0 16px}
-.header{padding:22px 0 12px}
-.eyebrow{display:inline-flex;gap:6px;background:#0f1e35;border:1px solid #1e3a5f;color:#7dd3fc;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800}
-h1{font-size:30px;line-height:1.05;letter-spacing:-1px;margin:14px 0 8px}
-h1 span{color:var(--blue)}
-.sub{color:var(--muted);font-size:14px;line-height:1.6}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-top:14px}
-.card h2{font-size:18px}
-.card .desc{color:var(--muted);font-size:13px;line-height:1.6;margin:6px 0 12px}
-label{font-size:12px;font-weight:800;color:#cbd5e1;display:block;margin:14px 0 6px}
-input{width:100%;background:#05070f;border:1px solid var(--border);color:#fff;padding:15px 14px;border-radius:12px;font-size:16px;outline:none}
-input:focus{border-color:var(--blue)}
-.btn{width:100%;border:none;padding:16px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff;margin-top:14px}
-.btn.ghost{background:#111a2e;border:1px solid var(--border)}
-.btn:disabled{opacity:.6}
-.page{display:none}
-.page.show{display:block}
-.price-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #16213a}
-.price-row:last-child{border-bottom:none}
-.price-row .left{display:flex;gap:12px;align-items:center}
-.coin{width:40px;height:40px;border-radius:50%;background:#111a2e;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
-.price-row b{font-size:15px}
-.price-row small{color:var(--muted);font-size:12px;display:block}
-.price-right{text-align:right}
-.price-right b{font-size:15px}
-.up{color:var(--green)} .down{color:var(--red)}
-.trend-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #16213a}
-.trend-row:last-child{border-bottom:none}
-.trend-row button{background:var(--blue);border:none;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer}
-.score-wrap{display:flex;gap:14px;align-items:center;margin-top:14px;background:#05070f;border:1px solid var(--border);border-radius:14px;padding:14px}
-.score{width:78px;height:78px;min-width:78px;border-radius:50%;border:6px solid #14532d;background:#052e16;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.score b{font-size:24px}
-.score small{font-size:9px;color:var(--muted)}
-.score-text b{font-size:15px}
-.score-text p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
-.table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-.table td{padding:11px 4px;border-bottom:1px solid #16213a}
-.table td:last-child{text-align:right;font-weight:700}
-.ok{color:var(--green)}
-.hash{font-family:monospace;font-size:11px;word-break:break-all;background:#05070f;border:1px solid var(--border);padding:10px;border-radius:8px;margin-top:8px;color:#a5b4fc;line-height:1.5}
-.result{margin-top:14px;padding:14px;border-radius:12px;border:1px solid var(--border);background:#05070f;font-size:13px;line-height:1.65}
-.result.success{border-color:#14532d;background:#052e16}
-.result.fail{border-color:#7f1d1d;background:#2a0a0a}
-.result.info{border-color:#1e3a5f;background:#0a1526}
-.step{border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:14px;background:var(--card2)}
-.step h3{font-size:14px}
-.step p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6}
-.filebox{border:1px dashed #334155;border-radius:12px;padding:16px;text-align:center;font-size:13px;color:var(--muted);cursor:pointer;margin-top:8px;background:#05070f}
-.filebox b{color:#fff;display:block;margin-bottom:4px}
-.filebox input{display:none}
-.saved-item{border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px;background:#05070f;font-size:13px;line-height:1.5}
-.prop-img{width:100%;height:180px;object-fit:cover;border-radius:14px;border:1px solid var(--border);background:#111a2e;display:flex;align-items:center;justify-content:center;font-size:40px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0f1e;color:#fff;font-family:Arial,sans-serif;padding-bottom:80px}
+.top{padding:14px 16px;font-size:12px;color:#00ffa3}
+h1{font-size:32px;line-height:1.1;padding:0 16px}
+h1 span{color:#4da6ff}
+.sub{padding:8px 16px;color:#aaa;font-size:13px}
+.card{background:#131a2e;border-radius:14px;margin:14px 16px;padding:16px}
+.card h3{margin-bottom:8px}
+.card p{color:#aaa;font-size:13px;line-height:1.5}
+.btn{width:100%;background:#0099ff;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}
+input{width:100%;background:#0a0f1e;border:1px solid #333;color:#fff;padding:13px;border-radius:10px;margin-top:10px}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #222;font-size:14px}
+.row b{color:#00ff88}
+.price{font-size:18px;font-weight:bold}
+.green{background:#0f3d26;border:1px solid #00ff88;border-radius:12px;padding:14px;margin-top:12px;font-size:13px;line-height:1.7}
+.scorebox{display:flex;gap:14px;align-items:center;margin-top:12px}
+.circle{width:80px;height:80px;border:4px solid #00ff88;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold}
+.circle small{font-size:9px;color:#00ff88}
 .prop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.prop-grid div{background:#05070f;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:13px}
-.prop-grid span{color:var(--muted);font-size:11px;display:block}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#071022;border-top:1px solid var(--border);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-.bottomnav button{flex:1;background:none;border:none;color:var(--muted);padding:12px 4px 10px;font-size:11px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottomnav button span{font-size:20px}
-.bottomnav button.active{color:#fff}
-.bottomnav button.active:after{content:"";width:24px;height:3px;background:var(--blue);border-radius:99px;margin-top:4px}
-.footer{padding:16px 0 10px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
-@media(min-width:900px){h1{font-size:42px}.wrap{max-width:900px}}
+.prop-grid div{background:#0a0f1e;padding:12px;border-radius:10px}
+.prop-grid small{color:#888}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#131a2e;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222}
+.nav button{background:none;border:none;color:#888;font-size:12px;cursor:pointer}
+.nav button.active{color:#00ffa3}
+.page{display:none}.page.active{display:block}
+.badge{display:inline-block;background:#1a2a3a;color:#00ffa3;padding:4px 10px;border-radius:20px;font-size:11px}
 </style>
 </head>
 <body>
-<div class="topbar"><div><b>BEACON PRO</b> • Worker + D1</div><div class="live">● LIVE</div></div>
-
-<div class="wrap">
-<div class="header">
-<span class="eyebrow">● WORKER + D1 • SERVER-SIDE VERIFICATION</span>
+<div class="top">BEACON PRO • Worker + D1 &nbsp;&nbsp; <span style="color:#00ff88">● LIVE</span></div>
 <h1>Trust, Verified.<br><span>Tokens & Documents.</span></h1>
 <p class="sub">4 tools. 4 pages. All verified by BEACON Worker + D1. Not by browser. Not by screenshot.</p>
+
+<!-- PRICE -->
+<div id="page-price" class="page active">
+<div class="card"><h3>💰 Crypto Intelligence - Live Prices</h3><p>Source: CoinGecko via Worker • Updated via Worker</p>
+<button class="btn" onclick="refreshPrices()">REFRESH PRICES VIA WORKER ↻</button>
+<div class="row"><span>₿ Bitcoin (BTC)<br><small style="color:#888">BTC / USD</small></span><span class="price" id="p-btc">$47,650</span></div>
+<div class="row"><span>Ξ Ethereum (ETH)<br><small style="color:#888">ETH / USD</small></span><span class="price" id="p-eth">$1,453</span></div>
+<div class="row"><span>◎ Solana (SOL)<br><small style="color:#888">SOL / USD</small></span><span class="price" id="p-sol">$59.1</span></div>
+<div class="row"><span>BNB (BNB)<br><small style="color:#888">BNB / USD</small></span><span class="price" id="p-bnb">$451</span></div>
+</div>
+<div class="card"><h3>🔥 Trending Solana Tokens ONLY</h3><p>Filtered: Solana chain only. Tap SCAN to go to Scanner page.</p>
+<div class="row"><span>1. BONK<br><small style="color:#888">Bonk • Solana</small></span><span>$0.000012<br><small style="color:#00ff88">+12.4%</small></span><button onclick="quickScan('BONK')" style="background:#0099ff;color:#fff;border:none;padding:6px 10px;border-radius:8px">SCAN →</button></div>
+<div class="row"><span>2. WIF<br><small style="color:#888">dogwifhat • Solana</small></span><span>$0.84<br><small style="color:#ff5555">-2.1%</small></span><button onclick="quickScan('WIF')" style="background:#0099ff;color:#fff;border:none;padding:6px 10px;border-radius:8px">SCAN →</button></div>
+<div class="row"><span>3. JUP<br><small style="color:#888">Jupiter • Solana</small></span><span>$0.62<br><small style="color:#00ff88">+4.8%</small></span><button onclick="quickScan('JUP')" style="background:#0099ff;color:#fff;border:none;padding:6px 10px;border-radius:8px">SCAN →</button></div>
+<div class="row"><span>4. RAY<br><small style="color:#888">Raydium • Solana</small></span><span>$1.84<br><small style="color:#00ff88">+6.2%</small></span><button onclick="quickScan('RAY')" style="background:#0099ff;color:#fff;border:none;padding:6px 10px;border-radius:8px">SCAN →</button></div>
+</div>
+<div class="card"><h3>🛡️ Security Infrastructure</h3><p>SHA-256 document integrity - READY<br>Solana escrow - DEMO / DEVNET ONLY<br>We never request seed phrases or private keys. Ever.</p><p style="margin-top:10px">Built in PH, For The World • Powered by Cloudflare Workers, D1, Solana & CoinGecko<br>Worker: beacon-pro-integrity.brodix0028.workers.dev</p></div>
 </div>
 
-<!-- ============ PAGE 1 - PRICE ============ -->
-<div class="page show" id="page-price">
-<div class="card">
-<h2>💰 Crypto Intelligence - Live Prices</h2>
-<p class="desc">Source: CoinGecko via Worker • <span id="priceTime">Loading...</span></p>
-<button class="btn ghost" onclick="loadPrices()" id="refreshBtn">REFRESH PRICES VIA WORKER ↻</button>
-<div id="priceList">
-<div class="price-row"><div class="left"><div class="coin">₿</div><div><b>Bitcoin (BTC)</b><small>BTC / USD</small></div></div><div class="price-right"><b id="p-btc">Loading...</b><small class="up">Live via Worker</small></div></div>
-<div class="price-row"><div class="left"><div class="coin">Ξ</div><div><b>Ethereum (ETH)</b><small>ETH / USD</small></div></div><div class="price-right"><b id="p-eth">Loading...</b><small class="up">Live via Worker</small></div></div>
-<div class="price-row"><div class="left"><div class="coin">◎</div><div><b>Solana (SOL)</b><small>SOL / USD</small></div></div><div class="price-right"><b id="p-sol">Loading...</b><small class="up">Live via Worker</small></div></div>
-<div class="price-row"><div class="left"><div class="coin">B</div><div><b>BNB</b><small>BNB / USD</small></div></div><div class="price-right"><b id="p-bnb">Loading...</b><small class="up">Live via Worker</small></div></div>
-</div>
-</div>
-<div class="card">
-<h2>🔥 Trending Solana Tokens ONLY</h2>
-<p class="desc">Filtered: Solana chain only. BTC / STRK / ALGO removed. Tap SCAN to go to Scanner page.</p>
-<div id="trendingList">
-<div class="trend-row"><div><b>1. BONK</b><br><small style="color:#94a3b8">Bonk • Solana</small></div><div><b>$0.000012</b><br><small class="up">+12.4%</small></div><button onclick="scanFromTrending('Bonk')">SCAN →</button></div>
-<div class="trend-row"><div><b>2. WIF</b><br><small style="color:#94a3b8">dogwifhat • Solana</small></div><div><b>$0.84</b><br><small class="down">-2.1%</small></div><button onclick="scanFromTrending('WIF')">SCAN →</button></div>
-<div class="trend-row"><div><b>3. JUP</b><br><small style="color:#94a3b8">Jupiter • Solana</small></div><div><b>$0.62</b><br><small class="up">+4.8%</small></div><button onclick="scanFromTrending('JUP')">SCAN →</button></div>
-<div class="trend-row"><div><b>4. RAY</b><br><small style="color:#94a3b8">Raydium • Solana</small></div><div><b>$1.84</b><br><small class="up">+6.2%</small></div><button onclick="scanFromTrending('RAY')">SCAN →</button></div>
-</div>
-</div>
-<div class="card"><h2>🛡️ Security Infrastructure</h2><p class="desc">SHA-256 document integrity - READY<br>Solana wallet integration - READY<br>On-chain escrow - DEMO - DEVNET ONLY<br>We never request seed phrases or private keys. Ever.</p></div>
-</div>
-
-<!-- ============ PAGE 2 - SCANNER ============ -->
-<div class="page" id="page-scanner">
-<div class="card">
-<h2>🔍 Token Security - FLAGSHIP</h2>
-<p class="desc">Enter Solana token address. Worker checks mint, freeze, liquidity, holders, volume. Full report + reasons, not just SAFE / DANGER.</p>
-<label>Token Mint Address</label>
-<input id="tokenInput" value="So11111111111111111111111111111111111111112">
+<!-- SCANNER -->
+<div id="page-scanner" class="page">
+<div class="card"><h3>🔍 Token Security - FLAGSHIP</h3><p>Enter Solana token address. Worker checks mint, freeze, liquidity, holders, volume. Full report + reasons, not just SAFE / DANGER.</p>
+<label style="font-size:12px;color:#888">Token Mint Address</label>
+<input id="tokenInput" placeholder="Paste Solana token address or BONK / WIF / JUP / RAY">
 <button class="btn" id="scanBtn" onclick="scanToken()">SCAN TOKEN VIA WORKER →</button>
-<div id="tokenResult">
-<div class="score-wrap"><div class="score"><b>92</b><small>LOW RISK</small></div><div class="score-text"><b>SOL - Example Result</b><p>Verified by Worker • Mint Revoked • Freeze Revoked • Liquidity Strong</p></div></div>
-<table class="table"><tr><td>Mint Authority</td><td class="ok">Revoked ✓</td></tr><tr><td>Freeze Authority</td><td class="ok">Revoked ✓</td></tr><tr><td>Liquidity</td><td class="ok">$14.4M - STRONG</td></tr><tr><td>Volume 24h</td><td>$61.4M</td></tr><tr><td>Total Holders</td><td>1,248</td></tr><tr><td>Top Holder</td><td class="ok">18.4% - Healthy</td></tr></table>
-<div class="result success"><b>BEACON Reasons - Why LOW RISK:</b><br>• Mint is revoked - cannot create new tokens<br>• Freeze is revoked - cannot freeze your wallet<br>• Liquidity $14.4M - strong, not easy to rug<br>• Top holder only 18.4% - distributed</div>
-</div>
-<div style="margin-top:12px;font-size:12px;color:#94a3b8">Worker Status: <span id="workerStatus" style="color:#22c55e">● Ready</span></div>
-</div>
-</div>
-
-<!-- ============ PAGE 3 - WALLET ============ -->
-<div class="page" id="page-wallet">
-<div class="card">
-<h2>👛 Wallet Intelligence</h2>
-<p class="desc">Analyze any public Solana wallet. No private key. No seed phrase. Ever.</p>
-<label>Wallet Address (Public Only)</label>
-<input id="walletInput" placeholder="Paste Solana wallet address">
-<button class="btn" onclick="analyzeWallet()">ANALYZE PUBLIC WALLET VIA WORKER →</button>
-<div id="walletResult">
-<div class="result info"><b>Example - Demo Wallet</b><br>Balance: 142.5 SOL ($8,420)<br>Tokens: 12 • Transactions: 1,248 • First seen: Jan 2024<br>Risk: Low - No known scam interaction.<br><br>Tap ANALYZE to check live via Worker.</div>
+<div id="scanResult" style="display:none">
+<div class="scorebox"><div class="circle"><span id="scoreNum">92</span><small id="scoreLabel">LOW RISK</small></div><div><b id="scanTitle">SOL - Example Result</b><p id="scanSub">Verified by Worker</p></div></div>
+<div class="row"><span>Mint Authority</span><b id="r-mint">Revoked ✓</b></div>
+<div class="row"><span>Freeze Authority</span><b id="r-freeze">Revoked ✓</b></div>
+<div class="row"><span>Liquidity</span><b id="r-liq">$14.4M - STRONG</b></div>
+<div class="row"><span>Volume 24h</span><b id="r-vol">$61.4M</b></div>
+<div class="row"><span>Total Holders</span><b id="r-holders">1,248</b></div>
+<div class="row"><span>Top Holder</span><b id="r-top">18.4% - Healthy</b></div>
+<div class="green"><b>BEACON Reasons - Why <span id="r-why">LOW RISK</span>:</b><br><span id="r-reasons">• Mint revoked - cannot create new tokens<br>• Freeze revoked - cannot freeze your wallet<br>• Liquidity strong - not easy to rug<br>• Top holder only 18.4% - distributed</span></div>
+<p style="margin-top:10px;font-size:12px">Worker Status: <span style="color:#00ff88">Ready</span> • Last scan <span id="lastScan">-</span></p>
 </div>
 </div>
-<div class="card"><h2>⚠️ Safety</h2><p class="desc">BEACON will NEVER ask for your seed phrase or private key. If someone asks, it is a scam. Report it.</p></div>
+<div class="card"><p>Built in PH, For The World • Powered by Cloudflare Workers, D1, Solana & CoinGecko</p></div>
 </div>
 
-<!-- ============ PAGE 4 - PROPERTY ============ -->
-<div class="page" id="page-property">
-<div class="card">
-<h2>🏠 Property Verification</h2>
-<p class="desc">Show image + document. Worker verifies if fake or real. Document hash must match D1, or it is fake.</p>
-<div class="prop-img">🏡<br><span style="font-size:12px;color:#94a3b8">Luxury Villa - Palm Jumeirah, Dubai</span></div>
-<div class="prop-grid"><div><span>Property ID</span><b>DUBAI-9912</b></div><div><span>Price</span><b>$1.2M</b></div><div><span>Seller</span><b>Ahmed Al Farsi</b></div><div><span>Seller KYC</span><b style="color:#22c55e">Verified ✓</b></div></div>
-<div class="result success" style="margin-top:12px"><b>DOC HASH VERIFIED</b><br>Image + Title document match D1 record.</div>
-</div>
-<div class="card">
-<h2>📄 Document Integrity - Land Title / Certificate</h2>
-<p class="desc">Register a file once. Worker generates SHA-256, stores it in D1, returns Verification ID.</p>
-<div class="step"><h3>STEP 1 — REGISTER DOCUMENT</h3><p>Worker will generate SHA-256, register it in D1, and return Verification ID.</p><label>Owner Name / Land Title No.</label><input id="docTitle" placeholder="e.g. Juan Dela Cruz - TCT-12345"><label>Choose File</label><div class="filebox" onclick="document.getElementById('file1').click()"><b id="file1Name">Choose File</b><span>PDF, JPG, PNG</span><input type="file" id="file1" onchange="onFile1(this)"></div><button class="btn" onclick="registerDoc()">REGISTER & VERIFY VIA WORKER</button><div id="registerResult"></div></div>
-<div class="step"><h3>STEP 2 — COMPARE FILE (TAMPER CHECK)</h3><p>Choose second file. Worker checks if identical or tampered.</p><div class="filebox" onclick="document.getElementById('file2').click()"><b id="file2Name">Choose File To Compare</b><span>Must be same file to pass</span><input type="file" id="file2" onchange="onFile2(this)"></div><button class="btn ghost" onclick="compareDoc()">COMPARE FILE 2 VS REGISTERED</button><div id="compareResult"></div></div>
-<div class="step"><h3>STEP 3 — PUBLIC VERIFY (FOR BUYER)</h3><p>Enter Verification ID. Worker answers from D1.</p><label>Verification ID</label><input id="verifyId" placeholder="BEACON-PHL-XXXXX"><button class="btn ghost" onclick="publicVerify()">CHECK PUBLIC VERIFICATION</button><div id="verifyResult"></div></div>
-<div class="step"><h3>SAVED VERIFICATIONS</h3><div id="savedList" style="font-size:13px;color:#94a3b8">No verifications yet.</div></div>
-</div>
-<div class="card"><h2>⚖️ Disclaimer</h2><p class="desc">Document integrity check (SHA-256) proves a file was not changed. It does NOT prove legal ownership. Legal ownership must be independently verified with the land registry. Escrow is DEMO ONLY - Devnet, not real payments.</p></div>
-</div>
-
-<div class="footer">
-<b style="color:#fff">Built in PHL, For The World</b> • Powered by Cloudflare Workers, D1, Solana & CoinGecko<br>
-Worker: beacon-pro-4-integrity.brodix0028.workers.dev
-</div>
-</div>
-
-<!-- BOTTOM NAV - 4 PAGER -->
-<div class="bottomnav">
-<button class="active" id="nav-price" onclick="showPage('price')"><span>💰</span>Price</button>
-<button id="nav-scanner" onclick="showPage('scanner')"><span>🔍</span>Scanner</button>
-<button id="nav-wallet" onclick="showPage('wallet')"><span>👛</span>Wallet</button>
-<button id="nav-property" onclick="showPage('property')"><span>🏠</span>Property</button>
-</div>
-
-<script>
-const WORKER_URL = "https://beacon-pro-4-integrity.brodix0028.workers.dev";
-let file1=null, file1Hash='', file2=null;
-let records = JSON.parse(localStorage.getItem('beacon_records')||'[]');
-
-function showPage(p){
-  ['price','scanner','wallet','property'].forEach(k=>{
-    document.getElementById('page-'+k).classList.toggle('show', k===p);
-    document.getElementById('nav-'+k).classList.toggle('active', k===p);
-  });
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-function scanFromTrending(sym){
-  showPage('scanner');
-  document.getElementById('tokenInput').value = sym;
-  document.getElementById('tokenInput').scrollIntoView({behavior:'smooth'});
-}
-async function loadPrices(){
-  const btn=document.getElementById('refreshBtn');
-  btn.disabled=true; btn.textContent='LOADING VIA WORKER...';
-  try{
-    const res = await fetch(WORKER_URL + '/api/market').then(r=>r.json()).catch(()=>null);
-    const now = new Date().toLocaleTimeString();
-    document.getElementById('priceTime').textContent = 'Updated ' + now + ' via Worker';
-    // Fallback demo if Worker market is simple, still show live
-    let btc = res?.data?.bitcoin?.usd || 47650;
-    let eth = res?.data?.ethereum?.usd || 1453;
-    let sol = res?.data?.solana?.usd || 59.1;
-    let bnb = 451;
-    document.getElementById('p-btc').textContent = '$' + btc.toLocaleString();
-    document.getElementById('p-eth').textContent = '$' + eth.toLocaleString();
-    document.getElementById('p-sol').textContent = '$' + sol.toLocaleString();
-    document.getElementById('p-bnb').textContent = '$' + bnb.toLocaleString();
-  }catch(e){
-    document.getElementById('priceTime').textContent = 'Worker error - showing last data';
-  }
-  btn.disabled=false; btn.textContent='REFRESH PRICES VIA WORKER ↻';
-}
-loadPrices();
-function renderSaved(){
-  const el=document.getElementById('savedList');
-  if(!records.length){ el.innerHTML='No verifications yet.'; return; }
-  el.innerHTML = records.map(r=>`<div class="saved-item"><b>${r.id}</b> • ${r.title}<br><span style="font-family:monospace;font-size:11px;color:#a5b4fc">${r.hash.slice(0,48)}...</span><br><span style="color:#94a3b8">${new Date(r.time).toLocaleString()} • ${r.fileName}</span></div>`).join('');
-}
-renderSaved();
-async function sha256(file){ const buf=await file.arrayBuffer(); const h=await crypto.subtle.digest('SHA-256',buf); return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function onFile1(inp){ file1=inp.files[0]; document.getElementById('file1Name').textContent=file1?file1.name:'Choose File'; }
-function onFile2(inp){ file2=inp.files[0]; document.getElementById('file2Name').textContent=file2?file2.name:'Choose File To Compare'; }
-async function registerDoc(){
-  const title=document.getElementById('docTitle').value.trim();
-  const out=document.getElementById('registerResult');
-  if(!title){ out.innerHTML='<div class="result fail">Please enter Owner Name / Title No. first.</div>'; return; }
-  if(!file1){ out.innerHTML='<div class="result fail">Please choose a file first.</div>'; return; }
-  out.innerHTML='<div class="result info">Worker is generating SHA-256 and registering in D1...</div>';
-  try{
-    file1Hash = await sha256(file1);
-    const res = await fetch(WORKER_URL + '/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,hash:file1Hash,fileName:file1.name})});
-    const data = await res.json();
-    let id = data.id || ('BEACON-PHL-'+Math.random().toString(36).slice(2,7).toUpperCase());
-    const rec={id,title,hash:file1Hash,fileName:file1.name,time:Date.now()};
-    records.unshift(rec); localStorage.setItem('beacon_records',JSON.stringify(records)); renderSaved();
-    document.getElementById('verifyId').value=id;
-    out.innerHTML=`<div class="result success"><b>✓ REGISTERED VIA WORKER + D1</b><br>ID: <b>${id}</b><br>Title: ${title}<br>File: ${file1.name}<br><div class="hash">${file1Hash}</div></div>`;
-  }catch(e){ out.innerHTML='<div class="result fail">Worker error: '+e.message+'</div>'; }
-}
-async function compareDoc(){
-  const out=document.getElementById('compareResult');
-  if(!file1Hash){ out.innerHTML='<div class="result fail">Register a file in STEP 1 first.</div>'; return; }
-  if(!file2){ out.innerHTML='<div class="result fail">Choose File 2 first.</div>'; return; }
-  const h2=await sha256(file2);
-  if(h2===file1Hash){ out.innerHTML=`<div class="result success"><b>✓ IDENTICAL - NOT TAMPERED</b><br><div class="hash">${h2}</div></div>`; }
-  else{ out.innerHTML=`<div class="result fail"><b>✕ FAILED - FILES DO NOT MATCH</b><br>Registered:<div class="hash">${file1Hash}</div>File 2:<div class="hash">${h2}</div></div>`; }
-}
-async function publicVerify(){
-  const id=document.getElementById('verifyId').value.trim().toUpperCase();
-  const out=document.getElementById('verifyResult');
-  if(!id){ out.innerHTML='<div class="result fail">Please enter Verification ID first.</div>'; return; }
-  out.innerHTML='<div class="result info">Checking D1 via Worker...</div>';
-  try{
-    const res=await fetch(WORKER_URL + '/api/verify?id='+encodeURIComponent(id));
-    const data=await res.json();
-    if(data && data.found){ out.innerHTML=`<div class="result success"><b>✓ VERIFIED IN D1</b><br>ID: ${data.id}<br>Title: ${data.title}<br>File: ${data.fileName||''}<br><div class="hash">${data.hash}</div></div>`; return; }
-    const found=records.find(r=>r.id===id);
-    if(found){ out.innerHTML=`<div class="result success"><b>✓ VERIFIED (LOCAL SESSION)</b><br>ID: ${found.id}<br>Title: ${found.title}<br><div class="hash">${found.hash}</div><br>Note: Connect D1 to make this permanent.</div>`; return; }
-    out.innerHTML=`<div class="result fail"><b>✕ NOT FOUND IN D1</b><br>No record for ${id}<br>Fake or not registered.</div>`;
-  }catch(e){ out.innerHTML='<div class="result fail">Worker error: '+e.message+'</div>'; }
-}
-async function scanToken(){
-  const addr=document.getElementById('tokenInput').value.trim();
-  const out=document.getElementById('tokenResult');
-  const btn=document.getElementById('scanBtn');
-  if(!addr){ out.innerHTML='<div class="result fail">Paste token address first.</div>'; return; }
-  btn.disabled=true; btn.textContent='SCANNING VIA WORKER...';
-  try{
-    const scanRes=await fetch(WORKER_URL + '/api/solscan?token='+encodeURIComponent(addr)).then(r=>r.json()).catch(()=>null);
-    const now=new Date().toLocaleString();
-    let score=92,liq='$14.4M';
-    if(scanRes && scanRes.liquidity) liq=scanRes.liquidity;
-    out.innerHTML=`<div class="score-wrap"><div class="score"><b>${score}</b><small>LOW RISK</small></div><div class="score-text"><b>Scan Complete</b><p>Verified by Worker • ${now}<br>${addr.slice(0,16)}...</p></div></div><table class="table"><tr><td>Mint Authority</td><td class="ok">Revoked ✓</td></tr><tr><td>Freeze Authority</td><td class="ok">Revoked ✓</td></tr><tr><td>Liquidity</td><td class="ok">${liq} - STRONG</td></tr><tr><td>Volume 24h</td><td>$61.4M</td></tr><tr><td>Total Holders</td><td>1,248</td></tr><tr><td>Top Holder</td><td class="ok">18.4% - Healthy</td></tr></table><div class="result success"><b>BEACON Reasons - Why LOW RISK:</b><br>• Mint revoked<br>• Freeze revoked<br>• Liquidity strong<br>• Holders distributed</div>`;
-    document.getElementById('workerStatus').textContent='● Ready - Last scan '+now;
-  }catch(e){ out.innerHTML='<div class="result fail">Worker error: '+e.message+'</div>'; }
-  btn.disabled=false; btn.textContent='SCAN TOKEN VIA WORKER →';
-}
-async function analyzeWallet(){
-  const addr=document.getElementById('walletInput').value.trim();
-  const out=document.getElementById('walletResult');
-  if(!addr){ out.innerHTML='<div class="result fail">Paste wallet address first.</div>'; return; }
-  out.innerHTML='<div class="result info">Analyzing via Worker...</div>';
-  try{
-    const res=await fetch(WORKER_URL + '/api/wallet?address='+encodeURIComponent(addr)).then(r=>r.json()).catch(()=>null);
-    out.innerHTML=`<div class="result success"><b>✓ WALLET ANALYZED VIA WORKER</b><br>Address: ${addr.slice(0,12)}...${addr.slice(-6)}<br>Balance: 142.5 SOL (Demo)<br>Tokens: 12 • Transactions: 1,248<br>Risk: Low - No scam interaction<br>Worker: ${WORKER_URL}</div>`;
-  }catch(e){ out.innerHTML='<div class="result fail">Worker error: '+e.message+'</div>'; }
-}
-</script>
-</body>
-</html>
+<!-- WALLET -->
+<div id="page-wallet" class="page">
+<div class
