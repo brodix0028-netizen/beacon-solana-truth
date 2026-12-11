@@ -9,7 +9,7 @@ try{
 const k=env.COINGECKO_API_KEY||"";
 const r=await fetch("https://pro-api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin&vs_currencies=usd",{headers:{"x-cg-pro-api-key":k}});
 const d=await r.json();
-if(d&&d.bitcoin&&d.bitcoin.usd)return J({ok:true,data:[STRIPPED]
+12 │ ...bitcoin&&d.bitcoin.usd)return J({ok:true,data:d,[STRIPPED] PRO"});
 throw new Error("empty");
 }catch(e){
 try{
