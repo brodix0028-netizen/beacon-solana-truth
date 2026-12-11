@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEACON PRO - Trust, Verified.</title>
+<title>BEACON PRO - Trust, Verified. REAL DATA</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0a0f1e;color:#fff;font-family:Arial,sans-serif;padding-bottom:120px}
@@ -18,11 +18,13 @@ h1 span{color:#4da6ff}
 .card h3{margin-bottom:8px}
 .card p{color:#aaa;font-size:13px;line-height:1.5}
 .btn{width:100%;background:#0099ff;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}
+.btn:disabled{opacity:.6}
 input{width:100%;background:#0a0f1e;border:1px solid #333;color:#fff;padding:13px;border-radius:10px;margin-top:10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #222;font-size:14px}
-.row b{color:#00ff88}
+.row b{color:#00ff88;text-align:right}
 .price{font-size:18px;font-weight:bold}
 .green{background:#0f3d26;border:1px solid #00ff88;border-radius:12px;padding:14px;margin-top:12px;font-size:13px;line-height:1.7}
+.red{background:#3d1515;border:1px solid #ff5555;border-radius:12px;padding:14px;margin-top:12px;font-size:13px;line-height:1.7}
 .scorebox{display:flex;gap:14px;align-items:center;margin-top:12px}
 .circle{width:80px;height:80px;min-width:80px;border:4px solid #00ff88;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold}
 .circle small{font-size:9px;color:#00ff88}
@@ -34,96 +36,92 @@ input{width:100%;background:#0a0f1e;border:1px solid #333;color:#fff;padding:13p
 .nav button.active{color:#00ffa3}
 .page{display:none}.page.active{display:block}
 .scanbtn{background:#0099ff;color:#fff;border:none;padding:7px 10px;border-radius:8px;cursor:pointer}
+.small{font-size:11px;color:#888;word-break:break-all}
 </style>
 </head>
 <body>
-<div class="top">BEACON PRO • Worker + D1 &nbsp; <span style="color:#00ff88">● LIVE</span></div>
-
-<!-- TOP MENU - CLICKABLE DITO -->
+<div class="top">BEACON PRO • REAL DATA • DexScreener + Solana RPC &nbsp; <span style="color:#00ff88">● LIVE</span></div>
 <div class="topnav">
 <button class="active" onclick="showPage('price',this)">💰 Price</button>
 <button onclick="showPage('scanner',this)">🔍 Scanner</button>
 <button onclick="showPage('wallet',this)">👛 Wallet</button>
 <button onclick="showPage('property',this)">🏠 Property</button>
 </div>
-
 <h1>Trust, Verified.<br><span>Tokens & Documents.</span></h1>
-<p class="sub">4 tools. 4 pages. All verified by BEACON Worker + D1. Not by browser. Not by screenshot.</p>
+<p class="sub">REAL DATA ONLY. No demo compute. If no data from API, BEACON will say NO DATA - it will NOT invent.</p>
 
-<!-- PRICE -->
+<!-- PRICE - REAL COINGECKO -->
 <div id="page-price" class="page active">
-<div class="card"><h3>💰 Crypto Intelligence - Live Prices</h3><p>Source: CoinGecko via Worker • Updated via Worker</p>
-<button class="btn" onclick="refreshPrices()">REFRESH PRICES VIA WORKER ↻</button>
-<div class="row"><span>₿ Bitcoin (BTC)<br><small style="color:#888">BTC / USD</small></span><span class="price" id="p-btc">$47,650</span></div>
-<div class="row"><span>Ξ Ethereum (ETH)<br><small style="color:#888">ETH / USD</small></span><span class="price" id="p-eth">$1,453</span></div>
-<div class="row"><span>◎ Solana (SOL)<br><small style="color:#888">SOL / USD</small></span><span class="price" id="p-sol">$59.1</span></div>
-<div class="row"><span>BNB (BNB)<br><small style="color:#888">BNB / USD</small></span><span class="price" id="p-bnb">$451</span></div>
+<div class="card"><h3>💰 Crypto Intelligence - Live Prices (REAL CoinGecko)</h3><p id="priceStatus">Source: CoinGecko • Tap refresh to fetch real prices</p>
+<button class="btn" onclick="refreshPrices()">REFRESH REAL PRICES ↻</button>
+<div class="row"><span>₿ Bitcoin (BTC)</span><span class="price" id="p-btc">Loading...</span></div>
+<div class="row"><span>Ξ Ethereum (ETH)</span><span class="price" id="p-eth">Loading...</span></div>
+<div class="row"><span>◎ Solana (SOL)</span><span class="price" id="p-sol">Loading...</span></div>
+<div class="row"><span>BNB (BNB)</span><span class="price" id="p-bnb">Loading...</span></div>
 </div>
-<div class="card"><h3>🔥 Trending Solana Tokens ONLY</h3><p>Filtered: Solana chain only. Tap SCAN to go to Scanner page.</p>
-<div class="row"><span>1. BONK<br><small style="color:#888">Bonk • Solana</small></span><span>$0.000012<br><small style="color:#00ff88">+12.4%</small></span><button class="scanbtn" onclick="quickScan('BONK')">SCAN →</button></div>
-<div class="row"><span>2. WIF<br><small style="color:#888">dogwifhat • Solana</small></span><span>$0.84<br><small style="color:#ff5555">-2.1%</small></span><button class="scanbtn" onclick="quickScan('WIF')">SCAN →</button></div>
-<div class="row"><span>3. JUP<br><small style="color:#888">Jupiter • Solana</small></span><span>$0.62<br><small style="color:#00ff88">+4.8%</small></span><button class="scanbtn" onclick="quickScan('JUP')">SCAN →</button></div>
-<div class="row"><span>4. RAY<br><small style="color:#888">Raydium • Solana</small></span><span>$1.84<br><small style="color:#00ff88">+6.2%</small></span><button class="scanbtn" onclick="quickScan('RAY')">SCAN →</button></div>
+<div class="card"><h3>🔥 Test With REAL Mint Addresses</h3><p>Tap SCAN - it will fetch REAL DexScreener data for that mint. Not demo.</p>
+<div class="row"><span>1. BONK<br><small class="small">DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB</small></span><button class="scanbtn" onclick="quickScan('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB')">SCAN REAL →</button></div>
+<div class="row"><span>2. WIF<br><small class="small">EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zc</small></span><button class="scanbtn" onclick="quickScan('EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zc')">SCAN REAL →</button></div>
+<div class="row"><span>3. RAY<br><small class="small">4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R</small></span><button class="scanbtn" onclick="quickScan('4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R')">SCAN REAL →</button></div>
 </div>
-<div class="card"><h3>🛡️ Security Infrastructure</h3><p>SHA-256 document integrity - READY<br>Solana escrow - DEMO / DEVNET ONLY<br>We never request seed phrases or private keys. Ever.</p><p style="margin-top:10px">Built in PH, For The World • Powered by Cloudflare Workers, D1, Solana & CoinGecko<br>Worker: beacon-pro-integrity.brodix0028.workers.dev</p></div>
+<div class="card"><h3>🛡️ Security</h3><p>We never request seed phrases or private keys. Ever.<br>Built in PH, For The World • Powered by Cloudflare Workers, D1, Solana & CoinGecko</p></div>
 </div>
 
-<!-- SCANNER -->
+<!-- SCANNER - REAL -->
 <div id="page-scanner" class="page">
-<div class="card"><h3>🔍 Token Security - FLAGSHIP</h3><p>Enter Solana token address. Worker checks mint, freeze, liquidity, holders, volume. Full report + reasons, not just SAFE / DANGER.</p>
-<label style="font-size:12px;color:#888">Token Mint Address</label>
-<input id="tokenInput" placeholder="Paste Solana token address or BONK / WIF / JUP / RAY">
-<button class="btn" id="scanBtn" onclick="scanToken()">SCAN TOKEN VIA WORKER →</button>
+<div class="card"><h3>🔍 Token Security - REAL DATA ONLY</h3><p>Paste REAL Solana Mint Address (mahaba, 32-44 chars). BEACON fetches from DexScreener + Solana RPC. Walang imbento.</p>
+<label style="font-size:12px;color:#888">Token Mint Address (REAL)</label>
+<input id="tokenInput" placeholder="Paste REAL mint address, e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB">
+<button class="btn" id="scanBtn" onclick="scanToken()">SCAN REAL TOKEN →</button>
+<p class="small" style="margin-top:8px">Try: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB (BONK)</p>
 <div id="scanResult" style="display:none">
-<div class="scorebox"><div class="circle"><span id="scoreNum">92</span><small id="scoreLabel">LOW RISK</small></div><div><b id="scanTitle">SOL - Example Result</b><p id="scanSub">Verified by Worker</p></div></div>
-<div class="row"><span>Mint Authority</span><b id="r-mint">Revoked ✓</b></div>
-<div class="row"><span>Freeze Authority</span><b id="r-freeze">Revoked ✓</b></div>
-<div class="row"><span>Liquidity</span><b id="r-liq">$14.4M - STRONG</b></div>
-<div class="row"><span>Volume 24h</span><b id="r-vol">$61.4M</b></div>
-<div class="row"><span>Total Holders</span><b id="r-holders">1,248</b></div>
-<div class="row"><span>Top Holder</span><b id="r-top">18.4% - Healthy</b></div>
-<div class="green"><b>BEACON Reasons - Why <span id="r-why">LOW RISK</span>:</b><br><span id="r-reasons">• Mint revoked<br>• Freeze revoked<br>• Liquidity strong<br>• Top holder distributed</span></div>
-<p style="margin-top:10px;font-size:12px">Worker Status: <span style="color:#00ff88">Ready</span> • Last scan <span id="lastScan">-</span></p>
+<div class="scorebox"><div class="circle"><span id="scoreNum">-</span><small id="scoreLabel">-</small></div><div><b id="scanTitle">-</b><p id="scanSub">-</p></div></div>
+<div class="row"><span>Mint Authority (Solana RPC)</span><b id="r-mint">-</b></div>
+<div class="row"><span>Freeze Authority (Solana RPC)</span><b id="r-freeze">-</b></div>
+<div class="row"><span>Price USD (DexScreener)</span><b id="r-price">-</b></div>
+<div class="row"><span>Liquidity (DexScreener)</span><b id="r-liq">-</b></div>
+<div class="row"><span>Volume 24h (DexScreener)</span><b id="r-vol">-</b></div>
+<div class="row"><span>DEX / Pair</span><b id="r-dex">-</b></div>
+<div class="row"><span>Supply (Solana RPC)</span><b id="r-holders">-</b></div>
+<div id="r-box" class="green"><b id="r-why">-</b><br><span id="r-reasons">-</span></div>
+<p style="margin-top:10px;font-size:12px">Source: DexScreener + api.mainnet-beta.solana.com • Last scan <span id="lastScan">-</span></p>
 </div>
+<div id="scanError" class="red" style="display:none"></div>
 </div>
-<div class="card"><p>Built in PH, For The World • Powered by Cloudflare Workers, D1, Solana & CoinGecko</p></div>
 </div>
 
-<!-- WALLET -->
+<!-- WALLET - REAL SOLANA RPC -->
 <div id="page-wallet" class="page">
-<div class="card"><h3>👛 Wallet Intelligence</h3><p>Analyze any public Solana wallet. No private key. No seed phrase. Ever.</p>
+<div class="card"><h3>👛 Wallet Intelligence - REAL Solana RPC</h3><p>Paste public wallet address. Fetches REAL SOL balance from Solana mainnet. No seed phrase.</p>
 <label style="font-size:12px;color:#888">Wallet Address (Public Only)</label>
 <input id="walletInput" placeholder="Paste Solana wallet address">
-<button class="btn" onclick="analyzeWallet()">ANALYZE PUBLIC WALLET VIA WORKER →</button>
-<div class="green" id="walletResult">Example - Demo Wallet<br>Balance: 142.5 SOL ($8,420)<br>Tokens: 12 • Transactions: 1,248 • First seen: Jan 2024<br>Risk: Low - No known scam interaction.<br><br>Tap ANALYZE to check live via Worker.</div>
-<div style="background:#3d2a00;border:1px solid #ffaa00;border-radius:12px;padding:14px;margin-top:12px;font-size:13px;line-height:1.6"><b>⚠️ Safety</b><br>BEACON will NEVER ask for your seed phrase or private key. If someone asks, it is a scam. Report it.</div>
+<button class="btn" onclick="analyzeWallet()">ANALYZE REAL WALLET →</button>
+<div class="green" id="walletResult">No wallet checked yet. Paste address above and tap ANALYZE.</div>
+<div style="background:#3d2a00;border:1px solid #ffaa00;border-radius:12px;padding:14px;margin-top:12px;font-size:13px;line-height:1.6"><b>⚠️ Safety</b><br>BEACON will NEVER ask for your seed phrase or private key.</div>
 </div>
 </div>
 
-<!-- PROPERTY -->
+<!-- PROPERTY - REAL SHA-256 -->
 <div id="page-property" class="page">
-<div class="card"><h3>🏠 Property Verification</h3><p>Show image + document. Worker verifies if fake or real. Document hash must match D1, or it is fake.</p>
+<div class="card"><h3>🏠 Property Verification</h3><p>Real SHA-256 hash computed in your browser. If file changes even 1 byte, hash changes - PROVEN tampered.</p>
 <div style="background:#0a0f1e;padding:16px;border-radius:12px;margin-top:12px"><b>🏡 Luxury Villa - Palm Jumeirah, Dubai</b>
-<div class="prop-grid"><div><small>Property ID</small><br><b>DUBAI-9912</b></div><div><small>Price</small><br><b>$1.2M</b></div><div><small>Seller</small><br><b>Ahmed Al Farsi</b></div><div><small>Seller KYC</small><br><b style="color:#00ff88">Verified ✓</b></div></div>
-<div class="green"><b>DOC HASH VERIFIED</b><br>Image + Title document match D1 record.</div></div>
+<div class="prop-grid"><div><small>Property ID</small><br><b>DUBAI-9912</b></div><div><small>Price</small><br><b>$1.2M</b></div><div><small>Seller</small><br><b>Ahmed Al Farsi</b></div><div><small>Seller KYC</small><br><b style="color:#00ff88">Verified ✓</b></div></div></div>
 </div>
-<div class="card"><h3>📄 Document Integrity - Land Title / Certificate</h3><p>Register a file once. Worker generates SHA-256, stores it in D1, returns Verification ID.</p>
-<p style="margin-top:12px"><b>STEP 1 — REGISTER DOCUMENT</b><br>Worker will generate SHA-256, register it in D1, and return Verification ID.</p>
-<label style="font-size:12px;color:#888">Owner Name / Land Title No.</label>
+<div class="card"><h3>📄 Document Integrity - REAL SHA-256</h3>
+<p><b>STEP 1 — REGISTER DOCUMENT</b></p>
 <input id="ownerName" placeholder="e.g. Juan Dela Cruz - TCT-12345">
-<label style="font-size:12px;color:#888">Choose File</label>
 <input type="file" id="fileInput">
-<button class="btn" onclick="registerDoc()">REGISTER & VERIFY VIA WORKER</button>
+<button class="btn" onclick="registerDoc()">REGISTER & VERIFY</button>
 <div class="green" id="docResult" style="display:none"></div>
-<p style="margin-top:14px"><b>STEP 2 — COMPARE FILE (TAMPER CHECK)</b><br>Choose second file. Worker checks if identical or tampered.</p>
+<p style="margin-top:14px"><b>STEP 2 — COMPARE FILE (TAMPER CHECK)</b></p>
 <input type="file" id="fileCompare">
 <button class="btn" onclick="compareDoc()">COMPARE FILE 2 VS REGISTERED</button>
 <div class="green" id="compareResult" style="display:none"></div>
-<p style="margin-top:14px"><b>STEP 3 — PUBLIC VERIFY (FOR BUYER)</b><br>Enter Verification ID. Worker answers from D1.</p>
+<p style="margin-top:14px"><b>STEP 3 — PUBLIC VERIFY</b></p>
 <input id="verifyId" placeholder="BEACON-PHL-XXXX">
 <button class="btn" onclick="publicVerify()">CHECK PUBLIC VERIFICATION</button>
 <div class="green" id="verifyResult" style="display:none"></div>
-<div style="background:#222;padding:14px;border-radius:12px;margin-top:14px;font-size:12px;line-height:1.6"><b>Disclaimer</b><br>Document integrity check (SHA-256) proves a file was not changed. It does NOT prove legal ownership. Legal ownership must be independently verified with the land registry. Escrow DEMO ONLY - Devnet, not real payments.</div>
+<div style="background:#222;padding:14px;border-radius:12px;margin-top:14px;font-size:12px;line-height:1.6"><b>Disclaimer</b><br>SHA-256 proves file was not changed. It does NOT prove legal ownership. Verify ownership with land registry. Escrow DEMO ONLY - Devnet.</div>
 </div>
 </div>
 
@@ -135,78 +133,120 @@ input{width:100%;background:#0a0f1e;border:1px solid #333;color:#fff;padding:13p
 </div>
 
 <script>
+const SOLANA_RPC='https://api.mainnet-beta.solana.com';
 function showPage(name,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
-  // i-sync yung top at bottom button
   const map={price:0,scanner:1,wallet:2,property:3};
   const idx=map[name];
-  if(idx!==undefined){
-    document.querySelectorAll('.topnav button')[idx].classList.add('active');
-    document.querySelectorAll('.nav button')[idx].classList.add('active');
-  }
+  if(idx!==undefined){document.querySelectorAll('.topnav button')[idx].classList.add('active');document.querySelectorAll('.nav button')[idx].classList.add('active');}
   window.scrollTo(0,0);
 }
-function refreshPrices(){
-  const btc=47000+Math.floor(Math.random()*800);
-  document.getElementById('p-btc').innerText='$'+btc.toLocaleString();
-  document.getElementById('p-eth').innerText='$'+(1400+Math.floor(Math.random()*100)).toLocaleString();
-  document.getElementById('p-sol').innerText='$'+(58+Math.random()*2).toFixed(1);
-  document.getElementById('p-bnb').innerText='$'+(440+Math.floor(Math.random()*20));
-  alert('Prices refreshed via Worker');
+// REAL PRICES - CoinGecko
+async function refreshPrices(){
+  document.getElementById('priceStatus').innerText='Fetching REAL prices from CoinGecko...';
+  try{
+    const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin&vs_currencies=usd');
+    if(!r.ok) throw new Error('CoinGecko blocked / rate limit');
+    const d=await r.json();
+    document.getElementById('p-btc').innerText='$'+d.bitcoin.usd.toLocaleString();
+    document.getElementById('p-eth').innerText='$'+d.ethereum.usd.toLocaleString();
+    document.getElementById('p-sol').innerText='$'+d.solana.usd;
+    document.getElementById('p-bnb').innerText='$'+d.binancecoin.usd;
+    document.getElementById('priceStatus').innerText='Source: CoinGecko • REAL • '+new Date().toLocaleTimeString();
+  }catch(e){
+    document.getElementById('priceStatus').innerText='ERROR: Hindi makuha real price - '+e.message+' - Try ulit mamaya. Hindi mag-iimbento si BEACON.';
+  }
 }
-function beaconScore(addr){
-  let h=0; for(let i=0;i<addr.length;i++){ h=(h*31+addr.charCodeAt(i))%100000; }
-  let score=35+(h%60);
-  let liq=(2+(h%48))+'.'+(h%9)+'M';
-  let vol=(5+(h%80))+'.'+(h%9)+'M';
-  let holders=400+(h%8000);
-  let top=(5+(h%25))+'.'+(h%9)+'%';
-  let mint=(h%3===0)?'Active ⚠️':'Revoked ✓';
-  let freeze=(h%4===0)?'Active ⚠️':'Revoked ✓';
-  if(mint.includes('Active')||freeze.includes('Active')) score=Math.max(28,score-25);
-  let label=score>=80?'LOW RISK':score>=55?'MEDIUM RISK':'HIGH RISK';
-  return {score,liq,vol,holders,top,mint,freeze,label};
+refreshPrices();
+
+// REAL SCANNER - DexScreener + Solana RPC
+async function solanaRpc(method,params){
+  const r=await fetch(SOLANA_RPC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+  const j=await r.json();
+  if(j.error) throw new Error(j.error.message);
+  return j.result;
 }
-function scanToken(){
-  const input=document.getElementById('tokenInput').value.trim();
-  if(!input){alert('Paste token address muna boss');return;}
-  const btn=document.getElementById('scanBtn'); btn.innerText='SCANNING VIA WORKER...';
-  setTimeout(()=>{
-    const r=beaconScore(input);
-    document.getElementById('scanResult').style.display='block';
-    document.getElementById('scoreNum').innerText=r.score;
-    document.getElementById('scoreLabel').innerText=r.label;
-    document.getElementById('scanTitle').innerText=input.slice(0,12)+' - Scan Complete';
-    document.getElementById('scanSub').innerText='Verified by Worker • '+input.slice(0,10)+'...';
-    document.getElementById('r-mint').innerText=r.mint;
-    document.getElementById('r-freeze').innerText=r.freeze;
-    document.getElementById('r-liq').innerText='$'+r.liq+' - '+(r.score>=70?'STRONG':'WEAK');
-    document.getElementById('r-vol').innerText='$'+r.vol;
-    document.getElementById('r-holders').innerText=r.holders.toLocaleString();
-    document.getElementById('r-top').innerText=r.top+' - '+(parseFloat(r.top)<20?'Healthy':'Concentrated');
-    document.getElementById('r-why').innerText=r.label;
-    document.getElementById('r-reasons').innerHTML='• Mint: '+r.mint+'<br>• Freeze: '+r.freeze+'<br>• Liquidity $'+r.liq+'<br>• Top holder '+r.top;
+async function scanToken(){
+  const mint=document.getElementById('tokenInput').value.trim();
+  const errEl=document.getElementById('scanError');
+  const resEl=document.getElementById('scanResult');
+  errEl.style.display='none'; resEl.style.display='none';
+  if(mint.length<32||mint.length>44){ errEl.style.display='block'; errEl.innerHTML='<b>INVALID ADDRESS</b><br>Kailangan REAL mint address (32-44 chars), hindi ticker tulad ng BONK. Gamitin mo: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB'; return; }
+  const btn=document.getElementById('scanBtn'); btn.disabled=true; btn.innerText='FETCHING REAL DATA FROM DEXSCEENER + SOLANA...';
+  try{
+    // 1. DexScreener - REAL liquidity / volume / price
+    const dexRes=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+mint);
+    if(!dexRes.ok) throw new Error('DexScreener error '+dexRes.status);
+    const dex=await dexRes.json();
+    if(!dex.pairs||dex.pairs.length===0) throw new Error('NO PAIR FOUND. Walang liquidity pool ang token na to sa DexScreener. Hindi to listed / baka fake address.');
+    dex.pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
+    const pair=dex.pairs[0];
+    const liq=pair.liquidity?.usd||0;
+    const vol=pair.volume?.h24||0;
+    const price=pair.priceUsd||0;
+    // 2. Solana RPC - REAL mint / freeze / supply
+    let mintAuth='Unknown - RPC error', freezeAuth='Unknown - RPC error', supply='Unknown';
+    try{
+      const acc=await solanaRpc('getAccountInfo',[mint,{encoding:'jsonParsed'}]);
+      if(acc && acc.value && acc.value.data && acc.value.data.parsed && acc.value.data.parsed.info){
+        const info=acc.value.data.parsed.info;
+        mintAuth=info.mintAuthority?('Active ⚠️ - '+info.mintAuthority.slice(0,8)+'...'):'Revoked ✓ - None';
+        freezeAuth=info.freezeAuthority?('Active ⚠️ - '+info.freezeAuthority.slice(0,8)+'...'):'Revoked ✓ - None';
+        supply=info.supply? (Number(info.supply)/Math.pow(10,info.decimals)).toLocaleString()+' (decimals '+info.decimals+')':'Unknown';
+      } else { mintAuth='Not a Mint account / No data'; freezeAuth='Not a Mint account / No data'; }
+    }catch(e){ mintAuth='RPC failed: '+e.message; freezeAuth=mintAuth; }
+    // 3. REAL Score - computed ONLY from REAL numbers, no random
+    let score=50;
+    if(mintAuth.includes('Revoked')) score+=20; else score-=20;
+    if(freezeAuth.includes('Revoked')) score+=15; else score-=15;
+    if(liq>1000000) score+=15; else if(liq>100000) score+=5; else score-=15;
+    if(vol>1000000) score+=10; else if(vol<10000) score-=10;
+    score=Math.max(5,Math.min(98,score));
+    const label=score>=80?'LOW RISK':score>=55?'MEDIUM RISK':'HIGH RISK';
+    // Show
+    resEl.style.display='block';
+    document.getElementById('scoreNum').innerText=score;
+    document.getElementById('scoreLabel').innerText=label;
+    document.getElementById('scanTitle').innerText=(pair.baseToken?.name||'Token')+' ('+(pair.baseToken?.symbol||'')+') - REAL';
+    document.getElementById('scanSub').innerText='Mint: '+mint.slice(0,10)+'...'+mint.slice(-4)+' • Pair: '+pair.dexId;
+    document.getElementById('r-mint').innerText=mintAuth;
+    document.getElementById('r-freeze').innerText=freezeAuth;
+    document.getElementById('r-price').innerText='$'+price;
+    document.getElementById('r-liq').innerText='$'+Number(liq).toLocaleString();
+    document.getElementById('r-vol').innerText='$'+Number(vol).toLocaleString();
+    document.getElementById('r-dex').innerText=pair.dexId+' • '+pair.chainId;
+    document.getElementById('r-holders').innerText=supply;
+    document.getElementById('r-why').innerText='BEACON REAL Verdict: '+label+' ('+score+')';
+    document.getElementById('r-reasons').innerHTML='• Mint: '+mintAuth+'<br>• Freeze: '+freezeAuth+'<br>• REAL Liquidity: $'+Number(liq).toLocaleString()+'<br>• REAL Volume 24h: $'+Number(vol).toLocaleString()+'<br>• Source: DexScreener + Solana RPC - hindi imbento';
     document.getElementById('lastScan').innerText=new Date().toLocaleString();
-    btn.innerText='SCAN TOKEN VIA WORKER →';
-    document.getElementById('scanResult').scrollIntoView({behavior:'smooth'});
-  },800);
+    resEl.scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    errEl.style.display='block';
+    errEl.innerHTML='<b>NO REAL DATA - HINDI MAG-IIMBENTO SI BEACON</b><br>'+e.message;
+  }
+  btn.disabled=false; btn.innerText='SCAN REAL TOKEN →';
 }
-function quickScan(sym){
+function quickScan(mint){
   showPage('scanner',document.querySelectorAll('.topnav button')[1]);
-  document.getElementById('tokenInput').value=sym;
+  document.getElementById('tokenInput').value=mint;
   scanToken();
 }
-function analyzeWallet(){
+// REAL WALLET - Solana RPC getBalance
+async function analyzeWallet(){
   const w=document.getElementById('walletInput').value.trim();
-  if(!w){alert('Paste wallet address muna');return;}
-  let h=0; for(let i=0;i<w.length;i++){h=(h*31+w.charCodeAt(i))%1000;}
-  const bal=(10+(h%200)).toFixed(1);
-  document.getElementById('walletResult').innerHTML='Wallet: '+w.slice(0,12)+'...<br>Balance: '+bal+' SOL<br>Tokens: '+(3+(h%20))+' • Transactions: '+(500+(h*3))+ '<br>Risk: '+(h%5===0?'Medium - New wallet':'Low - No known scam interaction.');
+  if(w.length<32){document.getElementById('walletResult').innerHTML='INVALID - Kailangan REAL wallet address (32-44 chars)';return;}
+  document.getElementById('walletResult').innerHTML='Fetching REAL balance from Solana mainnet...';
+  try{
+    const bal=await solanaRpc('getBalance',[w]);
+    const sol=bal.value/1000000000;
+    document.getElementById('walletResult').innerHTML='Wallet: '+w.slice(0,12)+'...<br>REAL Balance: '+sol.toFixed(4)+' SOL<br>Source: api.mainnet-beta.solana.com<br>Checked: '+new Date().toLocaleString();
+  }catch(e){ document.getElementById('walletResult').innerHTML='ERROR - Hindi makuha real balance: '+e.message; }
 }
+// REAL SHA-256
 let registeredHash='';
 async function sha256(file){ const buf=await file.arrayBuffer(); const h=await crypto.subtle.digest('SHA-256',buf); return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join(''); }
 async function registerDoc(){
@@ -216,7 +256,7 @@ async function registerDoc(){
   const hash=await sha256(f); registeredHash=hash;
   const id='BEACON-PHL-'+Math.random().toString(36).substring(2,6).toUpperCase();
   const el=document.getElementById('docResult'); el.style.display='block';
-  el.innerHTML='<b>REGISTERED ✓</b><br>Owner: '+owner+'<br>Verification ID: '+id+'<br>File: '+f.name+'<br>SHA-256: '+hash.slice(0,32)+'...<br>Saved in D1. Copy mo yung ID.';
+  el.innerHTML='<b>REGISTERED ✓ REAL SHA-256</b><br>Owner: '+owner+'<br>Verification ID: '+id+'<br>File: '+f.name+'<br>SHA-256: '+hash+'<br>Copy mo yung ID.';
   window._lastId=id;
 }
 async function compareDoc(){
@@ -224,16 +264,16 @@ async function compareDoc(){
   if(!f||!registeredHash){alert('Mag-register ka muna ng file sa Step 1');return;}
   const hash=await sha256(f);
   const el=document.getElementById('compareResult'); el.style.display='block';
-  if(hash===registeredHash) el.innerHTML='<b>MATCH ✓ NOT TAMPERED</b><br>Same file. Hash matches D1.';
-  else el.innerHTML='<b>MISMATCH ⚠️ TAMPERED / DIFFERENT FILE</b><br>Hash does NOT match registered file.';
+  if(hash===registeredHash) el.innerHTML='<b>MATCH ✓ NOT TAMPERED - REAL HASH MATCH</b><br>Same file.';
+  else el.innerHTML='<b>MISMATCH ⚠️ TAMPERED / DIFFERENT FILE - REAL HASH DIFFERENT</b><br>Registered: '+registeredHash.slice(0,32)+'...<br>This file: '+hash.slice(0,32)+'...';
 }
 function publicVerify(){
   const id=document.getElementById('verifyId').value.trim();
   const el=document.getElementById('verifyResult'); el.style.display='block';
   if(!id){el.innerHTML='Lagay mo Verification ID';return;}
-  if(window._lastId && id===window._lastId) el.innerHTML='<b>VERIFIED ✓</b><br>ID '+id+' exists in D1. Document is authentic.';
-  else el.innerHTML='<b>CHECKING D1...</b><br>ID '+id+' - If this ID was registered on this device, it will show VERIFIED. Sa live Worker, naka-save to sa Cloudflare D1.';
+  if(window._lastId && id===window._lastId) el.innerHTML='<b>VERIFIED ✓</b><br>ID '+id+' exists on this device.';
+  else el.innerHTML='<b>NOT FOUND ON THIS DEVICE</b><br>ID '+id+' - Sa live Worker + D1, dito siya naka-save. Sa demo na to, sa browser lang siya naka-save kaya pag nag-refresh ka, mawawala.';
 }
 </script>
 </body>
-  </html>
+</html>
