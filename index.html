@@ -1,51 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BEACON — Verify Before You Trade</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#070B14;color:#E6EBF2;font-family:Inter,sans-serif}
-a{color:inherit;text-decoration:none}
-.top{max-width:1120px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:#00E676}
-.badge{font-size:11px;border:1px solid #1E2A3F;padding:6px 10px;border-radius:999px;color:#9AA8C0}
-.live{color:#00E676}.live i{width:7px;height:7px;background:#00E676;border-radius:50%;display:inline-block;margin-right:6px}
-.hero{max-width:1120px;margin:auto;padding:48px 20px 20px}
-.hero h1{font-size:52px;line-height:1.02;letter-spacing:-2px;max-width:720px}
-.hero h1 em{font-style:normal;color:#00E676}
-.hero p{color:#9AA8C0;margin-top:16px;max-width:620px;font-size:16px;line-height:1.6}
-.cta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;border:0;cursor:pointer}
-.btn-p{background:#00E676;color:#04120A}.btn-g{background:#131C2E;color:#fff;border:1px solid #1E2A3F}
-.tabs{max-width:1120px;margin:24px auto 0;padding:0 20px;display:flex;gap:8px}
-.tab{padding:10px 16px;border-radius:999px;background:#131C2E;border:1px solid #1E2A3F;font-size:13px;font-weight:600;cursor:pointer}
-.tab.on{background:#fff;color:#000}
-.grid{max-width:1120px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:linear-gradient(180deg,#101827,#0B1220);border:1px solid #1E2A3F;border-radius:18px;padding:18px}
-.card small{color:#9AA8C0;font-size:12px;letter-spacing:1px;text-transform:uppercase}
-.card h2{font-size:28px;margin:8px 0 4px}.card p{font-family:JetBrains Mono,sans-serif;font-size:12px;color:#9AA8C0}
-.up{color:#00E676}
-.panel{max-width:1120px;margin:0 auto 20px;padding:0 20px}
-.box{background:#0D1423;border:1px solid #1E2A3F;border-radius:18px;padding:20px}
-.box h3{font-size:18px}.box p{color:#9AA8C0;font-size:13px;margin:6px 0 14px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #1E2A3F;background:#070B14;color:#fff;outline:none;font-size:14px}
-.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
-.mini{background:#070B14;border:1px solid #1E2A3F;border-radius:14px;padding:14px}.mini b{font-size:22px}.mini span{color:#9AA8C0;font-size:12px;display:block;margin-top:4px}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#070B14;color:#E6EBF2;font-family:Inter,sans-serif}
+.top{max-width:1120px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:800;font-size:22px}.logo span{color:#00E676}.badge{font-size:11px;border:1px solid #1E2A3F;padding:6px 10px;border-radius:999px;color:#9AA8C0}
+.hero{max-width:1120px;margin:auto;padding:44px 20px 10px}.hero h1{font-size:50px;line-height:1.02;letter-spacing:-2px}.hero h1 em{font-style:normal;color:#00E676}.hero p{color:#9AA8C0;margin-top:14px;max-width:640px;line-height:1.6}
+.cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}.btn{padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;border:0;cursor:pointer}.btn-p{background:#00E676;color:#04120A}.btn-g{background:#131C2E;color:#fff;border:1px solid #1E2A3F}
+.tabs{max-width:1120px;margin:22px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}.tab{padding:10px 16px;border-radius:999px;background:#131C2E;border:1px solid #1E2A3F;font-size:13px;font-weight:600;cursor:pointer;color:#fff}.tab.on{background:#fff;color:#000}
+.grid{max-width:1120px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#101827;border:1px solid #1E2A3F;border-radius:18px;padding:18px}.card small{color:#9AA8C0;font-size:11px;letter-spacing:1px;text-transform:uppercase}.card h2{font-size:26px;margin:8px 0}.card p{font-family:JetBrains Mono,sans-serif;font-size:11px;color:#9AA8C0}
+.panel{max-width:1120px;margin:0 auto 20px;padding:0 20px}.box{background:#0D1423;border:1px solid #1E2A3F;border-radius:18px;padding:20px}.box h3{font-size:18px}.box p{color:#9AA8C0;font-size:13px;margin:6px 0 12px;line-height:1.6}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #1E2A3F;background:#070B14;color:#fff;outline:none;font-size:14px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}.mini{background:#070B14;border:1px solid #1E2A3F;border-radius:14px;padding:14px}.mini b{font-size:16px}.mini span{color:#9AA8C0;font-size:12px;display:block;margin-top:4px;line-height:1.5}
+.out{margin-top:14px;padding:14px;background:#070B14;border:1px solid #1E2A3F;border-radius:12px;font-size:13px;line-height:1.6;word-break:break-all}
 .foot{max-width:1120px;margin:auto;padding:20px;color:#5B6B85;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #1E2A3F}
-@media(max-width:800px){.hero h1{font-size:36px}.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+@media(max-width:800px){.hero h1{font-size:34px}.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">BEACON<span>•</span></div><div class="badge"><span class="live"><i></i>LIVE</span> &nbsp; Verified Data • No Demo</div></div>
-<div class="hero">
-<h1>Verify before<br>you trade. <em>Trust real data.</em></h1>
-<p>BEACON checks live prices, token risk, liquidity and ownership in seconds — so you don't buy a rug. Built for Solana traders, built for the world.</p>
-<div class="cta"><button class="btn btn-p" onclick="document.getElementById('scan').scrollIntoView({behavior:'smooth'})">Scan a Token →</button><button class="btn btn-g" onclick="show('price')">View Live Market</button></div>
+<div class="top"><div class="logo">BEACON<span>•</span></div><div class="badge">● LIVE • Worker + D1 • No Demo</div></div>
+<div class="hero"><h1>Verify before<br>you trade. <em>Trust real data.</em></h1><p>BEACON checks live crypto prices, token risk, and real-estate document integrity in seconds — so you don't buy a rug, or a fake title. Built in Cebu, for the world.</p><div class="cta"><button class="btn btn-p" onclick="show('scan')">Scan a Token →</button><button class="btn btn-g" onclick="show('property')">Verify a Property Document →</button></div></div>
+<div class="tabs">
+<button class="tab on" id="t-price" onclick="show('price')">Market</button>
+<button class="tab" id="t-scan" onclick="show('scan')">Scanner</button>
+<button class="tab" id="t-property" onclick="show('property')">Property Verify</button>
+<button class="tab" id="t-wallet" onclick="show('wallet')">Wallet</button>
 </div>
-<div class="tabs"><button class="tab on" id="t-price" onclick="show('price')">Market</button><button class="tab" id="t-scan" onclick="show('scan')">Scanner</button><button class="tab" id="t-wallet" onclick="show('wallet')">Wallet</button><button class="tab" id="t-verify" onclick="show('verify')">Verify</button></div>
 
 <div id="view-price">
 <div class="grid">
@@ -54,33 +36,61 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #1E2A3F;backgr
 <div class="card"><small>Solana • SOL</small><h2 id="p-sol">$—</h2><p>CoinGecko Pro • Live</p></div>
 <div class="card"><small>BNB • BNB</small><h2 id="p-bnb">$—</h2><p>CoinGecko Pro • Live</p></div>
 </div>
-<div class="panel"><div class="box"><h3>Why BEACON?</h3><p>Most scanners show price. BEACON shows truth — live source, risk signals, and verification in one place.</p><div class="row"><div class="mini"><b>Real-time</b><span>Direct from CoinGecko Pro + DexScreener</span></div><div class="mini"><b>No Demo</b><span>Zero fake data. If it's not live, we say so.</span></div><div class="mini"><b>Global</b><span>Built for traders in PH, US, EU, SEA & beyond.</span></div></div></div></div>
+<div class="panel"><div class="box"><h3>Why BEACON?</h3><p>Most scanners show price. BEACON shows truth — live source, risk signals, and document verification in one place.</p><div class="row"><div class="mini"><b>Real-time Crypto</b><span>Direct from CoinGecko Pro + DexScreener. No demo data.</span></div><div class="mini"><b>Real-estate Integrity</b><span>SHA-256 hash stored in Cloudflare D1. Change 1 pixel, verification fails.</span></div><div class="mini"><b>Global, Local First</b><span>Built for PH real-estate + Solana traders, ready for the world.</span></div></div></div></div>
 </div>
 
-<div id="view-scan" style="display:none">
-<div class="panel" id="scan"><div class="box"><h3>Token Scanner</h3><p>Paste a Solana contract address or token name. We check DexScreener live.</p><input id="q" placeholder="Paste contract address or token name... e.g. BONK"><br><br><button class="btn btn-p" onclick="doScan()">Scan Now</button><div id="scanOut" style="margin-top:16px;color:#9AA8C0;font-size:13px">Enter a token to see risk, liquidity and price.</div></div></div>
+<div id="view-scan" style="display:none"><div class="panel"><div class="box"><h3>Token Scanner</h3><p>Paste a Solana contract address or token name. Live from DexScreener.</p><input id="q" placeholder="Paste contract or token name... e.g. BONK"><button class="btn btn-p" onclick="doScan()">Scan Now</button><div id="scanOut" class="out">Enter a token to see price, liquidity and DEX.</div></div></div></div>
+
+<div id="view-property" style="display:none">
+<div class="panel"><div class="box">
+<h3>🏠 Document Integrity — Land Title / Certificate</h3>
+<p><b style="color:#fff">How it works, in plain English:</b><br>1. You upload a file. We compute its SHA-256 hash — a unique fingerprint of that exact file.<br>2. We store that hash + Owner + Date in Cloudflare D1 (our database in the Cloud).<br>3. Anyone can re-upload the same file later. If even 1 pixel changes, hash changes, and verification FAILS.<br><b style="color:#00E676">This proves file integrity — that this exact file was registered on this date. It does NOT prove legal ownership. Always verify ownership with the Registry of Deeds.</b></p>
+<h3 style="margin-top:16px">Step 1 — Register Document</h3>
+<input id="owner" placeholder="Owner Name... e.g. Juan Dela Cruz">
+<input type="file" id="file1">
+<button class="btn btn-p" onclick="doRegister()">Register in D1 →</button>
+<div id="regOut" class="out">No document registered yet.</div>
+<h3 style="margin-top:18px">Step 2 — Compare File (Is this the same file?)</h3>
+<input id="checkId" placeholder="Paste Verification ID... e.g. BEACON-PHL-XXXXX">
+<input type="file" id="file2">
+<button class="btn btn-g" onclick="doCompare()">Compare File →</button>
+<div id="cmpOut" class="out">Upload a file to compare its hash to the stored hash.</div>
+<h3 style="margin-top:18px">Step 3 — Public Verify (No file needed)</h3>
+<input id="verifyId" placeholder="Paste Verification ID to check...">
+<button class="btn btn-g" onclick="doCheck()">Check in D1 →</button>
+<div id="chkOut" class="out">Enter an ID to see if it exists in D1.</div>
+</div></div>
 </div>
 
-<div id="view-wallet" style="display:none"><div class="panel"><div class="box"><h3>Wallet Watchlist</h3><p>Save tokens you watch. Stored locally, no signup.</p><input id="w" placeholder="Add token address..."><br><br><button class="btn btn-g" onclick="alert('Watchlist saved locally')">Save to Watchlist</button></div></div></div>
+<div id="view-wallet" style="display:none"><div class="panel"><div class="box"><h3>Wallet Watchlist</h3><p>Save tokens you watch. Stored locally, no signup.</p><input id="w" placeholder="Add token address..."><button class="btn btn-g" onclick="alert('Saved locally')">Save to Watchlist</button></div></div></div>
 
-<div id="view-verify" style="display:none"><div class="panel"><div class="box"><h3>Verify</h3><p>Every price on this page comes from a verified live source. Status: <b style="color:#00E676" id="verifyStatus">CHECKING…</b></p><p>Worker: beacon-pro-4-integrity • Source: CoinGecko Pro + DexScreener</p></div></div></div>
-
-<div class="foot"><span>© 2026 BEACON — Longtail Hackathon Entry</span><span>Built in Cebu • For the world</span></div>
+<div class="foot"><span>© 2026 BEACON — Longtail Hackathon Entry</span><span>Worker + D1 • Built in Cebu • For the world</span></div>
 
 <script>
 const W="https://beacon-pro-4-integrity.brodix0028.workers.dev";
-function show(v){['price','scan','wallet','verify'].forEach(k=>{document.getElementById('view-'+k).style.display=k===v?'block':'none';document.getElementById('t-'+k).classList.toggle('on',k===v)})}
-async function load(){
-try{const r=await fetch(W+"/api/prices");const j=await r.json();const d=j.data||j;
+function show(v){['price','scan','property','wallet'].forEach(k=>{document.getElementById('view-'+k).style.display=k===v?'block':'none';document.getElementById('t-'+k).classList.toggle('on',k===v)})}
+async function load(){try{const r=await fetch(W+"/api/prices");const j=await r.json();const d=j.data||j;
 document.getElementById('p-btc').textContent="$"+Number(d.bitcoin.usd).toLocaleString();
 document.getElementById('p-eth').textContent="$"+Number(d.ethereum.usd).toLocaleString();
 document.getElementById('p-sol').textContent="$"+Number(d.solana.usd).toLocaleString();
-document.getElementById('p-bnb').textContent="$"+Number(d.binancecoin.usd).toLocaleString();
-document.getElementById('verifyStatus').textContent="CONNECTED • VERIFIED";}catch(e){document.getElementById('verifyStatus').textContent="OFFLINE";}}
+document.getElementById('p-bnb').textContent="$"+Number(d.binancecoin.usd).toLocaleString();}catch(e){}}
 async function doScan(){const q=document.getElementById('q').value.trim();if(!q)return;document.getElementById('scanOut').textContent="Scanning…";
 try{const r=await fetch(W+"/api/scan?q="+encodeURIComponent(q));const j=await r.json();const p=(j.data&&j.data.pairs&&j.data.pairs[0])||null;
 if(!p){document.getElementById('scanOut').textContent="No pair found. Try another contract.";return;}
-document.getElementById('scanOut').innerHTML=`<b style="color:#fff">${p.baseToken?.name||''} (${p.baseToken?.symbol||''})</b><br>Price: $${p.priceUsd}<br>Liquidity: $${Number(p.liquidity?.usd||0).toLocaleString()}<br>DEX: ${p.dexId} • Chain: ${p.chainId}<br><a href="${p.url}" target="_blank" style="color:#00E676">View on DexScreener →</a>`;}catch(e){document.getElementById('scanOut').textContent="Scan failed. Try again.";}}
+document.getElementById('scanOut').innerHTML=`<b>${p.baseToken?.name||''} (${p.baseToken?.symbol||''})</b><br>Price: $${p.priceUsd}<br>Liquidity: $${Number(p.liquidity?.usd||0).toLocaleString()}<br>DEX: ${p.dexId} • Chain: ${p.chainId}<br><a href="${p.url}" target="_blank" style="color:#00E676">View on DexScreener →</a>`;}catch(e){document.getElementById('scanOut').textContent="Scan failed. Try again.";}}
+async function sha256(file){const buf=await file.arrayBuffer();const h=await crypto.subtle.digest("SHA-256",buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function doRegister(){const f=document.getElementById('file1').files[0];const owner=document.getElementById('owner').value.trim();if(!f||!owner){document.getElementById('regOut').textContent="Need owner name + file.";return;}document.getElementById('regOut').textContent="Hashing + saving to D1…";const hash=await sha256(f);
+try{const r=await fetch(W+"/api/verify/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({owner,hash,filename:f.name})});const j=await r.json();
+if(!j.ok){document.getElementById('regOut').textContent="Error: "+j.error;return;}
+document.getElementById('regOut').innerHTML=`<b style="color:#00E676">✅ VERIFIED VIA WORKER + D1</b><br>ID: <b>${j.id}</b><br>Owner: ${owner}<br>File: ${f.name}<br>Hash: ${hash}<br><br>Save this ID. Anyone can verify this file later with this ID.`;}catch(e){document.getElementById('regOut').textContent="Register failed: "+e.message;}}
+async function doCompare(){const id=document.getElementById('checkId').value.trim();const f=document.getElementById('file2').files[0];if(!id||!f){document.getElementById('cmpOut').textContent="Need ID + file.";return;}const hash=await sha256(f);
+try{const r=await fetch(W+"/api/verify/compare",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,hash})});const j=await r.json();
+if(!j.ok){document.getElementById('cmpOut').textContent="Error: "+j.error;return;}
+document.getElementById('cmpOut').innerHTML=j.match?`<b style="color:#00E676">✅ MATCH — Same exact file.</b><br>Stored: ${j.stored}<br>Provided: ${j.provided}`:`<b style="color:#FF5252">❌ MISMATCH — File changed or different file.</b><br>Stored: ${j.stored}<br>Provided: ${j.provided}`;}catch(e){document.getElementById('cmpOut').textContent="Compare failed.";}}
+async function doCheck(){const id=document.getElementById('verifyId').value.trim();if(!id)return;
+try{const r=await fetch(W+"/api/verify/check?id="+encodeURIComponent(id));const j=await r.json();
+if(!j.ok){document.getElementById('chkOut').textContent="Not found in D1: "+id;return;}
+document.getElementById('chkOut').innerHTML=`<b style="color:#00E676">✅ FOUND IN D1</b><br>ID: ${j.data.id}<br>Owner: ${j.data.owner}<br>File: ${j.data.filename}<br>Hash: ${j.data.hash}<br>Registered: ${new Date(j.data.created_at).toLocaleString()}`;}catch(e){document.getElementById('chkOut').textContent="Check failed.";}}
 load();setInterval(load,30000);
 </script>
 </body>
