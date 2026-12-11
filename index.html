@@ -5,22 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BEACON Pro - Solana Truth</title>
 <style>
-body{background:#0a0f1e;color:#fff;font-family:Arial,sans-serif;margin:0;padding:20px}
-h1{color:#00ff88} .card{background:#111a2e;border:1px solid #222;padding:16px;border-radius:12px;margin:10px 0}
-input{width:90%;padding:12px;border-radius:8px;border:1px solid #333;background:#000;color:#fff}
-button{background:#00ff88;color:#000;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;margin-top:10px;cursor:pointer}
-.tab{padding:10px 16px;background:#1a2438;border-radius:8px;display:inline-block;margin:4px;cursor:pointer}
-.tab.active{background:#00ff88;color:#000}
-.price{font-size:28px;font-weight:bold;color:#00ff88}
-small{color:#888}
+body { background:#0a0f1e; color:#fff; font-family:Arial, sans-serif; margin:0; padding:20px; }
+h1 { color:#00ff88; margin-bottom:4px; }
+small { color:#888; }
+.card { background:#111a2e; border:1px solid #222; padding:16px; border-radius:12px; margin:10px 0; }
+input { width:90%; padding:12px; border-radius:8px; border:1px solid #333; background:#000; color:#fff; }
+button { background:#00ff88; color:#000; border:0; padding:12px 20px; border-radius:8px; font-weight:bold; margin-top:10px; cursor:pointer; }
+.tab { padding:10px 16px; background:#1a2438; border-radius:8px; display:inline-block; margin:4px; cursor:pointer; }
+.tab.active { background:#00ff88; color:#000; }
+.price { font-size:28px; font-weight:bold; color:#00ff88; }
+pre { white-space:pre-wrap; word-break:break-all; }
 </style>
 </head>
 <body>
 <h1>BEACON Pro</h1>
-<small>Solana Truth • Real Data via Worker • No Demo</small>
+<small>Solana Truth - Real Data via Worker - No Demo</small>
 
 <div>
 <div class="tab active" onclick="showTab('price',this)">Price</div>
 <div class="tab" onclick="showTab('scanner',this)">Scanner</div>
 <div class="tab" onclick="showTab('wallet',this)">Wallet</div>
-<div class="tab" onclick="showTab('verify',this)">
+<div class="tab" onclick="showTab('verify',this)">Verify</div>
+</div>
+
+<div id="tab-price">
+<div class="card">Bitcoin<br><div class="price" data-price="bitcoin">Loading...</div></div>
+<div class="card">Ethereum<br><div class="price" data-price="ethereum">Loading...</div></div>
+<div class="card">Solana<br><div class="price" data-price="solana">Loading...</div></div>
+<div class="card">BNB<br><div class="price" data-price="binancecoin">Loading...</div></div>
+<div id="price-status"></div>
+</div>
+
+<div id="tab-scanner" style="display:none">
+<div class="card">
+<h3>Token Scanner - REAL via DexScreener</h3>
+<input id="mintInput" placeholder="Paste Solana mint address">
+<button onclick="doScan()">Scan Token</button>
+<pre id="scanResult"></pre>
+</div>
+</div>
+
+<div id="tab-wallet" style="display:none">
+<div class="card">
+<h3>Wallet Balance - REAL via Solana RPC</h3>
+<input id="walletInput" placeholder="Paste wallet address">
+<button onclick="doWallet()">Check Wallet</button>
+<pre id="walletResult"></pre>
+</div>
+</div>
+
+<div id="tab-verify" style="display:none">
+<div class="card">
+<h3>Verify - REAL via D1</h3>
+<input id="verifyInput" placeholder="Paste wallet address">
+<button onclick="doVerify()">Verify</button>
+<pre id="verifyResult"></pre>
+</div>
+</div><script>
+const WORKER = "https://beacon-pro-4-integrity.brodix0028.workers.dev";
+
+function showTab(name, el) {
+  ["price","scanner","wallet","verify"].forEach(function(t) {
+    document.getElementById("tab-" + t).style.display = (t === name ? "block" : "none");
+  });
+  document.querySelectorAll(".tab").forEach(function(b) { b.classList.remove("active"); });
+  el.classList.add("active");
+}
+
+async function loadPrices() {
+  try {
+    const r = await fetch(WORKER + "/api/prices");
+    const j = await r.json();
+    if (j.ok) {
+      document.querySelectorAll("[data-price]").forEach(function(el) {
+        const k = el.getAttribute("data-price");
+        if (j.data[k]) el.textContent = "$" + Number(j.data[k].usd).toLocaleString();
+      });
+      document.getElementById("price-status").textContent = "CONNECTED via Worker";
+    } else {
+      document.getElementById("price-status").textContent = "Worker error: " + j.error;
+    }
+  } catch (e) {
+    document.getElementById("price-status").textContent = "NOT CONNECTED - " + e.message;
+  }
+}
+
+async function doScan() {
+  const mint = document.getElementById("mintInput").value.trim();
+  document.getElementById("scanResult").textContent = "Scanning...";
+  try {
+    const r = await fetch(WORKER + "/api/scan?mint=" + mint);
+    const j = await r.json();
+    document.getElementById("scanResult").textContent = JSON.stringify(j, null, 2);
+  } catch (e) {
+    document.getElementById("scanResult").textContent = e.message;
+  }
+}
+
+async function doWallet() {
+  const a = document.getElementById("walletInput").value.trim();
+  document.getElementById("walletResult").textContent = "Checking...";
+  try {
+    const r = await fetch(WORKER + "/api/wallet?address=" + a);
+    const j = await r.json();
+    document.getElementById("walletResult").textContent = JSON.stringify(j, null, 2);
+  } catch (e) {
+    document.getElementById("walletResult").textContent = e.message;
+  }
+}
+
+async function doVerify() {
+  const a = document.getElementById("verifyInput").value.trim();
+  document.getElementById("verifyResult").textContent = "Verifying...";
+  try {
+    const r = await fetch(WORKER + "/api/verify?address=" + a);
+    const j = await r.json();
+    document.getElementById("verifyResult").textContent = JSON.stringify(j, null, 2);
+  } catch (e) {
+    document.getElementById("verifyResult").textContent = e.message;
+  }
+}
+
+loadPrices();
+</script>
+</body>
+</html>
