@@ -57,4 +57,4 @@ if(!row)return J({ok:false,error:"Not found in D1"},404);
 return J({ok:true,document:{id:row.id,owner:row.owner,filename:row.filename,hash:row.hash,created_at:new Date(row.created_at).toLocaleString()}});
 }catch(e){return J({ok:false,error:e.message},500);}}
 return J({ok:false,error:"Not found: "+u.pathname},404);
-} catch ( e ) { return J ( { ok:false, error:e.message } ) ; } } } ;
+} catch ( e ) { return J ( { ok:false, error:e.message } ) ; } } } } ;
