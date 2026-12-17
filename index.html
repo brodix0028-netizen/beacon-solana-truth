@@ -6,29 +6,107 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{background:#04070F;color:#EAF0FF;font-family:Inter,sans-serif;overflow-x:hidden}
 .top{max-width:1160px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;font-size:24px}.logo span{color:#00FF88}.badge{font-size:11px;border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.5)}
-.hero{position:relative;max-width:1160px;margin:10px auto 0;border-radius:28px;overflow:hidden;border:1px solid rgba(0,255,136,.3);background:url('IMG-20261211-WA4510.jpg') center/cover;min-height:520px;display:flex;align-items:flex-end}
+.hero{position:relative;max-width:1160px;margin:10px auto 0;border-radius:28px;overflow:hidden;border:1px solid rgba(0,255,136,.3);background:#0A1120;min-height:520px;display:flex;align-items:flex-end}
 .hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,15,.1) 0%,rgba(4,7,15,.75) 65%,#04070F 100%);pointer-events:none}
-.hero-in{position:relative;padding:32px 28px 28px;max-width:760px;z-index:2;pointer-events:auto}
+.hero-in{position:relative;padding:32px 28px 28px;max-width:760px;z-index:2}
 .pill{display:inline-block;background:#00FF88;color:#03130B;font-weight:800;font-size:11px;letter-spacing:1px;padding:7px 12px;border-radius:999px;margin-bottom:14px}
-.hero h1{font-size:56px;line-height:.95;letter-spacing:-2.5px;font-weight:900}.hero h1 em{font-style:normal;color:#00FF88;text-shadow:0 0 30px rgba(0,255,136,.7)}
+.hero h1{font-size:56px;line-height:.95;letter-spacing:-2.5px;font-weight:900}.hero h1 em{font-style:normal;color:#00FF88}
 .hero p{color:#C5D0E6;margin-top:14px;line-height:1.6;font-size:15px;max-width:600px}
-.cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:3}.btn{padding:14px 20px;border-radius:14px;font-weight:700;font-size:14px;border:0;cursor:pointer;pointer-events:auto}.btn-p{background:#00FF88;color:#03130B;box-shadow:0 10px 30px rgba(0,255,136,.4)}.btn-g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}.btn-d{background:#FF5252;color:#fff;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-size:12px}
+.cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.btn{padding:14px 20px;border-radius:14px;font-weight:700;font-size:14px;border:0;cursor:pointer}.btn-p{background:#00FF88;color:#03130B}.btn-g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}.btn-d{background:#FF5252;color:#fff;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-size:12px}
 .trust{display:flex;gap:18px;margin-top:18px;font-size:12px;color:#9AA8C0;flex-wrap:wrap}.trust b{color:#fff}
 .ticker{background:#00FF88;color:#03130B;font-family:JetBrains Mono,sans-serif;font-size:12px;font-weight:700;padding:10px 0;overflow:hidden;white-space:nowrap;margin-top:16px}.ticker span{padding:0 18px}
-.tabs{max-width:1160px;margin:18px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:5}.tab{padding:11px 18px;border-radius:999px;background:#101826;border:1px solid #1E2A3F;color:#fff;font-weight:600;font-size:13px;cursor:pointer;pointer-events:auto}.tab.on{background:#00FF88;color:#03130B}
+.tabs{max-width:1160px;margin:18px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}.tab{padding:11px 18px;border-radius:999px;background:#101826;border:1px solid #1E2A3F;color:#fff;font-weight:600;font-size:13px;cursor:pointer}.tab.on{background:#00FF88;color:#03130B}
 .grid{max-width:1160px;margin:auto;padding:18px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(160deg,#111B30,#0A1120);border:1px solid rgba(0,255,136,.2);border-radius:20px;padding:18px}.card small{color:#8A99B8;font-size:11px}.card h2{font-size:28px;margin:8px 0 4px}.card p{font-family:JetBrains Mono,sans-serif;font-size:11px;color:#8A99B8}
 .panel{max-width:1160px;margin:0 auto 18px;padding:0 20px}.box{background:#0E172A;border:1px solid #1E2A3F;border-radius:24px;padding:22px}.box h3{font-size:20px}.box p{color:#9AA8C0;font-size:13px;margin:8px 0 14px;line-height:1.6}
 input{width:100%;padding:14px;border-radius:14px;border:1px solid #1E2A3F;background:#04070F;color:#fff;outline:none;margin-bottom:10px}.out{margin-top:14px;padding:14px;background:#04070F;border:1px solid #1E2A3F;border-radius:14px;font-size:13px;line-height:1.7;word-break:break-all}
 .wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #1E2A3F;flex-wrap:wrap}.wrow:last-child{border:0}.wrow b{font-size:13px}.wrow span{font-family:JetBrains Mono,sans-serif;font-size:11px;color:#8A99B8;word-break:break-all}.wrow button{white-space:nowrap!important;flex-shrink:0;font-size:12px!important;padding:10px 12px!important}
-.score{display:flex;gap:14px;align-items:center}.dial{width:86px;height:86px;border-radius:50%;background:conic-gradient(#00FF88 0 85%,#1E2A3F 85% 100%);display:grid;place-items:center}.dial div{width:68px;height:68px;background:#0A1120;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px}
+.score{display:flex;gap:14px;align-items:center}.dial{width:86px;height:86px;border-radius:50%;background:#1E2A3F;display:grid;place-items:center}.dial div{width:68px;height:68px;background:#0A1120;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px}
 .foot{max-width:1160px;margin:auto;padding:20px;color:#5B6B85;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #1E2A3F}
 .swap-box{margin-top:16px;padding:16px;background:#0A2A1A;border:1px solid #00FF88;border-radius:14px;display:none}.swap-btn{display:block;text-align:center;background:#00FF88;color:#03130B;padding:13px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:10px}
 @media(max-width:800px){.hero{margin:10px 12px 0;min-height:460px}.hero h1{font-size:38px}.grid{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
 <div class="top"><div class="logo">BEACON<span>•</span></div><div class="badge">● LIVE • CLOUDFLARE WORKER + D1</div></div>
-<div class="hero"><div class="hero-in"><span class="pill">✓ TRUSTED VERIFICATION • BUILT IN CEBU • WORLDWIDE CRYPTO PROTECTION</span><h1>Don't guess.<br><em>Verify.</em></h1><p>One platform to protect your money worldwide — <b style="color:#fff">live crypto prices, token risk score,</b> and <b style="color:#fff">tamper-proof land title verification.</b> Verify first, before you send money.</p><div class="cta"><button class="btn btn-p" onclick="show('scan')">🔍 Scan a Token</button><button class="btn btn-g" onclick="show('property')">🏠 Verify Land Title</button></div><div class="trust"><span>✓ <b>Live Data</b> — No demo</span><span>✓ <b>Secure</b> — SHA-256 + Cloud</span><span>✓ <b>Saved</b> — Wallet + D1</span></div></div></div>
+<div class="hero"><div class="hero-in"><span class="pill">✓ TRUSTED VERIFICATION • BUILT IN CEBU • WORLDWIDE CRYPTO PROTECTION</span><h1>Don't guess.<br><em>Verify.</em></h1><p>One platform to protect your money worldwide — <b style="color:#fff">live crypto prices, token risk score,</b> and <b style="color:#fff">tamper-proof land title verification.</b> Verify first, before you send money.</p><div class="cta"><button class="btn btn-p" id="hero-scan">🔍 Scan a Token</button><button class="btn btn-g" id="hero-prop">🏠 Verify Land Title</button></div><div class="trust"><span>✓ <b>Live Data</b> — No demo</span><span>✓ <b>Secure</b> — SHA-256 + Cloud</span><span>✓ <b>Saved</b> — Wallet + D1</span></div></div></div>
 <div class="ticker"><span id="ticker-text">BTC $— • ETH $— • SOL $— • BNB $— • LIVE MARKET DATA • TOKEN RISK SCORE • DOCUMENT VERIFICATION • VERIFY BEFORE YOU TRADE •</span></div>
-<div class="tabs"><button class="tab on" id="t-price" onclick="show('price')">📈 Market</button><button class="tab" id="t-scan" onclick="show('scan')">🔍 Scanner + Risk Score</button><button class="tab" id="t-property" onclick="show('property')">🏠 Property Verify</button><button class="tab" id="t-wallet" onclick="show('wallet')">👛 Wallet</button></div>
+<div class="tabs"><button class="tab on" id="t-price" data-view="price">📈 Market</button><button class="tab" id="t-scan" data-view="scan">🔍 Scanner + Risk Score</button><button class="tab" id="t-property" data-view="property">🏠 Property Verify</button><button class="tab" id="t-wallet" data-view="wallet">👛 Wallet</button></div>
 <div id="view-price"><div class="grid"><div class="card"><small>BITCOIN • BTC</small><h2 id="p-btc">$—</h2><p>● LIVE • Real-Time</p></div><div class="card"><small>ETHEREUM • ETH</small><h2 id="p-eth">$—</h2><p>● LIVE • Real-Time</p></div><div class="card"><small>SOLANA • SOL</small><h2 id="p-sol">$—</h2><p>● LIVE • Real-Time</p></div><div class="card"><small>BNB • BNB</small><h2 id="p-bnb">$—</h2><p>● LIVE • Real-Time</p></div></div><div class="panel"><div class="box"><h3>Why BEACON matters</h3><p>Every day, crypto users worldwide lose money to rug-pull tokens and fake links. BEACON gives you one place to verify <b style="color:#fff">before you trade</b> — live market data, risk score, and tamper-proof document verification — before you send money.</p><p><b style="color:#fff">For Investors:</b> Token risk signals before you invest. <b style="color:#fff">For Buyers:</b> Proof that a land title file has not been altered. <b style="color:#fff">For Sellers & Agents:</b> Instant credibility with a verifiable ID.</p></div></div></div>
-<div id="view-scan" style="display:none"><div class="panel"><div class="box"><h3>🔍 BEACON Scanner <span style="font-size:12px;color:#8A99B8;">(Powered by DexScreener)</span></h3><p>Paste contract address. BEACON checks liquidity + trading activity to give you a Risk Score. This is protection, not a swap.</p><input id="q" placeholder="Type BONK or paste contract..."><button class="btn btn-p" onclick="doScan()">Scan Now →</button><div id="scanOut" class="out">Enter a token
+<div id="view-scan" style="display:none"><div class="panel"><div class="box"><h3>🔍 BEACON Scanner <span style="font-size:12px;color:#8A99B8;">(Powered by DexScreener)</span></h3><p>Paste contract address. BEACON checks liquidity + trading activity to give you a Risk Score. This is protection, not a swap.</p><input id="q" placeholder="Type BONK or paste contract..."><button class="btn btn-p" id="scan-btn">Scan Now →</button><div id="scanOut" class="out">Enter a token to see Risk Score.</div><div id="beacon-swap" class="swap-box"><p style="color:#fff;font-weight:800;">✅ This token is SAFE</p><p style="color:#aaa;font-size:13px;">Safe to swap? Use our verified partner.</p><a href="https://changelly.com/?from=btc&to=eth&amount=0.1&ref_id=yyN4BqYnQp4uldlq" target="_blank" class="swap-btn">Swap Safely via Beacon Pro →</a><p style="color:#777;font-size:11px;text-align:center;margin-top:8px;">Safe Swap (Powered by Changelly) • BEACON earns a small fee if you swap here. Price stays the same.</p></div><p style="margin-top:10px">BEACON Risk Score = Liquidity (60%) + Trading Activity (40%). Higher liquidity = lower risk.</p></div></div></div>
+<div id="view-property" style="display:none"><div class="panel"><div class="box"><h3>🏠 Document Verification — Land Title</h3><p><b style="color:#fff">How it works:</b> We create a SHA-256 fingerprint of your exact file and store it securely. If even 1 pixel changes, the fingerprint changes — and verification fails. <b style="color:#00FF88">This proves file integrity, not legal ownership. Always confirm with the Registry of Deeds.</b></p><h3 style="margin-top:14px">Step 1 — Register Document</h3><input id="owner" placeholder="Owner Name..."><input type="file" id="file1"><button class="btn btn-p" id="reg-btn">Register Document →</button><div id="regOut" class="out">No document registered yet.</div><h3 style="margin-top:16px">Step 2 — Compare Document</h3><input id="checkId" placeholder="Verification ID..."><input type="file" id="file2"><button class="btn btn-g" id="cmp-btn">Compare →</button><div id="cmpOut" class="out">Upload a file to compare.</div><h3 style="margin-top:16px">Step 3 — Public Verification</h3><input id="verifyId" placeholder="Paste Verification ID..."><button class="btn btn-g" id="chk-btn">Verify ID →</button><div id="chkOut" class="out">Enter an ID to verify.</div></div></div></div>
+<div id="view-wallet" style="display:none"><div class="panel"><div class="box"><h3>Wallet Watchlist — Saved on Your Device</h3><p>Save tokens you want to monitor. Stored on your device, refresh mo nandyan pa rin. May live price check pa.</p><input id="wlabel" placeholder="Label... e.g. My BONK"><input id="w" placeholder="Token contract address..."><button class="btn btn-p" id="add-wallet-btn">+ Save Token →</button><button class="btn btn-g" id="refresh-wallet-btn">↻ Refresh List</button><div id="walletOut" class="out">Loading wallet...</div><div id="walletPriceOut" class="out" style="display:none"></div></div></div></div>
+<div class="foot"><span>© 2026 BEACON — Verify Before You Trade</span><span>Built in Cebu • Worker + D1 • Worldwide Crypto Protection</span></div>
+<script>
+var W="https://beacon-pro-4-integrity.brodix0028.workers.dev";
+function show(v){
+  var views=['price','scan','property','wallet'];
+  for(var i=0;i<views.length;i++){
+    var k=views[i];
+    var view=document.getElementById('view-'+k);
+    var tab=document.getElementById('t-'+k);
+    if(view) view.style.display=(k===v?'block':'none');
+    if(tab){ if(k===v) tab.classList.add('on'); else tab.classList.remove('on'); }
+  }
+  if(v==='wallet') loadWallet();
+  window.scrollTo(0,500);
+}
+async function load(){
+  var d=null;
+  try{ var r=await fetch(W+"/api/prices"); var j=await r.json(); d=j.data||j; if(!d.bitcoin) d=null; }catch(e){}
+  if(!d){
+    try{ var r2=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin&vs_currencies=usd"); var j2=await r2.json(); d={bitcoin:{usd:j2.bitcoin.usd},ethereum:{usd:j2.ethereum.usd},solana:{usd:j2.solana.usd},binancecoin:{usd:j2.binancecoin.usd}}; }catch(e){}
+  }
+  if(!d||!d.bitcoin){ document.getElementById('ticker-text').textContent="PRICE FEED OFFLINE - Check Worker"; return; }
+  var btc=Number(d.bitcoin.usd),eth=Number(d.ethereum.usd),sol=Number(d.solana.usd),bnb=Number(d.binancecoin.usd);
+  document.getElementById('p-btc').textContent="$"+btc.toLocaleString();
+  document.getElementById('p-eth').textContent="$"+eth.toLocaleString();
+  document.getElementById('p-sol').textContent="$"+sol.toLocaleString();
+  document.getElementById('p-bnb').textContent="$"+bnb.toLocaleString();
+  document.getElementById('ticker-text').textContent="BTC $"+btc.toLocaleString()+" • ETH $"+eth.toLocaleString()+" • SOL $"+sol.toLocaleString()+" • BNB $"+bnb.toLocaleString()+" • LIVE MARKET DATA • TOKEN RISK SCORE •";
+}
+async function doScan(){
+  var q=document.getElementById('q').value.trim(); if(!q) return;
+  document.getElementById('beacon-swap').style.display='none';
+  document.getElementById('scanOut').textContent="Scanning…";
+  try{
+    var p=null;
+    try{ var rs=await fetch("https://api.dexscreener.com/latest/dex/search?q="+encodeURIComponent(q)); var js=await rs.json(); if(js.pairs&&js.pairs[0]) p=js.pairs[0]; }catch(e){}
+    if(!p && q.length>30){ try{ var rr=await fetch("https://api.dexscreener.com/latest/dex/tokens/"+encodeURIComponent(q)); var jj=await rr.json(); if(jj.pairs&&jj.pairs[0]) p=jj.pairs[0]; }catch(e){} }
+    if(!p){ try{ var r=await fetch(W+"/api/scan?q="+encodeURIComponent(q)); var j=await r.json(); if(j.data&&j.data.pairs&&j.data.pairs[0]) p=j.data.pairs[0]; }catch(e){} }
+    if(!p){ document.getElementById('scanOut').textContent="No pair found. Try typing BONK only."; return; }
+    var liq=Number(p.liquidity&&p.liquidity.usd?p.liquidity.usd:0);
+    var vol=Number(p.volume&&p.volume.h24?p.volume.h24:0);
+    var liqScore=liq>100000?60:liq>20000?40:15;
+    var volScore=vol>50000?40:vol>10000?25:10;
+    var score=liqScore+volScore;
+    var isSafe=score>70;
+    var label=score>70?'LOW RISK - SAFE':score>50?'MEDIUM':'HIGH RISK';
+    var color=score>70?'#00FF88':'#FFB800';
+    var name=p.baseToken?p.baseToken.name:''; var sym=p.baseToken?p.baseToken.symbol:'';
+    document.getElementById('scanOut').innerHTML="<b style='font-size:18px'>"+name+" ("+sym+")</b><br>BEACON Risk Score: <b style='color:"+color+"'>"+label+" ("+score+")</b><br>Price: $"+p.priceUsd+" • Liquidity: $"+liq.toLocaleString()+" • 24h Vol: $"+vol.toLocaleString()+" • DEX: "+p.dexId+"<br>Liquidity Score: "+liqScore+"/60 • Activity Score: "+volScore+"/40<br><a href='"+p.url+"' target='_blank' style='color:#00FF88'>View on DexScreener →</a>";
+    if(isSafe) document.getElementById('beacon-swap').style.display='block';
+  }catch(e){ document.getElementById('scanOut').textContent="Scan failed."; }
+}
+async function sha256(f){ var b=await f.arrayBuffer(); var h=await crypto.subtle.digest("SHA-256",b); return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0")}).join(""); }
+async function doRegister(){ var f=document.getElementById('file1').files[0]; var owner=document.getElementById('owner').value.trim(); if(!f||!owner){ document.getElementById('regOut').textContent="Need owner + file."; return; } document.getElementById('regOut').textContent="Hashing + saving to D1…"; var hash=await sha256(f); try{ var r=await fetch(W+"/api/verify/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({owner:owner,hash:hash,filename:f.name})}); var j=await r.json(); if(!j.ok){ document.getElementById('regOut').textContent="Error: "+j.error; return; } document.getElementById('regOut').innerHTML="<b style='color:#00FF88'>✅ VERIFIED & SECURED</b><br>ID: <b>"+j.id+"</b><br>Owner: "+owner+"<br>File: "+f.name+"<br>Hash: "+hash; }catch(e){ document.getElementById('regOut').textContent="Failed: "+e.message; } }
+async function doCompare(){ var id=document.getElementById('checkId').value.trim(); var f=document.getElementById('file2').files[0]; if(!id||!f){ document.getElementById('cmpOut').textContent="Need ID + file."; return; } var hash=await sha256(f); try{ var r=await fetch(W+"/api/verify/compare",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,hash:hash})}); var j=await r.json(); if(!j.ok){ document.getElementById('cmpOut').textContent="Error: "+j.error; return; } document.getElementById('cmpOut').innerHTML=j.match?"<b style='color:#00FF88'>✅ MATCH — Same exact file.</b><br>Stored: "+j.stored+"<br>Provided: "+j.provided:"<b style='color:#FF5252'>❌ MISMATCH — File has been changed.</b><br>Stored: "+j.stored+"<br>Provided: "+j.provided; }catch(e){ document.getElementById('cmpOut').textContent="Compare failed."; } }
+async function doCheck(){ var id=document.getElementById('verifyId').value.trim(); if(!id) return; try{ var r=await fetch(W+"/api/verify/check?id="+encodeURIComponent(id)); var j=await r.json(); if(!j.ok){ document.getElementById('chkOut').textContent="Not found: "+id; return; } document.getElementById('chkOut').innerHTML="<b style='color:#00FF88'>✅ FOUND & VERIFIED</b><br>ID: "+j.data.id+"<br>Owner: "+j.data.owner+"<br>File: "+j.data.filename+"<br>Hash: "+j.data.hash+"<br>Registered: "+new Date(j.data.created_at).toLocaleString(); }catch(e){ document.getElementById('chkOut').textContent="Check failed."; } }
+function getWallet(){ try{ return JSON.parse(localStorage.getItem('beacon_wallet')||'[]'); }catch(e){ return []; } }
+function saveWallet(list){ localStorage.setItem('beacon_wallet',JSON.stringify(list)); }
+function loadWallet(){ var list=getWallet(); if(!list.length){ document.getElementById('walletOut').innerHTML="No tokens saved yet. Add one above — saved on your device, refresh-proof."; return; } var html=""; for(var i=0;i<list.length;i++){ var x=list[i]; html+="<div class='wrow'><div><b>"+x.label+"</b><br><span>"+x.address+"</span></div><div style='display:flex;gap:6px'><button class='btn btn-g' onclick=\"checkWalletPrice('"+x.address+"','"+x.label+"')\">Check Price</button><button class='btn-d' onclick='removeWallet("+i+")'>Delete</button></div></div>"; } document.getElementById('walletOut').innerHTML=html; }
+function addWallet(){ var address=document.getElementById('w').value.trim(); var label=document.getElementById('wlabel').value.trim()||address.slice(0,12); if(!address){ document.getElementById('walletOut').textContent="Lagay ka muna ng contract address"; return; } var list=getWallet(); list.unshift({label:label,address:address,created_at:Date.now()}); saveWallet(list); document.getElementById('w').value=""; document.getElementById('wlabel').value=""; loadWallet(); }
+function removeWallet(i){ if(!confirm("Delete this?")) return; var list=getWallet(); list.splice(i,1); saveWallet(list); loadWallet(); }
+async function checkWalletPrice(address,label){ var out=document.getElementById('walletPriceOut'); out.style.display='block'; out.textContent="Checking price…"; try{ var p=null; try{ var r1=await fetch("https://api.dexscreener.com/latest/dex/search?q="+encodeURIComponent(address)); var j1=await r1.json(); if(j1.pairs&&j1.pairs[0]) p=j1.pairs[0]; }catch(e){} if(!p){ try{ var r2=await fetch(W+"/api/scan?q="+encodeURIComponent(address)); var j2=await r2.json(); if(j2.data&&j2.data.pairs&&j2.data.pairs[0]) p=j2.data.pairs[0]; }catch(e){} } if(!p){ out.textContent="No pair found for this address"; return; } out.innerHTML="<b>"+p.baseToken.name+" ("+p.baseToken.symbol+")</b><br>Price: $"+p.priceUsd+"<br>Liquidity: $"+Number(p.liquidity?p.liquidity.usd:0).toLocaleString()+"<br>24h Vol: $"+Number(p.volume?p.volume.h24:0).toLocaleString(); }catch(e){ out.textContent="Price check failed"; } }
+// Lahat ng pindutan, dito naka-attach, hindi na onclick lang
+document.getElementById('hero-scan').addEventListener('click', function(){ show('scan'); });
+document.getElementById('hero-prop').addEventListener('click', function(){ show('property'); });
+document.getElementById('scan-btn').addEventListener('click', doScan);
+document.getElementById('reg-btn').addEventListener('click', doRegister);
+document.getElementById('cmp-btn').addEventListener('click', doCompare);
+document.getElementById('chk-btn').addEventListener('click', doCheck);
+document.getElementById('add-wallet-btn').addEventListener('click', addWallet);
+document.getElementById('refresh-wallet-btn').addEventListener('click', loadWallet);
+var tabs=document.querySelectorAll('.tab');
+for(var t=0;t<tabs.length;t++){ tabs[t].addEventListener('click', function(){ show(this.getAttribute('data-view')); }); }
+load();
+</script>
+</body></html>
